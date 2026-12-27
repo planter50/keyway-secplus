@@ -1,0 +1,386 @@
+@idlife
+
+op1 Access rights follow the job title. Which model is this?
+= Role-based
+- Discretionary
+- Mandatory
+- Rule-based
+: New cashier, cashier rights.
+
+op2 A file is marked Secret, and only people with that clearance can open it. Which model is this?
+= Mandatory
+- Discretionary
+- Role-based
+- Attribute-based
+: Labels and clearances. The owner cannot change it.
+
+op2 The creator of a document decides who may read it. Which model is this?
+= Discretionary
+- Mandatory
+- Rule-based
+- Role-based
+: At the owner's discretion.
+
+op2 Nobody can log in between 11 p.m. and 5 a.m. What is this?
+= A time-of-day restriction
+- Separation of duties
+- Federation
+- Identity proofing
+: A rule for everybody.
+
+op2 An employee leaves today. What is best for the account?
+= Disable it today, and delete it later
+- Delete it at once with all files
+- Leave it for a month, in case of questions
+- Give the password to a colleague
+: You may still need the files and the evidence.
+
+op3 During a review, a manager confirms that each member of her team still needs the access. What is this called?
+= Attestation
+- Provisioning
+- Proofing
+- Escalation
+: She signs that it is right. The rest is removed.
+
+op2 A new employee shows an ID card before the account is created. What is this step?
+= Identity proofing
+- Authorization
+- Accounting
+- Federation
+: First the person, and then the account.
+
+op2 What is special about a group managed service account?
+= The system changes its password by itself
+- Everybody in the group knows the password
+- It is used for reading email
+- It has no rights at all
+: Nobody has to know or type it.
+
+op2 Put the life of an account in order.
++ Check the identity
++ Create the account
++ Give rights by role
++ Review the rights
++ Disable the account
+: Joiner, mover, leaver.
+
+@sso
+
+op1 What does single sign-on mean?
+= One login opens several apps
+- Each app has its own password
+- One person uses one app only
+- Two people share one account
+: Comfortable, so protect that one login well.
+
+op2 Which standard uses signed XML assertions for company logins?
+= SAML
+- OAuth
+- LDAP
+- RADIUS
+: The identity provider signs, and the app checks.
+
+op2 A photo app wants to read your cloud folder without knowing your password. Which standard is made for this?
+= OAuth
+- Kerberos
+- SNMP
+- WPA3
+: It gives limited permission.
+
+op2 Which standard adds a login to OAuth?
+= OpenID Connect
+- SAML
+- TACACS+
+- LDAPS
+: OAuth alone is only about permission.
+
+op2 Students use their own university's login to open the library of another university. What is this?
+= Federation
+- Privilege creep
+- Key escrow
+- Side loading
+: One organization trusts the login of another.
+
+op3 In a SAML login, which party sees the user's password?
+= Only the identity provider
+- Only the app
+- Both of them
+- The administrator of the company network
+: The app gets only a signed note.
+
+op2 Kerberos logins fail after a server's clock jumps ahead by 20 minutes. Why?
+= Tickets are valid only if the clocks are close to each other
+- Kerberos works only in the morning
+- The password was too long for the new version of the server
+- The certificate was too new
+: The usual limit is five minutes.
+
+op2 A company buys an app that cannot work with its identity provider. Which question was forgotten?
+= Interoperability
+- Data sovereignty
+- Volatility
+- Risk appetite
+: Ask before you buy.
+
+op2 Match each standard with its job.
+[SAML] Company login with XML
+[OAuth] Permission for an app
+[OpenID Connect] "Sign in with..." button
+[LDAP] Search in a directory
+: Login, permission, both, and lookup.
+
+@mfa
+
+op1 Which is real multifactor authentication?
+= Password and a security key
+- Password and PIN
+- Two different passwords
+- PIN and a secret question
+: Something you know plus something you have.
+
+op2 Which factor is a fingerprint?
+= Something you are
+- Something you have
+- Something you know
+- Somewhere you are
+: Biometrics.
+
+op2 What does a website store when you use a passkey?
+= Only your public key
+- Your password in a salted hash
+- Your fingerprint
+- Your private key
+: There is nothing useful to steal.
+
+op2 A fingerprint reader lets in a stranger. Which error is this?
+= False acceptance
+- False rejection
+- Crossover
+- Enrollment
+: The security problem. False rejection is only annoying.
+
+op3 You compare two readers. Reader A has a crossover error rate of 1%, and reader B has 4%. What does this tell you?
+= Reader A is more exact
+- Reader B is more exact
+- Both are equal
+- Nothing, as long as you do not know the price
+: Lower is better.
+
+op2 Why is an SMS code the weakest kind of second factor?
+= The phone number can be moved to an attacker's SIM card
+- SMS messages are too short
+- SMS needs an app that many phones do not have
+- SMS messages can be read by everybody in the same room
+: Still better than no second factor.
+
+op2 Users approve MFA prompts that they did not start. Which change helps most?
+= Number matching
+- A longer prompt
+- Prompts only on weekends
+- A louder sound
+: The user must type the number from the real login screen.
+
+op2 What does current NIST advice say about changing passwords?
+= Change them when there is a sign of theft
+- Change them every 30 days
+- Never use more than 8 characters
+- Share them only with your manager
+: Forced changes lead to weak patterns such as Summer1, Summer2.
+
+op2 What are backup codes for?
+= To log in if you lose your phone or key
+- To encrypt your backups
+- To share an account with friends
+- To make the password shorter
+: Print them, and keep them in a safe place.
+
+@pam
+
+op1 What is just-in-time access?
+= Rights that are given only when needed, and end by themselves
+- Rights that last forever
+- Access that new staff get on the first day, before any training
+- A faster login for administrators who work at night
+: One task, one hour.
+
+op2 Why should an administrator have two accounts?
+= So that email and web are not used with admin rights
+- So that one can be shared with colleagues
+- So that one is a backup if the other is deleted
+- So that the license is cheaper
+: A click on a bad link then does less harm.
+
+op2 An emergency account is kept in a safe. What must happen each time it is used?
+= An alarm and a review
+- Nothing, since it is an emergency
+- The account must be deleted
+- The company must close for a day
+: Break-glass accounts are powerful and rare.
+
+op2 Which tool opens an admin session without showing the password to the admin?
+= A password vault
+- A spreadsheet with a lock
+- A sticky note
+- A shared mailbox
+: It also changes the password afterward and can record the session.
+
+op3 An attacker steals an admin's laptop at night. The company uses just-in-time access. What is the effect?
+= The account has no admin rights at that moment
+- The laptop cannot be turned on
+- The attacker gets rights for one hour without asking
+- The attacker sees all of the passwords in the vault
+: Zero standing privileges.
+
+op2 Five people share the account "admin." What is the main problem?
+= Nobody can say who did what
+- The password is too long
+- The account works only on one computer
+- Five people type more slowly
+: No accounting. Use named accounts.
+
+op2 A vendor needs access for a repair on Tuesday. What is best?
+= A named account that ends on Tuesday evening, with MFA
+- A permanent account with a simple password
+- The administrator's own account
+- An open remote desktop port on the internet
+: Third-party access needs a name and an end.
+
+op2 Which report finds users who have too many rights?
+= An access review
+- A heat map
+- A packet capture
+- A risk appetite statement
+: Compare the rights with the job.
+
+@irproc
+
+op1 What comes right after analysis in incident response?
+= Containment
+- Lessons learned
+- Preparation
+- Recovery
+: Stop the spread first.
+
+op2 Ransomware is running on one laptop. What do you do first?
+= Cut it off from the network
+- Turn it off
+- Format the disk
+- Inform the press
+: Containment. The memory stays for the investigation.
+
+op2 Put the steps of incident response in order.
++ Preparation
++ Detection
++ Analysis
++ Containment
++ Eradication
++ Recovery
++ Lessons learned
+: The order from the exam outline.
+
+op2 The malware is deleted, and the flaw is closed. Which step is this?
+= Eradication
+- Containment
+- Recovery
+- Detection
+: The cause is removed. Next, bring the systems back.
+
+op2 A team looks for intruders in its network although there is no alarm. What is this?
+= Threat hunting
+- Eradication
+- Lessons learned
+- A legal hold
+: Start with an idea, and then look for proof.
+
+op3 The intruders may be reading the company's email. How should the response team talk?
+= Over a separate channel that was agreed on before
+- By email with a secret subject line
+- In the public chat of the company
+- Not at all until it is over
+: Out-of-band communication belongs in the plan.
+
+op2 A gang demands money. Who should decide and talk with them?
+= Management with lawyers and specialists
+- The technician who found the note
+- The newest member of the team
+- Each employee on their own
+: Law, insurance and ethics are involved.
+
+op2 What is the goal of root cause analysis?
+= To find what must change so that it does not happen again
+- To find the person who made the mistake and must be blamed
+- To delete the logs
+- To write a longer report
+: Keep asking why.
+
+op2 Personal data of EU customers was stolen. Within what time must the authority usually be told?
+= 72 hours
+- 30 days
+- 6 months
+- Never, if the data was encrypted with MD5
+: GDPR. It counts from the moment you know about it.
+
+@forens
+
+op1 What do you collect first?
+= Memory (RAM)
+- The hard disk
+- Backups
+- Printed papers
+: It disappears first.
+
+op2 Why does an investigator use a write blocker?
+= So that the original disk is not changed
+- So that the copy is made in less time
+- So that the disk is encrypted
+- So that nobody can read the copy
+: Even connecting a disk can change it.
+
+op2 How do you show that a copy equals the original?
+= Both have the same hash
+- Both have the same name
+- Both have the same size
+- Both are in the same room
+: One changed bit would give another hash.
+
+op2 What does the chain of custody document?
+= Who had the evidence, when and why
+- Which passwords were found on the disk
+- How the attacker got in
+- Which laws were broken
+: A gap can make the evidence worthless in court.
+
+op3 An investigator opens files on the original disk "just to look." What is the problem?
+= Times and data on the original change
+- The files become larger each time they are opened
+- The disk becomes slower
+- Nothing, if she closes them again
+: Work on a copy, always.
+
+op2 Put the evidence in the order of volatility.
++ CPU cache
++ Memory
++ Disk
++ Backup tapes
+: From seconds to years.
+
+op2 A company expects a lawsuit. What is the first step for its data?
+= A legal hold
+- A cleanup of old email
+- A new retention plan
+- A penetration test
+: Nothing that could matter may be deleted.
+
+op2 A cloud server was hacked. You cannot touch the hardware. What is a quick way to keep its state?
+= A snapshot
+- A photo of the data center
+- A restart
+- A new password
+: Copy it to a safe account, and work on the copy.
+
+op2 What is e-discovery?
+= Finding and handing over electronic data for a court case
+- Searching the internet for flaws in your own web servers
+- A scan for open ports
+- The first step of a penetration test
+: Lawyers and IT work together here.

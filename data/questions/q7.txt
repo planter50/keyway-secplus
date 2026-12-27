@@ -1,0 +1,396 @@
+@assets
+
+op1 Why does each asset need an owner?
+= Someone must be responsible for it
+- The law forbids assets without a name
+- It makes the asset faster
+- Only owners can turn it on
+: Without an owner, nobody patches it and nobody misses it.
+
+op2 Which method works on an SSD that will be used again?
+= Cryptographic erase
+- Degaussing
+- Shredding
+- Incineration
+: It destroys the key. A magnet does nothing to an SSD.
+
+op2 What does degaussing do to a hard disk?
+= It removes the data, and the disk can no longer be used
+- It encrypts the disk with a new key, so that it can be sold
+- It deletes only the empty files
+- It makes the disk faster
+: For magnetic media that you want to retire.
+
+op2 A company gives 200 old disks to a service for shredding. What proof should it get?
+= A certificate of destruction
+- A certificate signing request
+- A service level objective
+- A business impact analysis
+: With date and serial numbers.
+
+op3 A retention plan says that email is deleted after two years. A court case needs older email. What applies?
+= The legal hold stops the deletion
+- The retention plan, because it is older
+- The email may be deleted if it is embarrassing
+- The IT team decides alone
+: A legal hold comes before every deletion date.
+
+op2 Put the life of a laptop in order.
++ Buy it from an approved supplier
++ Assign it to an owner
++ Patch and monitor it
++ Take it back
++ Erase the disk and keep the proof
+: From purchase to disposal.
+
+op2 A scan finds 12 devices that are not in the inventory. What is the scan an example of?
+= Enumeration
+- Sanitization
+- Certification
+- Attestation
+: Finding out what is really there.
+
+op2 Why is buying network devices from an unknown online seller a security problem?
+= They may be fake or changed
+- They are always too slow
+- They cannot be encrypted
+- They have no color
+: Procurement is part of supply chain security.
+
+op2 An employee "deletes" files by emptying the recycle bin and sells the laptop. What is true?
+= The data can often be recovered
+- The data is gone for good
+- The laptop will not start anymore
+- The files are now encrypted
+: Only the entry was removed. Sanitize the disk.
+
+@scan
+
+op1 What is the difference between a vulnerability scan and a penetration test?
+= The scan lists possible flaws, and in the test a person tries to use them
+- The scan needs permission, and the test does not
+- The scan is done by hand, and the test is automatic
+- There is no difference
+: "Might" and "I did." Both need permission.
+
+op2 Which scan gives more detail and fewer false positives?
+= A credentialed scan
+- A non-credentialed scan
+- A scan from the internet
+- A scan without a target list
+: It can look at installed versions from inside.
+
+op2 A company pays outsiders for each flaw that they report. What is this?
+= A bug bounty program
+- A penetration test
+- An internal audit
+- A honeypot
+: Many eyes, paid by result.
+
+op2 A researcher finds a flaw, tells the vendor, and waits 90 days before she publishes it. What is this?
+= Responsible disclosure
+- Blackmail
+- A zero-day attack
+- An exception
+: The vendor gets time for a patch.
+
+op2 Which tool shows which IP addresses are in use and by what?
+= IPAM
+- DKIM
+- UPS
+- OCSP
+: IP address management also helps you find unknown devices.
+
+op3 A company uses many open-source packages. How does it learn about a new flaw in one of them?
+= By monitoring its packages against flaw databases
+- By waiting for a customer to complain
+- By reading the source code each morning
+- By asking each developer once a year for a list
+: Package monitoring, together with an SBOM.
+
+op2 Laptops are rarely in the office during the weekly scan. What helps?
+= A scan agent on each laptop
+- A scan that runs twice each hour in the office
+- A larger scanner
+- A ban on working from home
+: The agent checks and reports wherever the laptop is.
+
+op2 Match each method with what it finds best.
+[Static analysis] A password in the source code
+[Dynamic analysis] SQL injection in the running app
+[CSPM] A public storage bucket
+[Network scan] An old version of a file server
+: No single method sees everything.
+
+op2 What must exist before any penetration test starts?
+= Written permission with a scope
+- A ransom note
+- A full backup of the internet
+- A new firewall
+: Without it, the test is a crime.
+
+@prior
+
+op1 A scanner reports a flaw that is not there. What is this?
+= A false positive
+- A false negative
+- A true positive
+- A zero-day
+: Confirm before you spend the night on it.
+
+op2 Which flaw do you fix first?
+= CVSS 7.8, on the public VPN gateway, used in attacks now
+- CVSS 9.8, on a lab computer without a network
+- CVSS 8.1, on an internal test server, no known attack
+- CVSS 5.0, on a printer in a locked room
+: Exposed and exploited beats a higher score.
+
+op2 A machine cannot be patched until the vendor releases a fix. What do you do now?
+= Isolate it and watch it closely
+- Nothing until the patch comes
+- Remove it from the report
+- Give it a public address
+: A compensating control bridges the time.
+
+op2 The business wants to keep an old system for another year. What is needed?
+= A written exception, approved by the risk owner, with an end date
+- A phone call to the help desk
+- A promise by the user to be careful and to report all problems
+- A new name for the system
+: Someone with authority accepts the risk, on paper.
+
+op2 How do you prove that a patch worked?
+= Scan again
+- Ask the person who installed it
+- Look at the invoice
+- Wait for the next attack
+: A clean rescan is evidence.
+
+op3 A patch is installed, but the flaw is still found. The server has been running for 200 days without a restart. What is likely?
+= The patch is not active until the restart
+- The scanner is broken
+- The patch was for another country
+- The flaw cannot be fixed
+: The old code is still in memory.
+
+op2 Put the vulnerability cycle in order.
++ Find
++ Confirm
++ Prioritize
++ Fix
++ Verify
++ Report
+: Then it starts again.
+
+op2 Which TWO facts make a flaw more urgent?
+= It is in the KEV catalog
+= The system faces the internet
+- The system has a long name
+- The flaw was found on a Friday
+- The scanner is new
+: Used, and reachable.
+
+op2 Cyber insurance is a useful answer to a flaw because of what?
+= It pays part of the cost if something happens
+- It removes the flaw from the system
+- It makes patches unnecessary
+- It lowers the CVSS score
+: It transfers cost. The flaw stays.
+
+@siem
+
+op1 What does a SIEM do?
+= It collects logs in one place and connects events
+- It encrypts all of the laptops
+- It gives out IP addresses to all of the devices
+- It makes backups
+: Security information and event management.
+
+op2 A SIEM links a failed login, a new admin account and a large download into one alert. What is this?
+= Correlation
+- Archiving
+- Tokenization
+- Quarantine
+: Together they tell a story.
+
+op2 Analysts get 4,000 alerts a day and start to ignore them. What is the best answer?
+= Tune the rules, so that fewer false alerts come
+- Turn off the SIEM at night
+- Give each analyst twice as many alerts as before
+- Close all alerts at once each evening
+: Alert fatigue lets the real one slip through.
+
+op2 Events from two servers do not line up. One is seven minutes behind. What do you fix?
+= Time synchronization with NTP
+- The size of the log files
+- The names of the servers
+- The encryption of the logs
+: Without a common clock there is no timeline.
+
+op2 Which is an advantage of agentless monitoring?
+= Nothing has to be installed on the devices
+- It also works while the devices are offline
+- It always gives more detail
+- It needs no login anywhere
+: Useful for switches, printers and guests.
+
+op3 A rule alerts on every failed login. What is a better rule?
+= More than ten failures from one address in five minutes, followed by a success
+- Every login of any kind on every system, at any time of the day or the night
+- No rule at all, since users make mistakes
+- An alert once a year with a summary
+: Look for the pattern and not for the single event.
+
+op2 Why does a company archive logs for a year?
+= An intrusion is often found months later
+- Old logs make the searches in the SIEM faster
+- Attackers cannot read old logs
+- Logs become more exact with age
+: Also, laws and contracts may demand it.
+
+op2 Put the way of an event in order.
++ A system writes a log line
++ The line is sent to the collector
++ The SIEM brings it into a common format
++ A rule raises an alert
++ An analyst decides
+: Collect, normalize, correlate, alert, act.
+
+op2 What does "quarantine" mean as an answer to an alert?
+= The suspicious file or device is cut off
+- The alert is deleted
+- The user is sent home for two weeks
+- The log is archived
+: It can do no harm while you look at it.
+
+@logs
+
+op1 Which protocol is the usual way to send log messages to a central server?
+= Syslog
+- SMTP
+- FTP
+- DHCP
+: Severity 0 is an emergency, and 7 is debug.
+
+op2 You want to know how much data went to an address, but you do not need the contents. What do you use?
+= NetFlow
+- A packet capture
+- An antivirus log
+- A heat map
+: Who, when, how much.
+
+op2 A switch sends a message by itself that a power supply has failed. What is this?
+= An SNMP trap
+- A DNS zone transfer
+- A CSR
+- An ARP reply
+: Traps come without being asked for.
+
+op2 Which source shows that Word started PowerShell on a laptop?
+= The endpoint log
+- The firewall log
+- The badge system
+- The DNS record
+: Processes are seen on the endpoint.
+
+op3 An attacker had admin rights on a server and deleted its logs. Where can you still find them?
+= On the central log server, if they were sent there at once
+- In the attacker's own logs on the same server
+- In the user manual of the server
+- Nowhere, in any case
+: That is why logs leave the system right away.
+
+op2 What is SCAP used for?
+= Automatic checks of systems against a benchmark
+- Sending email safely
+- Copying badges
+- Sharing files between two offices
+: A common language for security checks.
+
+op2 When was a photo taken, and with which camera? Where do you look?
+= In the metadata
+- In the firewall log
+- In the certificate
+- In the routing table
+: Data about data.
+
+op2 What does this line show?
+` 14:02:11 DENY TCP 203.0.113.9:51544 -> 10.0.5.20:3389
+= A blocked attempt to reach remote desktop
+- A successful remote desktop login
+- A normal website visit
+- A failed DNS lookup
+: DENY, and port 3389.
+
+op2 Match each question with the best source.
+[Firewall log] Was the connection blocked?
+[Packet capture] What exactly was sent?
+[Identity provider log] From where did she log in?
+[Camera] Who sat at the desk?
+: Pick the witness who was there.
+
+@auto
+
+op1 What is a good task to automate?
+= Creating the same accounts for each new hire
+- Deciding about a court case
+- Talking with an angry customer
+- Choosing a new office
+: The same steps, again and again.
+
+op2 A cloud tool closes any storage bucket that becomes public. What is this?
+= A guardrail
+- A honeypot
+- A captive portal
+- A backout plan
+: It keeps people from driving off the road.
+
+op2 What does SOAR add to a SIEM?
+= It runs playbooks that react by themselves
+- It stores the logs on tape
+- It replaces all of the analysts
+- It encrypts the network
+: Orchestration, automation and response.
+
+op3 A script blocks each address that causes an alert. One day it blocks the company's own mail server. What was missing?
+= A list of addresses that it must never block, and an approval for large steps
+- A faster script that blocks even more addresses at once
+- A second script that blocks the first one
+- A longer list of alerts
+: Automatic mistakes happen at the speed of a machine.
+
+op2 The only person who understood an important script has left. Which risk is this?
+= Technical debt
+- Data sovereignty
+- Escrow
+- Evasion
+: Document it, and make sure that two people know it.
+
+op2 An AI tool plans steps and carries them out by itself in your systems. What is this called?
+= Agentic AI
+- A static signature
+- A rainbow table
+- A heat map
+: Give it few rights, log everything, and approve the big steps.
+
+op2 Which step belongs in a CI/CD pipeline for security?
+= Scan the code and its packages at each change
+- Let every developer publish directly to production
+- Turn off tests to save time
+- Keep passwords in the code
+: Small checks each time beat one large check a year.
+
+op2 For which action should a person always approve?
+= Deleting all old backups
+- Looking up an address in a threat feed
+- Opening a ticket
+- Adding a tag to an alert
+: It cannot be undone.
+
+op2 Which TWO are benefits of automation?
+= The same result every time
+= Faster reaction
+- No more need for documentation
+- No single point of failure
+- Mistakes cannot happen anymore
+: It also brings cost, complexity and new points of failure.

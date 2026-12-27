@@ -1,0 +1,365 @@
+@pki
+
+gc1 Who signs certificates?
+= A certificate authority
+- A domain controller
+- A web browser
+- A load balancer
+: The CA vouches that the public key belongs to the name.
+
+gc2 A server's private key was stolen. Which list or service tells browsers not to trust its certificate anymore?
+= CRL or OCSP
+- DNS or DHCP
+- CSR or SAN
+- TPM or HSM
+: The certificate must be revoked, and these two spread the news.
+
+gc2 What does a certificate signing request contain?
+= The public key and the name of the server
+- The private key and a password
+- The symmetric session key
+- The list of revoked certificates
+: The private key never leaves the server.
+
+gc2 Which names does a certificate for `*.example.com` cover?
+= `mail.example.com`
+- `mail.eu.example.com`
+- `example.org`
+- `examplecom.net`
+: One level below the domain, and no more.
+
+gc3 A company wants to protect the keys of its own CA in a device that is fast, resists tampering and serves many servers. What fits?
+= A hardware security module
+- A TPM in one laptop
+- A password manager on a file share
+- A self-signed certificate
+: An HSM is made for this. A TPM protects a single computer.
+
+gc2 Browsers show a warning on an internal website. Its certificate has the same subject and issuer. What is the reason?
+= It is self-signed
+- It was revoked
+- It is a wildcard certificate
+- It uses elliptic curves
+: No trusted CA stands behind it.
+
+gc2 Why is the root CA kept offline?
+= If its key were stolen, all certificates below it would be worthless
+- It is too slow for the network and would delay each of the websites
+- Browsers are not allowed to know about it
+- It signs thousands of certificates a day
+: Intermediate CAs do the daily work.
+
+gc3 Web pages open slowly, because each browser asks the CA about the certificate. What helps?
+= OCSP stapling
+- A longer key
+- A second CRL
+- Turning off TLS
+: The web server brings a fresh, signed answer along.
+
+gc2 Put the steps to get a certificate in order.
++ Create a key pair
++ Send the signing request
++ The CA checks the request
++ The CA signs the certificate
++ Install the certificate
+: The private key stays on the server the whole time.
+
+@cryptouse
+
+gc1 A laptop with full disk encryption is stolen while it is switched off. What can the thief read?
+= Nothing useful
+- All files
+- All emails, but none of the other files
+- Only the pictures
+: Without the key, the disk is only noise.
+
+gc2 Malware runs on a laptop while the user is logged in. The disk is encrypted. Can the malware read the files?
+= Yes, because the disk is unlocked while the user works
+- No, because full disk encryption stops all malware
+- Only if the laptop has a TPM
+- Only files that are larger than 1 GB
+: Disk encryption protects a device that is off.
+
+gc2 Which change replaces a clear-text protocol with a safe one for remote administration?
+= Telnet to SSH
+- HTTPS to HTTP
+- SFTP to FTP
+- SSH to Telnet
+: SSH uses port 22 and encrypts everything.
+
+gc2 A secret message is hidden in the pixels of a holiday photo. What is this called?
+= Steganography
+- Tokenization
+- Hashing
+- Salting
+: The message is hidden, and not only made unreadable.
+
+gc2 A payment system keeps a random stand-in in place of the card number. The real number is in a separate vault. What is this?
+= Tokenization
+- Data masking
+- Steganography
+- Key escrow
+: There is no mathematical link between the two.
+
+gc3 A government agency must keep files secret for 30 years. Which threat is a reason to plan for post-quantum encryption now?
+= Attackers can store the data today and decrypt it later
+- AES-256 was broken last year
+- Quantum computers make all hashes useless today
+- Certificates will no longer have an end date
+: "Harvest now, decrypt later." Long-lived secrets move first.
+
+gc2 Match each need with the level of encryption.
+[Full disk] Laptop left in a train
+[File] One contract sent to a lawyer
+[Column] Support staff must not see ID numbers
+[Transport] Login on a website
+: Ask against whom you protect, and where the data is.
+
+gc2 An old printer can speak only SNMPv1. Why is that a problem?
+= It sends its password (community string) in clear text
+- It needs a certificate from a public CA
+- It uses too much bandwidth
+- It works only with IPv6
+: SNMPv3 adds encryption and a real login.
+
+@actors
+
+tv1 Which threat actor usually wants money above all?
+= Organized crime
+- Hacktivist
+- Nation-state
+- Unskilled attacker
+: Ransomware gangs are businesses.
+
+tv2 A website of a city council is replaced by a political slogan. Who is the most likely actor?
+= A hacktivist
+- A competitor
+- An organized crime group
+- A nation-state with a long-term plan
+: The message is the goal.
+
+tv2 What sets a nation-state apart from most other actors?
+= Large resources and much patience
+- The use of ready-made tools from the internet
+- The wish for quick money
+- A lack of any clear goal
+: Custom tools, long stays, strategic targets.
+
+tv2 An administrator copies source code on her last day and gives it to a rival. Which actor is she?
+= A malicious insider
+- An unintentional insider
+- A hacktivist
+- A nation-state
+: She had access, and she did it on purpose.
+
+tv2 A teenager uses a tool from a video to knock a school website offline. Which term fits?
+= Unskilled attacker
+- Advanced persistent threat
+- Insider
+- Competitor
+: Little skill, ready-made tools, usually for attention.
+
+tv3 A design firm loses only the drawings for one product. Three weeks later a rival shows the same product. Which motive fits best?
+= Espionage by a competitor
+- Service disruption by a hacktivist
+- Chaos by an unskilled attacker
+- Revenge by a former customer
+: Nothing else was touched, and someone profited.
+
+tv2 What does "persistent" mean in advanced persistent threat?
+= The attacker stays in the network for a long time
+- The attacker sends the same email many times
+- The malware cannot be removed by anybody
+- The attack comes back each year
+: Quiet and long, often for months.
+
+tv2 Match each clue with the actor.
+[Nation-state] Custom malware, eleven months inside
+[Organized crime] Ransom note with a discount
+[Hacktivist] Protest text on a home page
+[Insider] Files copied by an employee who gave notice
+: Look at goal, patience and access.
+
+@intel
+
+tv1 What is a CVE?
+= A number for one known vulnerability
+- A score for how severe a flaw is
+- A type of malware
+- A list of attackers
+: The score is CVSS. The kind of flaw is CWE.
+
+tv2 A flaw has a CVSS score of 8.1. What severity is that?
+= High
+- Critical
+- Medium
+- Low
+: 7.0 to 8.9 is high, and 9.0 and up is critical.
+
+tv2 Which question does CISA's KEV catalog answer?
+= Is this flaw known to be used in real attacks?
+- How much will the patch cost?
+- Which company has the best firewall?
+- Who wrote the malware?
+: Known Exploited Vulnerabilities.
+
+tv2 Attackers use a flaw before the vendor has a patch. What is this called?
+= A zero-day
+- A false positive
+- A legacy flaw
+- A misconfiguration
+: The vendor had zero days to fix it.
+
+tv3 Your bank wants quick tips about attacks on other banks. Which source fits best?
+= An information sharing group for the industry (ISAC)
+- A general news site that reports on large companies
+- The vendor's sales team
+- A public social network
+: Members share what they see with each other.
+
+tv2 What is the difference between a threat and a vulnerability?
+= A threat could do harm, and a vulnerability is the weakness that it uses
+- A threat is a score, and a vulnerability is a number
+- A vulnerability is always a person
+- There is no difference
+: The burglar is the threat. The open window is the vulnerability.
+
+tv2 Which pair is used to describe and send threat data between organizations?
+= STIX and TAXII
+- SPF and DKIM
+- RTO and RPO
+- SAML and OAuth
+: STIX is the language, and TAXII is the transport.
+
+tv2 Put the intelligence cycle in order.
++ Plan
++ Collect
++ Process
++ Analyze
++ Share
++ Get feedback
+: Start with the question, and end with "did it help?"
+
+tv3 A flaw has a score of 9.8 on a test machine without network access. Which statement is right?
+= Its severity is critical, but the risk for the company is low
+- It must be fixed before everything else
+- The score must be wrong
+- A machine without a network cannot have flaws
+: CVSS measures severity. Risk depends on your environment.
+
+@vecmsg
+
+tv1 What is phishing by text message called?
+= Smishing
+- Vishing
+- Whaling
+- Quishing
+: SMS plus phishing.
+
+tv2 A sticker with a new QR code covers the real one on a parking meter. What is this?
+= Quishing
+- Vishing
+- A watering hole
+- Tailgating
+: The code leads to a fake payment page.
+
+tv2 A web page says, "To prove that you are human, press Windows+R, paste and press Enter." What is happening?
+= A fake CAPTCHA makes the user run a command
+- A normal check against robots
+- A browser update
+- A test of the keyboard
+: No real CAPTCHA asks you to run something.
+
+tv2 Why do attackers put malware into a ZIP file with a password?
+= The mail scanner cannot look inside
+- The file becomes smaller
+- The receiver trusts passwords more than links
+- ZIP files are always run at once
+: The password stands in the message, so the victim can open it.
+
+tv3 A user logged in with MFA this morning. In the afternoon her mailbox is read from another country, and there was no new login. What was most likely stolen?
+= Her session cookie
+- Her password only
+- Her security key
+- Her public key
+: The attacker took over a session that was already open.
+
+tv2 Staff of several energy companies got malware from the website of a trade fair. What is this attack called?
+= Watering hole
+- Spear phishing
+- Typosquatting
+- Pretexting
+: The attacker infected a place that the victims visit.
+
+tv2 A file is named `report.pdf.exe`. What is the trick?
+= Windows may hide the last ending, so that it looks like a PDF
+- PDF files with two endings open faster
+- The file is encrypted twice
+- The ending `.exe` means that the file is safe
+: Show file endings on all computers.
+
+tv2 Match each vector with an example.
+[Message] A text about a missed delivery
+[File] A spreadsheet that asks you to enable macros
+[Browser] An extension that reads every page
+[Voice] A call from "the bank"
+: Know the road, and you know where to put the barrier.
+
+@vecother
+
+tv1 Someone slips through a secure door behind an employee who does not notice. What is this?
+= Tailgating
+- Shoulder surfing
+- Dumpster diving
+- Phishing
+: If the employee lets the person in on purpose, it is piggybacking.
+
+tv2 A trusted program installs an update that contains a back door. Which vector is this?
+= Supply chain
+- Removable media
+- Watering hole
+- Unsecure wireless
+: The vendor was attacked, and its customers trusted the signed update.
+
+tv2 An attacker uses only PowerShell and tools that came with Windows. Why is this hard to find?
+= There is no new malware file for antivirus to detect
+- PowerShell leaves no traces of any kind
+- Windows tools cannot be logged
+- The attacker must be an employee
+: Living off the land. Look at behavior and not at files.
+
+tv2 What helps you find out in minutes whether your programs use a library with a new flaw?
+= A software bill of materials
+- A service level agreement
+- A certificate revocation list
+- A heat map
+: The SBOM lists the parts of each program.
+
+tv3 One hacked account at an IT provider led to ransomware at 40 of its customers. Which measure at the customers would have helped most?
+= Limiting the provider's access and requiring MFA for it
+- Buying larger hard disks
+- Longer passwords for their own staff, changed each month
+- A new logo for the provider
+: Trusted access needs the strongest control.
+
+tv2 A visitor connects a laptop to a network port in the lobby and reaches internal servers. What should have been in place?
+= Network access control, or the port turned off
+- A longer Wi-Fi password
+- A DMARC record
+- A second internet line with its own address range
+: Open wired ports are doors as well.
+
+tv2 Which TWO reduce the danger of USB sticks?
+= Blocking USB storage by policy
+= Teaching staff to hand found sticks to IT
+- Labeling all sticks with a name
+- Plugging them into an older computer first
+- Formatting them at home
+: Do not plug it in, not even into an old computer.
+
+tv2 What is the danger of an MSP as a vector?
+= One break-in opens the way to many customers
+- It cannot use encryption
+- It always works from another country
+- Its staff cannot be trained
+: Attackers get many victims for the price of one.

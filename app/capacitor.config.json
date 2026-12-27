@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.planter50.keywaysecplus",
+  "appName": "Keyway",
+  "webDir": "www",
+  "backgroundColor": "#3cc3cf",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "LIGHT", "initialViewportFitValueHint": "cover" },
+    "LocalNotifications": { "smallIcon": "ic_stat_keyway", "iconColor": "#086a7a" }
+  }
+}

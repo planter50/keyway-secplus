@@ -1,0 +1,155 @@
+cia | The three goals of security | Confidentiality, integrity, availability
+cia | What does AAA stand for? | Authentication, authorization, accounting
+cia | What gives non-repudiation? | A digital signature
+controls | The four control **categories** | Technical, managerial, operational, physical
+controls | The six control **types** | Preventive, deterrent, detective, corrective, compensating, directive
+controls | A "Beware of the dog" sign is which type of control? | Deterrent
+controls | You cannot patch, so you isolate. Which type of control is this? | Compensating
+ztp | The motto of zero trust | Never trust, always verify
+ztp | Separation of duties in one sentence | No person can finish a risky task alone
+ztp | A door system with two doors that never open together | Access control vestibule
+change | What must every change have in case it fails? | A backout plan
+change | When are changes made? | In a maintenance window
+sym | How many keys does symmetric encryption need? | One, shared by both sides
+sym | Ana sends Ben a secret with asymmetric encryption. Which key? | Ben's public key
+sym | Which key makes a digital signature? | The sender's private key
+sym | AES key sizes | 128, 192 and 256 bits
+hash | Length of a SHA-256 hash | 256 bits, or 64 hex characters
+hash | Why add a salt? | Equal passwords then get different hashes, and rainbow tables fail
+hash | Two old hash functions that you should not use | MD5 and SHA-1
+hash | Key stretching methods | Argon2, bcrypt, PBKDF2
+pki | What is in a CSR? | Your name and your **public** key
+pki | CRL or OCSP: which one asks about a single certificate? | OCSP
+pki | For what is *.example.com valid? | For one level: shop.example.com, but not a.shop.example.com
+pki | Why is the root CA offline? | If its key is stolen, every certificate below it is worthless
+cryptouse | TPM or HSM: which one sits in a laptop? | TPM. An HSM serves a whole company
+cryptouse | Port of HTTPS | 443
+cryptouse | Port of SSH and SFTP | 22
+cryptouse | Port of LDAPS | 636
+cryptouse | Port of RDP | 3389
+actors | Who has the most money and patience? | A nation-state
+actors | What does organized crime want? | Money
+actors | What does a hacktivist want? | Attention for a cause
+intel | What does a CVE number name? | One known flaw
+intel | From which CVSS score is a flaw critical? | 9.0
+intel | What does the KEV catalog list? | Flaws that are used in real attacks
+intel | What is an ISAC? | A group that shares threat news within an industry
+vecmsg | Smishing, vishing, quishing | Text, voice, QR code
+vecmsg | What is a watering hole? | An infected website that the victims visit anyway
+vecother | Tailgating or piggybacking: which one has permission? | Piggybacking
+vecother | Attacking a big company through its small supplier | Supply chain attack
+surface | What is shadow IT? | Systems that staff use without telling IT
+surface | First thing to change on a new device | The default password
+flaws | Best defense against SQL injection | Parameterized queries
+flaws | What does `../` in a web address point to? | Directory traversal
+flaws | Whom does cross-site scripting attack? | The other visitors of a site
+flaws | A flaw that depends on who is faster | Race condition
+flaws | Attack in which a server calls an address that the attacker chose | SSRF
+malware | Which malware spreads by itself? | A worm
+malware | Which malware hides from the operating system? | A rootkit
+malware | Why can fileless malware beat antivirus? | It uses tools that are already there and leaves few files
+netatk | A copy of a real access point | Evil twin
+netatk | What does ARP poisoning achieve? | The attacker sits between the victim and the gateway
+netatk | What stops deauthentication attacks? | Protected management frames, required by WPA3
+netatk | What stops a replay attack? | A nonce or a timestamp
+social | An order that seems to come from the boss uses which principle? | Authority
+social | Fake invoice from a hacked supplier mailbox | Business email compromise
+social | The best control against deepfake calls | Call back on a known number
+creds | One password, many accounts | Password spraying
+creds | Leaked pairs from another site | Credential stuffing
+creds | Prompt after prompt until the user taps Approve | MFA push fatigue
+ai | Hidden text on a page gives orders to an AI | Indirect prompt injection
+ai | Bad examples in the training data | Poisoning
+ai | An AI invents a source | Hallucination
+ai | Two rules for an AI agent | Few rights, and a person approves big steps
+cloud | Who patches the operating system in IaaS? | The customer
+cloud | What always belongs to the customer in the cloud? | Data and accounts
+cloud | What does CSPM find? | Wrong settings in the cloud
+archm | What do containers share? | The kernel of the host
+archm | Biggest risk of infrastructure as code | One mistake is copied to every server
+archm | The strongest kind of separation | An air gap
+ot | What comes first in a plant? | Safety
+ot | How do you protect a controller that cannot be patched? | Put it in its own segment
+zones | Where does a public web server go? | In the screened subnet
+zones | Fail open or fail closed for a door on an escape route? | Open. People come first
+zones | IDS or IPS: which one blocks? | IPS
+remote | Which part of IPsec encrypts? | ESP
+remote | Split tunnel: what goes through the VPN? | Only company traffic
+remote | SSE plus SD-WAN | SASE
+ztarch | Who decides in zero trust? | The policy engine
+ztarch | Who carries out the decision? | The policy enforcement point
+datat | The three states of data | At rest, in transit, in use
+datat | Controller or processor: who decides why data is collected? | The controller
+datat | Owner or custodian: who makes the backups? | The custodian
+dataprot | Hashing or encryption: which one can be turned back? | Encryption
+dataprot | A stand-in for a card number, kept in a vault | Tokenization
+dataprot | Only the last four digits are shown | Masking
+avail | Hot, warm, cold: which one has equipment but old data? | Warm
+avail | RAID 5 can lose how many disks? | One
+avail | RAID 6 can lose how many disks? | Two
+avail | UPS or generator: which one starts at once? | The UPS
+backup | RPO or RTO: which one is about lost data? | RPO
+backup | The 3-2-1 rule | Three copies, two kinds of storage, one elsewhere
+backup | Full plus differential: how many backups to restore? | Two
+backup | Which backups survive ransomware with admin rights? | Immutable or offline ones
+cont | A test at a table | Tabletop exercise
+cont | Which document gives you RTO and RPO? | The business impact analysis
+firewall | What stands invisibly at the end of a rule list? | Implicit deny
+firewall | Where do narrow rules go? | Above the broad ones
+firewall | Which firewall stops SQL injection? | A web application firewall
+ids | No alert, but a real attack | False negative
+ids | What does 802.1X need in the background? | A RADIUS server
+mail | SPF, DKIM, DMARC | Which servers may send, a signature, and what to do if it fails
+mail | The strictest DMARC policy | p=reject
+endpoint | Allow list or deny list: which one is stricter? | Allow list
+endpoint | What can EDR do that antivirus cannot? | Show the history, and isolate the computer
+mobile | The company owns the phone, and private use is allowed | COPE
+mobile | What does WPA3 use in place of the old handshake? | SAE
+mobile | The safest EAP method | EAP-TLS, with certificates on both sides
+decoy | Honeypot, honeynet, honeyfile, honeytoken | Server, network, file, record
+decoy | SAST or DAST: which one needs the source code? | SAST
+decoy | Which cookie flag stops scripts from reading it? | HttpOnly
+assets | Does degaussing work on an SSD? | No. Shred it, or erase the key
+assets | What beats every deletion date? | A legal hold
+scan | Which scan has fewer false positives? | A credentialed scan
+scan | What must you have before a penetration test? | Written permission
+prior | CVSS 9.8 in a closed lab or 7.5 on the internet and in KEV? | The 7.5 first
+prior | How do you prove that a patch worked? | Rescan
+siem | What does correlation mean? | Connecting events from several sources
+siem | What fixes alert fatigue? | Tuning
+logs | Syslog level 0 and level 7 | Emergency and debug
+logs | Who talked to whom and how much, without contents | NetFlow
+logs | Which SNMP version is encrypted? | Version 3
+auto | What is a guardrail? | An automatic limit that stops dangerous settings
+auto | SIEM or SOAR: which one acts? | SOAR
+idlife | DAC, MAC, RBAC: who decides? | The owner, the label, the job
+idlife | What is privilege creep? | Rights add up, because nobody takes the old ones away
+sso | SAML, OAuth, OpenID Connect | Company login, permission, login on top of OAuth
+sso | What breaks Kerberos? | Clocks that are more than five minutes apart
+mfa | The factors | Know, have, are, and where you are
+mfa | FAR or FRR: which one is a security problem? | FAR, false acceptance
+mfa | What cannot be phished? | Passkeys and security keys
+pam | Rights for one hour | Just-in-time access
+pam | Account in a safe for emergencies | Break-glass account
+irproc | The steps of incident response | Preparation, detection, analysis, containment, eradication, recovery, lessons learned
+irproc | First step with ransomware on one PC | Isolate it from the network
+irproc | GDPR deadline to tell the authority | 72 hours
+forens | Order of volatility | CPU cache, memory, disk, backups
+forens | What proves that a copy is exact? | Equal hashes
+forens | Who had the evidence, and when? | Chain of custody
+gov | Policy, standard, procedure, guideline | What, how much, how, advice
+gov | The six functions of NIST CSF 2.0 | Govern, identify, protect, detect, respond, recover
+risk | SLE | Asset value x exposure factor
+risk | ALE | SLE x ARO
+risk | Four answers to a risk | Transfer, accept, avoid, mitigate
+risk | Risk that is left after controls | Residual risk
+vendor | SLA, NDA, MSA, SOW | Service, secrets, general terms, one project
+vendor | RFI, RFP, RFQ | Information, proposal, price
+vendor | SOC 2 Type I or Type II: which one covers a period of time? | Type II
+comply | HIPAA, PCI DSS, SOX, GDPR | Health, cards, financial reports, EU personal data
+comply | Is PCI DSS a law? | No, a contract standard
+audit | Black, white and gray box today | Unknown, known and partially known environment
+audit | The seven steps of the Cyber Kill Chain | Reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives
+audit | The four corners of the Diamond Model | Adversary, capability, infrastructure, victim
+aware | Best thing to do with a strange email | Report it
+aware | Which number shows that training works? | The share of people who report, and how quickly

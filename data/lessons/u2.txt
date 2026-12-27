@@ -1,0 +1,251 @@
+# pki | Certificates and PKI
+> A public key is only useful if you know whose it is. A certificate answers that.
+## The players
+A **certificate** ties a **public key** to a name. A trusted party signs it.
+| Part | Job |
+| **Certificate authority (CA)** | Checks requests and signs certificates |
+| **Root CA** | The top of the chain, the **root of trust**. Kept offline |
+| **Intermediate CA** | Signs day to day, so that the root stays safe |
+| **Registration authority (RA)** | Checks the identity of the person who asks |
+| **CSR** | Certificate signing request: your public key and your name |
+[widget:certchain]
+[order] Get a certificate for a website
+Create a key pair on the server
+Send a CSR with the public key to the CA
+The CA checks that you control the domain
+The CA signs and returns the certificate
+Install it on the server
+!! The **private key never leaves the server**, and it is **not** in the CSR.
+## Kinds of certificates
+| Kind | Use |
+| **Wildcard** `*.example.com` | All names one level below: `shop.example.com`, but not `a.shop.example.com` |
+| **SAN** | Several exact names in one certificate |
+| **Self-signed** | Signed by itself. Fine in a lab. Browsers warn |
+| **Third-party** | Signed by a public CA that browsers trust |
+| **Code signing** | Proves who made a program |
+## When a certificate goes bad
+A certificate ends at its expiry date. If the private key is stolen before that, it must be **revoked**.
+- **CRL**: a list of revoked certificates that you download. It can be hours old.
+- **OCSP**: ask about **one** certificate right now.
+- **OCSP stapling**: the web server brings a fresh, signed answer along, so the browser does not have to ask.
+[widget:certcheck]
+## Keeping keys safe
+| Tool | What it is |
+| **TPM** | A chip in a computer that holds keys, for example for disk encryption |
+| **HSM** | A strong box for keys in a data center, fast and tamper-resistant |
+| **Key management system** | Creates, rotates and retires keys in one place |
+| **Secure enclave** | A protected area inside a phone or processor |
+| **Key escrow** | A trusted party keeps a copy of a key, for recovery |
+! One device: **TPM**. A whole company or a CA: **HSM**.
+~ Expired certificates cause real outages. Ask who keeps the list of them at your workplace, and what happens when that person is on vacation.
+?q A web server's private key was copied by an attacker. The certificate is valid for months. What must happen?
+= Revoke the certificate and issue a new one with a new key
+* Wait until it expires
+* Renew the certificate with the same key
+* Move the certificate to another server
+: A new certificate with the old key would not help, because the thief has that key.
+
+# cryptouse | Where encryption is used
+> Same math, many places: the disk, the file, the database, the wire.
+## At which level?
+| Level | Protects against | Example |
+| **Full disk** | A stolen laptop | BitLocker, FileVault |
+| **Partition or volume** | Loss of one part of the disk | A data volume |
+| **File** | One file that travels | An encrypted archive |
+| **Database** | Theft of the database files | Transparent data encryption |
+| **Record or column** | Too much access inside the database | Only the card number is encrypted |
+| **Transport** | Listening on the network | TLS, IPsec, SSH |
+!! Full disk encryption protects a computer that is **off**. Once you log in, the disk is open, and malware can read everything you can.
+[widget:levelpick]
+## Swap the weak for the strong
+| In clear text | Encrypted |
+| HTTP, 80 | **HTTPS**, 443 |
+| FTP, 21 | **SFTP**, 22, or **FTPS**, 990 |
+| Telnet, 23 | **SSH**, 22 |
+| LDAP, 389 | **LDAPS**, 636 |
+| SMTP, 25 | SMTP with **STARTTLS**, 587 |
+| SNMPv1 and v2c | **SNMPv3** |
+[widget:ports]
+## Hiding is not encrypting
+**Obfuscation** makes data hard to read or find. It is a help and not a strong wall.
+| Method | What happens |
+| **Steganography** | Data is hidden inside a picture or sound |
+| **Tokenization** | A stand-in value replaces the real one, which stays in a vault |
+| **Data masking** | Part is covered, so that only `4417` shows |
+! "Hidden in an image" is **steganography**. "Replaced with a value that has no mathematical link" is **tokenization**.
+^ **Blockchain** and the **open public ledger** appear only in the older outline: a shared list of records in which each block carries the hash of the block before it, so that nobody can change old entries unnoticed.
+## The quantum question
+A large quantum computer could break RSA and ECC. AES-256 would hold. **Post-quantum** methods are ready: in 2024 NIST published **ML-KEM** for key exchange and **ML-DSA** for signatures. Some attackers **harvest now and decrypt later**, so long-lived secrets should move first.
+~ Walk through one piece of data at work, such as a customer's address. Where is it stored, where does it travel, and where is it in clear text? You just did a small assessment.
+?q A company wants database administrators to manage the customer table without being able to read card numbers. Which level fits best?
+= Column encryption
+* Full disk encryption
+* TLS
+* A separate partition for the database
+: Disk and transport encryption are open to someone who is logged in to the database.
+
+# actors | Who attacks, and why
+> Name the actor, and you can guess the goal, the patience and the next step.
+## The cast
+| Actor | Money and skill | Usual reason |
+| **Nation-state** | Very high | Spying, war, politics |
+| **Organized crime** | High | Money |
+| **Hacktivist** | Low to medium | A cause |
+| **Insider** | Has access already | Revenge, money, or a mistake |
+| **Unskilled attacker** | Low, uses ready-made tools | Attention, chaos |
+| **Competitor** | Medium | Trade secrets |
+| **Terrorist** | Varies | Fear, ideology |
+[widget:actorpick]
+## Three questions about any actor
+- **Internal or external?**
+- **How many resources and how much money?**
+- **How much skill?** From copied scripts to custom zero-days.
+An **advanced persistent threat (APT)** gets in quietly and **stays**, for months or years. It is usually a state, or a group that a state pays.
+## The insider
+Insiders are dangerous, because they are already past the wall.
+[sort] On purpose or by accident?
+Malicious insider: Copies the customer list before joining a rival | Plants a logic bomb after a bad review
+Unintentional insider: Clicks on a phishing link | Sends a file to the wrong address | Turns off a control to get work done
+^ The older outline lists **shadow IT** as a threat actor. The new one lists it as a weakness. The idea is the same: devices and apps that IT does not know about.
+## Motives
+**Data theft, spying, service disruption, blackmail, money, beliefs, ethics, revenge, chaos and war.** An **ethical hacker** breaks in with permission.
+! "Long term, quiet, custom tools" is a **nation-state**. "Website defaced with a slogan" is a **hacktivist**. "Pay in cryptocurrency" is **organized crime**.
+~ Ask who would want what your workplace has. A bakery and a missile plant have different enemies, and they need different defenses.
+?q Attackers were in a defense contractor's network for eleven months. They used custom malware and took only engine designs. Who is the likely actor?
+= A nation-state
+* A hacktivist
+* An unskilled attacker
+* An unintentional insider
+: Patience, custom tools and strategic data. A criminal would have asked for money long ago.
+
+# intel | Threat intelligence and CVEs
+> Know what is out there, how it is numbered, and how bad it is.
+## Threat, vulnerability, risk
+| Word | Meaning | House example |
+| **Vulnerability** | A weakness | A window that does not lock |
+| **Threat** | Something that could use it | A burglar |
+| **Likelihood** | How probable it is | A busy or a quiet street |
+| **Impact** | How bad it would be | What is inside |
+| **Risk** | Likelihood and impact together | How worried you should be |
+[sort] Threat or vulnerability?
+Threat: A ransomware gang | A hurricane | An angry employee
+Vulnerability: An unpatched server | A default password | A door without a lock
+## Where intelligence comes from
+| Source | What it gives | Watch out |
+| **Open source (OSINT)** | News, forums, public reports | Quality varies |
+| **Commercial feeds** | Checked and fast | Costs money |
+| **Sharing groups (ISAC)** | Tips from your own industry | You should give as well as take |
+| **Government** | Advisories, such as CISA's | Can be slow |
+| **Dark web** | Stolen data, talk among criminals | Leave it to specialists |
+**STIX** is the format for sharing threat data, and **TAXII** is the way to send it. An **indicator of compromise (IOC)** is a piece of evidence, such as a file hash or an address.
+[order] The intelligence cycle
+Plan: what do we need to know?
+Collect the data
+Process it into a usable form
+Analyze it
+Share it with those who need it
+Get feedback
+## The number and the score
+- **CVE**: the ID of one known flaw, such as `CVE-2021-44228`.
+- **CWE**: the **kind** of mistake, such as SQL injection.
+- **CVSS**: a score from 0 to 10 for how **severe** it is.
+- **NVD**: the US database that adds detail to CVEs.
+- **CISA KEV**: flaws that are known to be used in real attacks.
+[widget:cvss]
+| Score | Severity |
+| 9.0 to 10.0 | Critical |
+| 7.0 to 8.9 | High |
+| 4.0 to 6.9 | Medium |
+| 0.1 to 3.9 | Low |
+!! CVSS measures **severity, not your risk**. A 9.8 on a lab machine with no network can wait. A 7.5 on your public website that criminals use today cannot.
+[order] From mistake to fix
+Introduced in the code
+Discovered
+Disclosed to the vendor
+Patch published
+Patch installed
+: **Zero-day**: attackers use the flaw before the vendor has a patch.
+~ Sign up for CISA's free alerts. Reading one each week teaches you the vocabulary faster than any list.
+?q Two flaws were found. One has a CVSS of 9.8, on an isolated test machine. The other has 7.5, is in CISA's KEV catalog, and is on the public web server. Which is first?
+= The 7.5 on the web server
+* The 9.8, because the score is higher
+* Neither, until the next quarter
+* Both at exactly the same time
+: Used in real attacks and reachable from the internet beats a higher number that nobody can reach.
+
+# vecmsg | Ways in: messages, files and browsers
+> The road the attack takes. Most roads run through someone's inbox.
+## Vector or surface?
+A **vector** is the **path** that an attack uses. The **attack surface** is **everything** that could be attacked. Fewer paths and fewer doors mean less risk.
+## Messages
+| Channel | Name of the trick |
+| Email | **Phishing** |
+| Text message, RCS | **Smishing** |
+| Phone call | **Vishing** |
+| QR code | **Quishing** |
+| Chat and collaboration tools | A fake coworker in a team chat |
+[widget:phish]
+**QR codes** are popular with attackers. A person cannot read them, a mail filter may not check them, and they move the victim **to a phone** that the company does not protect.
+## Files and pictures
+- **Documents with macros** run code when you allow it.
+- **Images** such as SVG can carry scripts.
+- **Archives with a password** hide malware from the scanner.
+- A **double ending** such as `invoice.pdf.exe` hides behind Windows' habit of not showing known endings.
+[widget:lookalike]
+## The browser
+- **Watering hole**: the attacker infects a website that the target group visits.
+- **Fake CAPTCHA**: "To prove you are human, press Windows+R, paste and press Enter." The clipboard holds a command. No real CAPTCHA asks for that.
+- **Session tokens and cookies**: whoever steals the cookie is logged in, **without** the password and without MFA.
+- **Malicious extensions** can read every page.
+!! MFA protects the **login**. It does not protect a session that has already started. Stolen cookies are why short sessions and device checks matter.
+[sort] Which vector?
+Message: A text about a missed package | A call from "the bank"
+File: A spreadsheet that asks you to enable content | A song in a password-protected archive
+Browser: A page that tells you to paste a command | An extension that reads every site
+^^ The new outline adds **RCS**, **QR codes**, **CAPTCHA abuse** and **session tokens**.
+~ Report the strange message even if you did not click. The next person will.
+?q Employees of an aerospace company got malware after visiting the website of an aerospace trade magazine. What is this?
+= A watering hole attack
+* Vishing
+* A brute-force attack
+* Typosquatting
+: The attacker poisoned a place that the targets visit anyway. Nobody had to click on an email.
+
+# vecother | Ways in: suppliers, devices and people
+> If the front door is good, attackers try the supplier, the USB port or the friendly voice.
+## The supply chain
+You trust your suppliers, so attackers go after them.
+| Supplier | How it goes wrong |
+| **Managed service provider (MSP)** | One stolen account opens **all** of its customers |
+| **Software vendor** | A poisoned update, signed and trusted |
+| **Hardware vendor** | Fake or changed parts |
+| **Open-source package** | A tiny library with a new, evil owner |
+[widget:sbom]
+An **SBOM** (software bill of materials) lists every part inside a program. You can then ask, "Do we use this library?" and get an answer in minutes.
+## Networks that are not safe
+- **Open wireless** or old encryption
+- **Wired ports** in a lobby that anyone can use
+- **Bluetooth** left on and visible
+- **Open service ports** and **default passwords**
+## Remote access and trusted tools
+**Remote desktop, VPN and support tools** let staff in, and also anyone who has a password. In **living off the land**, the attacker uses tools that are already there, such as PowerShell. There is no malware file for antivirus to find.
+! "No new files, only PowerShell and built-in tools" means **living off the land** or **fileless** malware.
+## Things you can hold
+- **Malicious USB devices**: a stick in the parking lot, or a cable that is really a keyboard and types commands
+- **IoT and OT**: cameras, printers and machines that nobody patches
+- **Signals**: radio, NFC, and RFID badges that can be copied from a short distance
+## People and doors
+**Tailgating** is slipping in behind someone. In **piggybacking**, the person lets you in on purpose. **Shoulder surfing** is watching you type. **Dumpster diving** is looking for paper in the trash.
+[sort] Which control fits?
+Supply chain: Ask for an SBOM | Check the signature of an update
+Physical access: Access control vestibule | Badge and guard
+Removable media: Turn off USB storage by policy
+Default passwords: Change them before the device goes live
+^^ **Signals**, **physical access**, and **IoT and OT** as ways in are spelled out in the new outline.
+~ Next time you hold the door for someone with full hands, ask to see the badge. It feels rude, and it is exactly what a tester would try on you.
+?q Criminals stole one technician's password at an IT service company and then encrypted the files of 60 of its clients. Which vector is this?
+= Supply chain, through a managed service provider
+* A watering hole
+* Removable media
+* An open wireless network
+: The provider had trusted access to all of them.

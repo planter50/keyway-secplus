@@ -1,0 +1,383 @@
+@cia
+
+gc1 Which security goal does encryption mainly protect?
+= Confidentiality
+- Availability
+- Integrity
+- Accounting
+: Encryption keeps people from reading data. Hashes protect integrity.
+
+gc2 An attacker changes the amounts in a payroll file. Nobody outside saw the data, and the system stayed online. Which goal was hurt?
+= Integrity
+- Confidentiality
+- Availability
+- Non-repudiation
+: The data was altered without permission.
+
+gc2 A web shop is offline for six hours after a disk failure. Which goal was hurt?
+= Availability
+- Integrity
+- Confidentiality
+- Authentication
+: No one read or changed anything. It simply did not work.
+
+gc1 A log shows which commands an administrator typed. Which part of AAA is this?
+= Accounting
+- Authentication
+- Authorization
+- Availability
+: Accounting records what was done.
+
+gc2 A user logs in with a password and a security key, but cannot open the salary folder. Which step stopped her?
+= Authorization
+- Authentication
+- Identification
+- Accounting
+: The system knows who she is. It decided that she may not open this folder.
+
+gc3 Two companies exchange orders. One of them later claims that it never sent an order. What should have been used?
+= Digital signatures on each order
+- A shared password for both of the companies
+- Full disk encryption on both servers
+- A second internet connection
+: Only the sender's private key can make the signature, so the sender cannot deny it.
+
+gc2 A company needs AAA for its routers. It wants the whole message body encrypted and separate control of each command. What fits best?
+= TACACS+
+- RADIUS
+- SNMPv2c
+- TFTP
+: TACACS+ separates the three As and encrypts the body. RADIUS hides only the password.
+
+gc2 Match each measure with the goal that it mainly protects.
+[Confidentiality] Encryption of a laptop | Access control list on a folder
+[Integrity] Hash of a download | Digital signature
+[Availability] Second power supply | Load balancer
+: Read, change or stop: ask what the measure prevents.
+
+gc1 How do systems, and not people, usually prove who they are to each other?
+= With certificates
+- With fingerprints
+- With security questions
+- With a CAPTCHA
+: A certificate ties a public key to the name of a system.
+
+@controls
+
+gc1 A sign says "Area under video surveillance." The cameras are not connected yet. What type of control is the sign?
+= Deterrent
+- Detective
+- Corrective
+- Compensating
+: Without a working camera nothing is detected. The sign only discourages.
+
+gc2 After a break-in, the team restores the files from backup. What type of control is the restore?
+= Corrective
+- Preventive
+- Directive
+- Deterrent
+: It repairs the damage after the event.
+
+gc2 A payment terminal cannot run antivirus. The company puts it into its own network and watches the traffic closely. What type of control is this?
+= Compensating
+- Corrective
+- Deterrent
+- Directive
+: It stands in for a control that is not possible.
+
+gc1 Which category does a security awareness course belong to?
+= Operational
+- Technical
+- Physical
+- Preventive
+: It is carried out by people. "Preventive" is a type, not a category.
+
+gc2 A policy says that staff must lock their screens. What type of control is the policy itself?
+= Directive
+- Detective
+- Corrective
+- Compensating
+: It tells people what to do.
+
+gc2 Which control is both technical and preventive?
+= A firewall rule that blocks a port
+- A guard who walks through the building
+- A yearly risk assessment
+- A review of last week's logs
+: Technology carries it out, and it stops the attack.
+
+gc3 An auditor asks for a detective, physical control. What do you show?
+= A motion sensor in the server room
+- A SIEM that connects events from all servers
+- A locked door
+- A policy about visitors
+: It notices (detective), and it is a thing in a room (physical). A lock prevents, and a SIEM is technical.
+
+gc2 Match each control with its category.
+[Technical] Encryption | Intrusion prevention system
+[Managerial] Risk assessment | Security policy
+[Physical] Fence | Badge reader
+[Operational] Awareness training
+: Hardware and software, decisions, things, people.
+
+gc2 Which TWO are detective controls?
+= Log review
+= Motion sensor
+- Door lock
+- Firewall rule
+- Warning sign
+: They notice something. Locks and rules prevent, and signs deter.
+
+@ztp
+
+gc1 What does the principle of least privilege say?
+= Give only the access that the job needs
+- Give everybody the same access
+- Give all rights first, and remove them later
+- Give access only to managers
+: Less access means less damage when an account is stolen.
+
+gc2 One person can both create a supplier and pay it. Which principle would fix this?
+= Separation of duties
+- Defense in depth
+- Implicit deny
+- Non-repudiation
+: Two people then have to work together to commit fraud.
+
+gc2 Which statement describes zero trust best?
+= Every request is checked, wherever it comes from
+- People inside the office are trusted after the first login
+- A strong outer firewall makes inner checks unnecessary
+- Only outside users need MFA
+: Being inside gives no credit.
+
+gc2 An employee has worked in four departments and can still open the folders of all four. What is this called?
+= Privilege creep
+- Privilege escalation
+- Separation of duties
+- Shadow IT
+: Old rights were never removed. An access review finds them.
+
+gc3 A company buys two firewalls in a row from two different vendors. What is the main reason?
+= A flaw in one product does not open both
+- It is always the cheaper solution
+- One firewall can then be left without updates
+- Two vendors double the internet speed
+: Diversity makes defense in depth stronger.
+
+gc2 An email filter misses a phishing message. A user gives away her password, but MFA stops the login. What does this show?
+= Defense in depth
+- Single point of failure
+- Non-repudiation
+- Fail forward
+: One layer failed, and the next one held.
+
+gc3 A vendor says, "Install our box, and you have zero trust." What is the best reply?
+= Zero trust is a design that covers identity, devices and access, and not one product
+- Yes, one box is enough, if it stands at the edge of the network
+- Zero trust is only for cloud companies
+- Zero trust means that nobody may log in from home
+: A product can help, but no single product does it.
+
+gc2 A doctor has clearance for all patient files, but opens only those of her own patients. Which principle is she following?
+= Need to know
+- Separation of duties
+- Defense in depth
+- Dual control
+: Being allowed is not enough. There must be a reason.
+
+@change
+
+gc1 Who normally approves a planned change?
+= The change advisory board
+- The person who makes the change
+- The help desk
+- The internet provider
+: Somebody other than the person who does the work should look at it.
+
+gc2 An update to a database fails at 3 a.m. The team does not know how to get back to the old state. What was missing?
+= A backout plan
+- A maintenance window
+- An owner
+- A deny list
+: Every change needs a way back.
+
+gc2 Put the steps of a normal change in order.
++ Submit a request
++ Analyze the impact
++ Test
++ Get approval
++ Make the change
++ Verify and document
+: Think and test first, act later, and write it down.
+
+gc2 Why is a change usually made in a maintenance window?
+= Fewer users are affected if something fails
+- Changes at night do not need an approval
+- Testing is then not necessary
+- Attackers sleep at night
+: It limits the damage of downtime. It replaces nothing else.
+
+gc3 A flaw in the VPN is being used by criminals right now. The patch came out today. The change board meets in six days. What is best?
+= Use the emergency change process, and document and review it afterward
+- Wait for the meeting in six days, because an unplanned change is never allowed
+- Install the patch quietly and tell nobody
+- Turn off logging until the meeting
+: Good processes have a fast lane, with review afterward.
+
+gc2 After a change to the network, new staff keep connecting devices to the wrong switch. What was forgotten?
+= Updating the diagrams and documents
+- Restarting the switches
+- Informing the regulator
+- Changing the encryption key
+: Documents that are out of date cause the next mistake.
+
+gc2 A new application does not start on any laptop, although it was approved and installed. The laptops use application control. What is the likely cause?
+= The allow list was not updated
+- The license was too cheap
+- The disks are encrypted
+- The users are not administrators
+: The program is not on the list, so it is blocked.
+
+gc3 A developer needs to know who changed a firewall script in May, and what it said before. What gives the answer?
+= Version control
+- A vulnerability scan
+- The maintenance window
+- The backout plan
+: It keeps every version, with name and date.
+
+gc2 The team decides to repair a failed update in place, and not to go back. What is this called?
+= Failing forward
+- Failing closed
+- Backing out
+- Failover
+: Sometimes going back is harder than fixing it.
+
+@sym
+
+gc1 Which kind of encryption uses the same key to lock and unlock?
+= Symmetric
+- Asymmetric
+- Hashing
+- Public key
+: One shared key. AES is the best-known example.
+
+gc2 Ben wants to send Ana a secret with asymmetric encryption. Which key does he use?
+= Ana's public key
+- Ana's private key
+- His own public key
+- His own private key
+: Only Ana's private key can open it.
+
+gc2 You must encrypt 5 TB of backups quickly. What do you choose?
+= AES-256
+- RSA-4096
+- SHA-256
+- Diffie-Hellman
+: Symmetric encryption is fast. RSA is much too slow for this, and SHA-256 is a hash.
+
+gc3 An attacker records encrypted traffic today and steals the server's private key next year. The old traffic stays safe. What made this possible?
+= Perfect forward secrecy with ephemeral keys
+- A longer RSA key on the server and on the client
+- A wildcard certificate
+- A salted hash
+: Each session had its own key, which was thrown away.
+
+gc2 What is the main purpose of Diffie-Hellman?
+= To agree on a shared secret over an open network
+- To encrypt large files with a public key
+- To check that a file was not changed
+- To revoke certificates
+: It is a key exchange.
+
+gc2 A small sensor with a weak processor needs asymmetric keys. Why is ECC a better choice than RSA?
+= It gives the same strength with much shorter keys
+- It does not need a private key
+- It is a kind of hash, so that it needs no key
+- It cannot be broken by any computer
+: 256-bit ECC is about as strong as 3072-bit RSA.
+
+gc2 Why do most systems combine asymmetric and symmetric encryption?
+= Asymmetric solves the key exchange, and symmetric is fast for the data
+- Asymmetric is faster for large files, and symmetric is safer for the keys
+- Symmetric needs no key at all
+- The law requires two algorithms
+: This is called hybrid encryption. TLS works like this.
+
+gc1 Which algorithm should no longer be used?
+= DES
+- AES
+- ECC
+- SHA-256
+: Its 56-bit key can be guessed within a day.
+
+gc2 Match each task with the right key.
+[Your own private key] Sign a message | Open a message that was sent to you
+[The other person's public key] Encrypt a message for them | Check their signature
+: Lock with theirs, sign with yours.
+
+@hash
+
+gc1 What does a hash show about a file?
+= Whether it was changed
+- Who may read it
+- Where it is stored
+- How old it is
+: The same file always gives the same hash.
+
+gc2 You download an installer. The vendor shows a SHA-256 value on its site. Your value is different in every place. What does this mean?
+= The file is not the one that the vendor published
+- The vendor used a salt, and that is normal
+- The file is encrypted
+- Your computer is too slow for SHA-256
+: One changed bit is enough to change the whole value. Do not run it.
+
+gc2 What does a salt do for stored passwords?
+= It makes equal passwords have different hashes
+- It makes hashes shorter
+- It lets the administrator read the passwords
+- It encrypts the database
+: Ready-made tables become useless.
+
+gc2 Which gives integrity, authentication and non-repudiation?
+= A digital signature
+- A hash alone
+- AES encryption
+- An HMAC
+: An HMAC has a shared key, so either side could have made it.
+
+gc3 Two parties share one key and add an HMAC to each message. One party denies having sent a message. Why is the HMAC no proof?
+= Both parties have the same key, so either could have made it
+- HMAC does not use a hash
+- HMAC can be reversed, so that anybody can read the shared key
+- The message was too long for an HMAC
+: Non-repudiation needs a key that only one side has.
+
+gc1 What is a hash collision?
+= Two different inputs give the same hash
+- Two users have the same password
+- A hash is decrypted
+- Two servers have the same address
+: It is the reason why MD5 and SHA-1 should not be used.
+
+gc2 Put the steps of signing and checking in order.
++ The sender hashes the message
++ The sender signs the hash with the private key
++ The message and signature are sent
++ The receiver hashes the message again
++ The receiver compares it, using the sender's public key
+: Equal values prove that nothing was changed.
+
+gc2 A company stores passwords with a fast MD5 hash and no salt. The list is stolen. What is the likely result?
+= Most passwords are found within hours
+- Nothing, since hashes can never be guessed
+- The attacker can decrypt MD5 with the public key
+- Only the administrator's password is found
+: Fast hashes allow billions of guesses each second.
+
+gc2 Which is the best way to store passwords?
+= Salted, with a slow method such as Argon2
+- Encrypted with a key on the same server
+- As a SHA-1 hash without a salt
+- In a hidden text file
+: Slow and salted makes guessing expensive.

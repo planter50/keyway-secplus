@@ -1,0 +1,380 @@
+@firewall
+
+op1 In what order does a firewall read its rules?
+= From the top, and the first match wins
+- From the bottom, and the last match wins
+- In a random order
+- The longest rule first
+: That is why order matters.
+
+op2 What happens to traffic that matches no rule?
+= It is dropped by the implicit deny
+- It is allowed by default
+- It is sent to the administrator
+- It waits until a rule is written
+: The invisible last line says no.
+
+op2 Rule 1 denies port 22 from everywhere. Rule 2 allows port 22 from the admin network. What happens when an admin connects?
+= The connection is denied
+- The connection is allowed
+- The firewall asks the admin
+- Both rules are ignored
+: Rule 1 matches first. Swap the two rules.
+
+op2 A web shop is attacked with SQL injection. Which device is made to stop this?
+= A web application firewall
+- A stateless packet filter
+- A UPS
+- A wireless controller
+: It reads the web requests.
+
+op3 Which rule lets only the web server 10.0.5.10 reach the database 10.0.7.5 on port 3306?
+= `allow 10.0.5.10 to 10.0.7.5 tcp 3306`
+- `allow any to 10.0.7.5 tcp 3306`
+- `allow 10.0.5.10 to any tcp any`
+- `allow 10.0.0.0/8 to 10.0.7.5 tcp 3306`
+: One source, one destination, one port.
+
+op2 Which firewall can allow a chat app, but block its file transfer?
+= A next-generation firewall
+- A packet filter
+- A stateful firewall that knows only ports
+- A screened subnet
+: It works on layer 7 and knows applications.
+
+op3 An infected computer sends data to a server on the internet over port 6667. Inbound rules are strict. What is missing?
+= Rules for outgoing traffic
+- A longer password on the firewall
+- A second inbound deny
+- A faster firewall
+: Egress filtering stops malware that calls home.
+
+op2 Put the steps to add a firewall rule in order.
++ Get an approved request
++ Write the narrowest rule that works
++ Put it above broader rules
++ Test it
++ Document it with a review date
+: Rules without a reason live forever.
+
+op2 What does a stateful firewall do that a stateless one does not?
+= It remembers open connections and lets their answers in
+- It encrypts all of the traffic
+- It checks each file for viruses before it lets it through
+- It gives out IP addresses
+: Answers to your own requests need no extra rule.
+
+@ids
+
+op1 What can an IPS do that an IDS cannot?
+= Block traffic
+- Send an alert
+- Read packets
+- Use signatures
+: It stands in the path of the traffic.
+
+op2 An IDS raises no alert during a real attack. What is this?
+= A false negative
+- A false positive
+- A true positive
+- A true negative
+: The most dangerous result.
+
+op2 Which method can find an attack that nobody has seen before?
+= Anomaly detection
+- Signature detection
+- A list of known bad files
+- A list of known bad addresses
+: It knows what is normal, and reports what is not. The price is more false alarms.
+
+op2 A laptop without updates connects, and may reach only the update server. Which technology does this?
+= Network access control
+- Data loss prevention
+- A web application firewall
+- A load balancer
+: It goes to a quarantine network until it is healthy.
+
+op2 In 802.1X, which server usually decides if a device may join?
+= RADIUS
+- DNS
+- SMTP
+- NTP
+: The switch or access point only passes the question on.
+
+op3 A new IPS rule blocks the company's own order system. What should the team have done first?
+= Run the rule in alert mode and look at the results
+- Buy a second IPS from the same vendor
+- Turn off the order system
+- Write the rule in capital letters
+: Watch first, and block later.
+
+op2 Employees at home are not protected by the web filter in the office. What helps?
+= An agent on the laptop
+- A larger office
+- A longer list of categories
+- A captive portal
+: The filter travels with the device.
+
+op2 Why does DNS filtering stop many attacks cheaply?
+= Computers get no address for known bad names
+- It encrypts all files
+- It checks the user's fingerprint
+- It makes the network faster
+: No address, no connection.
+
+op2 Match each result with its name.
+[True positive] Alert, and there is an attack
+[False positive] Alert, and nothing is wrong
+[False negative] No alert, and there is an attack
+[True negative] No alert, and nothing is wrong
+: "Positive" means alert. "True" means that it was right.
+
+@mail
+
+op1 Which record lists the servers that may send mail for a domain?
+= SPF
+- DKIM
+- DMARC
+- BIMI
+: Sender Policy Framework.
+
+op2 Which record tells the receiver to reject mail that fails the checks?
+= DMARC
+- SPF
+- DKIM
+- MX
+: It sets the policy: none, quarantine or reject.
+
+op2 What does DKIM add to a message?
+= A digital signature of the sending domain
+- A list of allowed servers
+- An encrypted attachment that only the receiver opens
+- A second receiver
+: It proves the domain, and that nothing was changed.
+
+op3 What is the weakness in this setup?
+` example.com.        TXT "v=spf1 ip4:198.51.100.10 -all"
+` _dmarc.example.com. TXT "v=DMARC1; p=none; rua=mailto:d@example.com"
+= Fake messages are reported, but still delivered
+- No server may send mail for the domain
+- All real mail will be rejected
+- The reports go to the attacker
+: `p=none` only watches. Move to quarantine and then to reject.
+
+op2 A user tries to send a file with 300 card numbers to a private address. Which tool stops it?
+= Data loss prevention
+- SPF
+- A load balancer
+- A honeypot
+: It knows the pattern of card numbers.
+
+op2 Your domain has perfect SPF, DKIM and DMARC records. A fake invoice comes from `examp1e.com`. Why did it get through?
+= It is another domain, with records of its own
+- SPF works only on weekdays
+- DMARC checks only attachments
+- The invoice was too small to be checked by them
+: These records protect your exact name, and not names that look like it.
+
+op2 What does BIMI show in the inbox?
+= The verified logo of the sender
+- The number of open messages
+- A virus warning
+- The location of the sender
+: It needs a strict DMARC policy.
+
+op2 Put the way to a strict DMARC policy in order.
++ Set up SPF and DKIM for all real senders
++ Publish p=none and read the reports
++ Fix the senders that fail
++ Change to p=quarantine
++ Change to p=reject
+: Watch first, or you lose your own mail.
+
+@endpoint
+
+op1 What is a secure baseline?
+= The agreed safe setup for a kind of device
+- The oldest device in the company
+- A list of all employees
+- The lowest price for a laptop
+: Each new device starts from it.
+
+op2 A cash register should run one program and nothing else. What is the best control?
+= An application allow list
+- A block list of bad programs
+- A larger screen
+- A guest account
+: Everything that is not on the list is denied.
+
+op2 Which tool can isolate a laptop and show what happened on it in the last hour?
+= EDR
+- Antivirus that knows only signatures
+- A disk cleaner
+- A password manager
+: Record, detect, respond.
+
+op2 Which tool sets the same security settings on all Windows computers of a domain?
+= Group Policy
+- SELinux
+- NetFlow
+- Secure Boot
+: One change, thousands of computers.
+
+op2 What does file integrity monitoring notice?
+= A system file that was changed
+- A user who types slowly
+- A cable that was pulled out
+- A weak wireless signal
+: It compares hashes with the known good state.
+
+op3 A server was hardened in January. In June a scan finds Telnet running. What is the best answer?
+= Turn it off, find out why, and check the settings regularly
+- Accept it, because the server was hardened once
+- Buy a new server
+- Hide the port from the scanner
+: Hardening drifts. Check it again and again.
+
+op2 Which TWO are hardening steps?
+= Remove programs that are not needed
+= Change default passwords
+- Give all users admin rights
+- Turn off updates
+- Open all ports for tests
+: Take away what is not needed.
+
+op2 What does Secure Boot check?
+= That the software that starts the computer is signed
+- That the user knows the password of the hard disk
+- That the disk is full
+- That the network is fast
+: It keeps out malware that starts before the operating system.
+
+op2 Which tool connects alerts from laptops, mail, network and cloud?
+= XDR
+- HIPS
+- TPM
+- UPS
+: Extended detection and response.
+
+@mobile
+
+op1 Which wireless security standard should a company avoid?
+= WEP
+- WPA3
+- WPA2 with AES
+- 802.1X
+: It is broken within minutes.
+
+op2 Each employee should log in to the wireless network with an own account. What is needed?
+= WPA3 Enterprise with 802.1X
+- WPA3 Personal
+- A hidden network name
+- MAC filtering
+: A RADIUS server checks each user.
+
+op2 An employee uses her own phone for work and leaves the company. What should IT remove?
+= Only the work container
+- Everything on the phone
+- Nothing
+- Only the photos
+: BYOD: her private data is hers.
+
+op2 A company phone is lost. What is the first step in the MDM system?
+= Lock and wipe it
+- Order a new one
+- Change the ringtone
+- Wait a week, since it may come back
+: Data first, and the device later.
+
+op2 What does a wireless site survey show before installation?
+= Where the signal is strong, weak or disturbed
+- Which users have weak passwords
+- Which websites are visited
+- How many licenses are needed
+: The result is often drawn as a heat map.
+
+op3 Staff connect to a fake access point with the company's name and lose their passwords. What stops this best?
+= EAP-TLS with certificates on both sides
+- A longer network name
+- A stronger signal in the lobby
+- A new password each month
+: The device checks the network, and there is no password to steal.
+
+op2 Which model means that the company owns the phone, and private use is allowed?
+= COPE
+- BYOD
+- CYOD with own purchase
+- MDM
+: Company-owned, personally enabled.
+
+op2 Which feature of WPA3 stops an attacker from guessing the password offline?
+= SAE
+- WEP
+- TKIP
+- PSK in clear text
+: Simultaneous Authentication of Equals.
+
+@decoy
+
+op1 A fake server that should attract attackers is called what?
+= A honeypot
+- A sandbox
+- A jump server
+- A proxy
+: Nobody has a reason to touch it, so each touch is an alarm.
+
+op2 A file named `passwords_old.xlsx` lies on a share and raises an alarm when it is opened. What is it?
+= A honeyfile
+- A canary account
+- A rootkit
+- A backup
+: A trap for curious intruders.
+
+op2 Where can you safely run an attachment that you do not trust?
+= In a sandbox
+- On the mail server
+- On your own laptop, without a network
+- On the domain controller
+: What happens there stays there.
+
+op2 Which cookie setting stops scripts from reading a session cookie?
+= HttpOnly
+- Secure
+- SameSite
+- Path
+: It limits the damage of cross-site scripting.
+
+op2 Which test looks at source code without running it?
+= Static analysis
+- Dynamic analysis
+- A penetration test from outside
+- A load test
+: SAST reads. DAST attacks the running app.
+
+op2 A login page allows only five tries a minute from one address. What is this?
+= Rate limiting
+- Code signing
+- Tokenization
+- Load balancing
+: It slows down guessing.
+
+op3 An account that nobody uses logs in at 3 a.m., and an alarm goes off as planned. What do you know?
+= An intruder is probably inside and is trying accounts
+- The user worked late
+- The clock is wrong
+- The alarm is a false positive in most cases
+: A canary account has no good use. Take it seriously.
+
+op2 What does code signing prove?
+= Who published the program, and that it was not changed
+- That the program was tested and has no known flaws
+- That the program is free
+- That the program runs quickly
+: Signed code can still have bugs.
+
+op2 Match each tool with its job.
+[SAST] Reads the source code
+[DAST] Attacks the running app
+[Secrets scanning] Finds a key in a commit
+[Sandbox] Runs an unknown file safely
+: Different eyes for different problems.

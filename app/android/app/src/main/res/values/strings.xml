@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Keyway</string>
+    <string name="title_activity_main">Keyway</string>
+    <string name="package_name">io.github.planter50.keywaysecplus</string>
+    <string name="custom_url_scheme">io.github.planter50.keywaysecplus</string>
+</resources>

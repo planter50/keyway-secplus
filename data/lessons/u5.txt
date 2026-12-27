@@ -1,0 +1,250 @@
+# ztarch | Zero trust in practice
+> The idea was simple. Here are the parts that make it work.
+## Two planes
+| Plane | What happens there | Parts |
+| **Control plane** | The **decision** | Policy engine, policy administrator |
+| **Data plane** | The **traffic** | Policy enforcement point, user, device, app |
+- The **policy engine** decides: yes or no.
+- The **policy administrator** carries out the decision and hands out or ends the session.
+- The **policy enforcement point (PEP)** is the gate that lets you through.
+[widget:ztflow]
+! **Decides** is the engine. **Stands in the way** is the enforcement point.
+[order] One request in a zero trust network
+The user asks for an app
+The enforcement point stops the request and asks
+The policy engine checks user, device, place and risk
+The policy administrator opens a session
+The enforcement point lets the traffic pass
+The checks go on during the session
+## What is checked
+| Check | Question |
+| **User** | Strong login? Right role? |
+| **Device inventory** | Is it one of ours? |
+| **Device health** | Patched, encrypted, EDR running? |
+| **Context** | Usual place, time and behavior? |
+| **Application** | Does this role need this app? |
+[widget:zta]
+**Adaptive identity** means that the check becomes stricter when the risk goes up. **Threat scope reduction** means that each person can reach only a little, so that a break-in stays small.
+## Building it
+**Microsegmentation** puts each app or server in its own small zone. **Continuous** checks replace the one check at the door. **Implicit trust zones** should be as small as possible.
+[sort] Which plane?
+Control plane: Policy engine | Policy administrator | Adaptive identity
+Data plane: Policy enforcement point | The user's laptop | The file server
+!! Zero trust does **not** mean that people have to log in every minute. Good systems check quietly in the background, and ask again only when something changes.
+~ You can start small: MFA for all, a list of all devices, and no admin rights for daily work. That is already half of the way.
+?q In a zero trust design, which part lets the connection through or blocks it?
+= The policy enforcement point
+* The policy engine
+* The control plane
+* The certificate authority
+: The engine makes the decision. The enforcement point carries it out on the traffic.
+
+# datat | Kinds of data, and who is responsible
+> You cannot protect it if you do not know what it is, where it is, or whose it is.
+## Types
+| Type | Example |
+| **Personal (PII)** | Name with address, ID number |
+| **Health (PHI)** | Diagnosis, test results |
+| **Payment** | Card numbers. The standard is **PCI DSS** |
+| **Intellectual property and trade secrets** | Designs, recipes, source code |
+| **Legal** | Contracts, court files |
+| **Financial** | Salaries, results before they are published |
+| **Regulated** | Anything that a law covers |
+**Structured** data sits in tables. **Unstructured** data is everything else: emails, photos, documents. It is harder to find and to protect.
+## Classification
+| Company labels | Who may see it |
+| **Public** | Everybody |
+| **Private or internal** | Staff |
+| **Sensitive** | Few, and damage if it leaks |
+| **Confidential or restricted** | Very few, and serious damage |
+| **Critical** | The business stops without it |
+[widget:classpick]
+! The **label** follows the damage: how bad would it be if this leaked, changed or disappeared?
+## Three states
+| State | Where | Protect it with |
+| **At rest** | On a disk, in a backup | Disk, file and database encryption |
+| **In transit** | On the network | TLS, IPsec, VPN |
+| **In use** | In memory, on the screen | Access control, secure enclave |
+## Who does what
+| Role | Job |
+| **Owner** | A manager who is **accountable**, and decides the label and who gets access |
+| **Controller** | Decides **why and how** personal data is used |
+| **Processor** | Handles the data **for** the controller, such as a payroll company |
+| **Custodian or steward** | Looks after it day by day: backups, permissions, quality |
+| **Subject** | The person the data is about |
+[widget:rolepick]
+!! The **custodian** runs the backup. The **owner** decides who may see the data. Mixing these up is a common mistake.
+## The life cycle
+[order] The life of data
+Create or collect
+Classify and label
+Store
+Use and share
+Archive
+Destroy
+~ Pick one shared folder. Who is its owner? If the answer is "IT," there is no owner.
+?q A clinic sends its billing data to an outside company, which sends the invoices. What is the outside company?
+= A data processor
+* A data controller
+* A data subject
+* A data owner
+: It works on the clinic's behalf. The clinic decides why and how, so the clinic is the controller.
+
+# dataprot | Ways to protect data
+> Eight tools. The question is always: who must still be able to use it?
+## The toolbox
+| Method | What it does | Can you go back? |
+| **Encryption** | Unreadable without the key | Yes, with the key |
+| **Hashing** | A fingerprint | No |
+| **Masking** | Hides a part on the screen | The original is still there |
+| **Tokenization** | Swaps the value for a stand-in | Yes, through the vault |
+| **Obfuscation** | Makes it hard to understand | Often |
+| **Data transposition** | Mixes up the order of letters or columns | Yes, if you know how |
+| **De-identification** | Removes who it is about | It should not be possible |
+| **Segmentation** | Keeps it on a separate network or in a separate database | Not needed |
+| **Permission restrictions** | Fewer people can open it | Not needed |
+[widget:protectlab]
+! "Developers need **realistic** data for tests" points to **masking** or **tokenization**. "Stored passwords" is **hashing** with a salt.
+[sort] What fits best?
+Encryption: A backup tape that leaves the building
+Hashing: The passwords of a web shop
+Masking: A call center agent sees the last four digits
+Tokenization: A shop charges a card again, and never stores the number
+De-identification: Research on 50,000 patient records
+## Place matters
+- **Data sovereignty**: the law of the country where it is stored applies.
+- **Geolocation**: where is the user or the device?
+- **Geofencing**: rules for an area, such as "open only inside the building."
+## At the endpoint
+Encrypt laptops, block unknown USB drives, and stop people from copying work files into private apps. **Labels** inside a document tell the DLP system what it is.
+!! **De-identified** is not always anonymous. Birth date, sex and postal code together are enough to find many people. This is called **re-identification**.
+~ Before you send a table to somebody, delete the columns they do not need. It costs nothing, and no hacker can steal a column that is not there.
+?q A shop wants to charge returning customers without storing card numbers itself. What should it use?
+= Tokenization
+* Hashing
+* Steganography
+* Geofencing
+: The token stands for the card. The payment company keeps the real number in its vault.
+
+# avail | Staying up
+> Everything breaks. The question is whether anybody notices.
+## Two of everything
+| Method | How it works |
+| **Load balancing** | Several servers share the work. One fails, and the others go on |
+| **Clustering** | Servers act as one. **Active-active**: all work. **Active-passive**: one waits |
+| **Autoscaling** | More servers when it is busy, fewer at night |
+| **Redundant network** | Two switches, two lines, two providers |
+| **RAID** | Several disks, so that one may fail |
+[widget:raid]
+!! **RAID is not a backup.** If you delete a file, it is gone from all of the disks at once.
+**Platform diversity** and **multicloud** help when one vendor has a bad day.
+## The number of nines
+[widget:nines9]
+**High availability** costs money. The last nine is always the most expensive one.
+## Other places
+| Site | Ready in | What is there | Cost |
+| **Hot** | Minutes to hours | Equipment **and** current data | High |
+| **Warm** | Hours to days | Equipment, but data must be restored | Medium |
+| **Cold** | Days to weeks | Room, power and cooling | Low |
+**Geographic dispersion**: the second site must be far enough away that one storm does not hit both.
+[widget:sitepick]
+## Power
+- **UPS**: a battery that takes over **at once**, for minutes.
+- **Generator**: takes over **after a short time**, for days.
+- **PDU**: spreads the power in the rack, and can be managed.
+- **Dual power supplies** on two different circuits.
+[order] The power goes out
+The UPS carries the load at once
+The generator starts
+The generator takes over
+Power comes back and the systems switch over again
+The UPS charges
+## Enough of everything
+**Capacity planning** covers **people, technology and infrastructure**. A perfect data center does not help if only one person knows how to start it.
+! "Seconds of battery until something else starts" is a **UPS**. "Days without the power company" is a **generator**.
+~ Find the one person, cable or password that everything hangs on. That is a **single point of failure**, and it is usually a person.
+?q A company can be down for two days and has little money. It needs a site with equipment, and will restore the data from backups. Which one?
+= A warm site
+* A hot site
+* A cold site
+* An active-active cluster
+: Equipment is there, and the data is not. That is warm.
+
+# backup | Backups and recovery numbers
+> A backup that was never restored is only a hope.
+## Two numbers to remember
+| Term | Question | Think |
+| **RPO** | How much **data** may we lose? | Looks **back** to the last backup |
+| **RTO** | How long may we be **down**? | Looks **forward** to the restart |
+| **MTTR** | How long does a repair take on average? | Lower is better |
+| **MTBF** | How long does it run between failures? | Higher is better |
+[widget:rpo]
+! "We can lose four hours of data" is **RPO**. "We must be back in four hours" is **RTO**.
+## Kinds of backups
+| Kind | Copies | To restore |
+| **Full** | Everything | The full one |
+| **Incremental** | Changes since the **last backup of any kind** | The full one and **every** incremental |
+| **Differential** | Changes since the **last full** | The full one and the **last** differential |
+| **Snapshot** | The state at one moment | Very quick, but often on the same storage |
+[widget:restore]
+## The 3-2-1 rule
+**3** copies, on **2** kinds of storage, with **1** in another place. Many add: **1 that cannot be changed**, and **0 errors** when you test it.
+- **Immutable** backups cannot be changed or deleted for a set time, not even by an administrator.
+- **Offline** backups cannot be reached by ransomware.
+- **Encrypt** them. A stolen backup is a stolen database.
+- **Replication** copies each change at once. It also copies **mistakes and encryption** at once.
+- **Journaling** writes down each change, so that you can go back to a point in time.
+!! Ransomware gangs look for the backups **first**. If your normal admin account can delete them, so can they.
+[order] Restore after ransomware
+Stop the spread and find the way in
+Rebuild clean systems
+Choose a backup from before the break-in
+Restore the most important systems first
+Test, and watch closely
+~ Ask when the last **restore** test was, not when the last backup ran. The silence tells you a lot.
+?q Full backup on Sunday, differential each night. The server dies on Thursday morning. What do you need?
+= Sunday's full backup and Wednesday's differential
+* Sunday's full and all three differentials
+* Only Wednesday's differential
+* Only Sunday's full backup
+: A differential holds all changes since the last full backup, so the newest one is enough.
+
+# cont | Keeping the business going
+> Plans are written on a quiet day, for a loud one.
+## Two plans
+| | Business continuity | Disaster recovery |
+| **Question** | How do we **keep working**? | How do we get the **technology** back? |
+| **Example** | Orders on paper for a day | Restore the order system at the second site |
+| **Short** | BCP | DRP |
+A **continuity of operations plan (COOP)** is the government's name for keeping the essential work going.
+## First the analysis
+A **business impact analysis (BIA)** lists the important processes, what they depend on, and what an outage costs. It gives you the **RTO and RPO** for each.
+[order] From question to plan
+List the processes that matter
+Ask what an hour of outage costs
+Set RTO and RPO
+Choose the technology and the sites
+Write the plan
+Test it and improve it
+## Four ways to test
+| Test | What happens | Risk |
+| **Tabletop exercise** | People **talk** through a story | None |
+| **Simulation** | Acting as if it were real, without touching the systems | Low |
+| **Parallel processing** | The second system runs **beside** the first | Low |
+| **Failover** | You really switch over | High, and the best proof |
+[widget:testpick]
+! "Around a table," "discuss" and "no systems touched" mean **tabletop**.
+## Who does what
+A plan needs names, phone numbers **on paper**, an order of restart, and somebody who may decide. **Succession planning** says who takes over if that person is away.
+[widget:restartorder]
+!! Restore in the order of need: network and login **before** the apps that depend on them.
+[sort] Continuity or recovery?
+Business continuity: Staff take orders by phone | A second supplier delivers | People work from home
+Disaster recovery: Restoring servers from backup | Switching to the hot site | Replacing a burned switch
+~ Try a ten-minute tabletop with your team: "It is Monday, 8 a.m., and nobody can log in. What do we do first?" You will find three gaps.
+?q A company wants to test its recovery plan without any risk for the running systems, and mainly wants to see if people know their roles. What fits?
+= A tabletop exercise
+* A full failover
+* A penetration test
+* A differential backup
+: Talking through a story finds unclear roles, and nothing can break.

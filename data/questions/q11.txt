@@ -1,0 +1,345 @@
+@firewall
+
+op2 A company wants to block all websites about gambling. What fits best?
+= A web filter by category
+- A rule for each address of each site
+- A stateless packet filter
+- A longer lease time in DHCP
+: The list is kept up to date by the maker.
+
+op3 What is wrong with this rule for a payroll server?
+` allow  tcp  any  ->  10.0.8.15  any
+= Any computer can reach every port of the server
+- The rule has no name for the server and will be ignored
+- Only the payroll team can reach it
+- The server cannot send answers
+: Limit the source, and allow only the port that is needed.
+
+@ids
+
+op2 An IPS signature was updated this morning, and since then customers cannot pay. What do you do first?
+= Turn this one signature to alert only, and look at what it blocks
+- Turn off the IPS for good
+- Restart the payment server until the customers are able to pay again
+- Ask the customers to pay in cash
+: A small, fast step that can be undone.
+
+op2 A visitor's laptop is plugged into a meeting room port and gets only internet access. Which system decided this?
+= Network access control
+- A load balancer
+- Data loss prevention
+- A certificate revocation list
+: Unknown devices go to the guest network.
+
+@mail
+
+op3 Real newsletters from your marketing service land in spam since you published `p=reject`. What did you forget?
+= To add the service to SPF and DKIM before
+- To renew the certificate of the website
+- To buy a second domain
+- To encrypt the newsletters
+: DMARC treats an unknown sender as a fake, also if you hired it.
+
+op2 An employee in sales sends a file with customer data to her private mailbox "to work at home." Which two things help?
+= DLP rules, and a safe way to work from home
+- SPF, and a larger mailbox for each salesperson
+- BIMI, and a new logo
+- A honeypot, and a proxy
+: Block the leak, and solve the reason for it.
+
+@endpoint
+
+op2 A user finds an app on the internet and cannot start it on her company laptop. What probably stopped it?
+= An application allow list
+- An expired domain
+- A broken generator
+- A wireless heat map of the building
+: Only approved programs may run.
+
+op2 Which step should come **before** a new server goes into use?
+= Compare it with the secure baseline
+- Give all staff admin rights on it
+- Turn off its logs to save space
+- Publish its address
+: First harden, then connect.
+
+@mobile
+
+op2 Why is a password that is shared by all staff for the wireless network a problem?
+= When somebody leaves, everybody must change it
+- It is always too long
+- It works only on phones
+- It cannot be used together with WPA2 or with WPA3
+: With 802.1X, you turn off one account.
+
+op2 Which rule in MDM lowers the risk of harmful apps most?
+= Only apps from the approved store
+- A brighter screen
+- A shorter ringtone
+- Automatic updates only once a year
+: No side loading, no jailbroken phones.
+
+@decoy
+
+op2 A key for a fake cloud account is hidden in a code folder. Somebody uses it. What does this tell you?
+= Someone has read your code and is trying what they find
+- The cloud provider has a power failure in one of its regions
+- The developer forgot a password
+- The folder is too large
+: A honeytoken. Nobody has an honest reason to use it.
+
+op2 Which test finds a flaw that appears only while the web app is running?
+= Dynamic analysis
+- Reading the source code only
+- Checking the license
+- Measuring the wireless signal
+: DAST attacks the app like an outsider.
+
+@assets
+
+op2 A leased copier goes back to its owner. What must you think of?
+= Its hard disk may hold copies of your documents
+- Its paper tray may be empty
+- Its network cable is too short
+- Its color settings must be reset for the next user
+: Erase or remove the disk, and get it in writing.
+
+@scan
+
+op2 A scan runs at noon and slows down the shop's checkout. What do you change?
+= Scan at a quiet time, and with less load
+- Never scan the shop again
+- Scan only the printers
+- Tell the customers to come back later
+: Schedule scans, and test how much a system can bear.
+
+op2 Which testing method gives the best picture of what a criminal without any login could do?
+= A penetration test from outside with no information
+- A credentialed scan
+- A review of the source code
+- An audit of the training records by an outside firm
+: An unknown environment test.
+
+@prior
+
+op3 Two flaws have the same CVSS score. One is on the payroll server, and one is on a screen that shows the lunch menu. Which counts more, and why?
+= Payroll, because the damage to the business would be larger
+- The menu, because more people look at it
+- Both the same, because the score already includes the business
+- Neither, because the scores are equal
+: The score does not know your business. You do.
+
+op2 A vendor says that a patch will come in six weeks. The flaw is on a public web app. What helps until then?
+= A rule in the web application firewall
+- A new design for the start page of the app
+- A larger server
+- A shorter domain name
+: Sometimes called virtual patching.
+
+@siem
+
+op2 Which event is worth an alert at 3 a.m.?
+= A new domain administrator was created
+- A user locked her screen
+- A printer in the warehouse ran out of paper
+- A backup finished on time
+: Rare, powerful, and at a strange time.
+
+op2 A server that sends 5,000 log lines an hour has sent none since midnight. What do you think of first?
+= Something is wrong: the server, the agent or an attacker
+- Good news, since there are no problems
+- The log format has become more efficient and needs fewer lines
+- Nobody works at night, so it is normal
+: Silence is a signal too.
+
+@logs
+
+op3 What happened here?
+` 10:04:11  proxy   user=mlee  GET http://update-tool.example/inv.zip  200  1.2 MB
+` 10:04:40  edr     host=LT-22  winword.exe started powershell.exe
+` 10:05:02  fw      ALLOW 10.0.2.22 -> 203.0.113.80:4444
+= A download led to a script, and the script opened a connection out
+- A normal update of the office programs, started by the IT department
+- A user who printed an invoice
+- A failed login from the outside
+: Three logs, one story. Isolate LT-22.
+
+@auto
+
+op2 Accounts of people who leave are often forgotten. What is the best automatic help?
+= The HR system disables the account on the last day
+- A yearly email that asks who has left
+- A script that deletes all of the accounts each night
+- A larger directory server
+: Connect the source of the news with the system.
+
+@idlife
+
+op2 After ten years in five departments, an employee can open almost everything. What is this called, and what helps?
+= Privilege creep, and regular access reviews
+- Federation, and a new password each month
+- Impossible travel, and a VPN
+- Shadow IT, and an allow list
+: Take old rights away at each move.
+
+op2 A manager on a company laptop in the office may open a report, but not from a private phone abroad. Which model can do this?
+= Attribute-based access control
+- Discretionary access control
+- A shared account
+- A door badge
+: Role, device and place are all looked at.
+
+@sso
+
+op3 A company uses single sign-on for 60 apps. What is the greatest risk, and what is the best answer?
+= One stolen login opens all of them, so protect it with phishing-resistant MFA
+- Users have to remember 60 passwords, so give each of them a notebook with a lock
+- The apps become slower, so buy larger servers
+- The apps cannot be updated, so replace them each year
+: One strong door is better than 60 weak ones, if it is really strong.
+
+@mfa
+
+op2 A website asks you to "confirm it's you" with a security key, but the address is wrong by one letter. What will the key do?
+= Nothing useful, since it answers only to the real address
+- Send your password to the fake site
+- Open the fake site as administrator
+- Send a warning, and then log you in to the fake site as usual
+: That is what phishing-resistant means.
+
+op2 Which password rule helps most?
+= At least 15 characters, and a check against leaked passwords
+- Exactly 8 characters with 3 symbols
+- A change every 14 days
+- The same password for all systems, so that nobody forgets it
+: Length and "not on a list" beat strange symbols.
+
+@pam
+
+op2 What should happen to the password of a service account with high rights?
+= A vault changes it automatically and regularly
+- It should be the same as the administrator's
+- It should be written in the script that uses it
+- It should never be changed, in any case
+: Or use an account whose password the system manages itself.
+
+op2 Why are admin sessions on important servers recorded?
+= To see later who did what
+- To make the servers faster
+- To train the speech recognition
+- To save the work of the backup
+: Accountability, and good evidence.
+
+@irproc
+
+op3 A web server was hacked through an old plug-in. The team restores last week's backup and goes online. Two days later it is hacked again. Which step was skipped?
+= Eradication: the old plug-in was still there
+- Detection: nobody had seen the first attack
+- Recovery: the server was not online
+- Preparation: there was no backup
+: A backup brings back the flaw as well.
+
+op2 When should the "lessons learned" meeting take place?
+= Soon after the incident, while people still remember
+- Before the incident begins
+- Only if somebody has to be punished for the incident
+- One year later, with a new team
+: Within about two weeks, and without blame.
+
+@forens
+
+op2 A suspect's laptop is on and unlocked, and its disk is encrypted. What is the danger in turning it off?
+= The key in memory is lost, and the disk may stay closed
+- The battery could last longer
+- The laptop could start an update and would then be faster
+- The screen could be damaged
+: Capture the memory first.
+
+@gov
+
+pm2 Which document would tell an employee whether she may use the company laptop for a private video call?
+= The acceptable use policy
+- The disaster recovery plan
+- The statement of work
+- The penetration test report
+: Rules for daily use.
+
+pm2 Who should approve the company's information security policy?
+= Senior management
+- The newest administrator
+- The internet provider
+- The help desk
+: A policy without support from the top is only paper.
+
+@risk
+
+pm3 A flood would cost $400,000 and happens once in 50 years. A wall costs $15,000 a year. What do the numbers say?
+= The wall costs more than the expected yearly loss of $8,000
+- The wall saves $385,000 every year
+- The expected yearly loss is $400,000
+- The wall pays for itself in two years, so it should be built
+: 400,000 / 50 = 8,000. The numbers are a help, and not the whole decision.
+
+pm2 A company moves its payroll to a specialist firm. Which part of the risk stays with the company?
+= The responsibility for its employees' data
+- None, since everything was handed over
+- Only the electricity bill
+- Only the risk of a power failure at the firm
+: You can hand over the work, but not the responsibility.
+
+@vendor
+
+pm2 A supplier's supplier was hacked, and your data was there. What should the contract have covered?
+= Which further companies may handle your data, and when you must be told
+- The color of the supplier's logo
+- How many people the supplier employs
+- The operating system that the supplier uses, and the names of its managers
+: Sometimes called fourth-party risk.
+
+pm2 A city wants to find out which companies could build a new alarm system, before it writes any details. What does it publish?
+= An expression of interest
+- A service level agreement
+- A nondisclosure agreement
+- A risk register
+: The first, open question to the market.
+
+@comply
+
+pm2 A small clinic sends patient files to a billing company. What does HIPAA ask for?
+= A contract that makes the billing company protect the data
+- A public list of the patients
+- A permit from the bank
+- Nothing, because the clinic is small and has few patients
+: It is called a business associate agreement.
+
+pm2 A bank asks for a passport and the source of a large payment. Which rules are behind this?
+= Rules against money laundering
+- Rules for wireless networks
+- The CIS Benchmarks
+- The rules of engagement
+: AML and CTF rules.
+
+@audit
+
+pm2 A company writes a report about its own controls without any outside help. What is this?
+= A self-assessment
+- An external audit
+- A regulatory examination
+- An unknown environment test
+: Useful, but customers will trust an outsider more.
+
+pm2 Which model helps you most to describe **how** an attacker moved after the first click, in standard words?
+= MITRE ATT&CK
+- The CIA triad
+- RAID
+- The OSI model
+: Tactics are the goals, and techniques are the ways.
+
+@aware
+
+pm2 Click rates in a phishing test went from 20% to 5%, but almost nobody reports the messages. What is the next goal?
+= Make reporting easy, and praise people who do it
+- Stop the tests, since 5% is perfect
+- Punish the 5% who clicked, in front of all of the others
+- Send harder tests every day
+: One early report protects everybody.

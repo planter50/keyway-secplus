@@ -1,0 +1,361 @@
+@ztarch
+
+ar1 Which part of a zero trust network makes the decision to allow or deny?
+= The policy engine
+- The policy enforcement point
+- The user's browser
+- The load balancer
+: The enforcement point carries out what the engine decides.
+
+ar2 Which part sits on the traffic and lets it through or stops it?
+= The policy enforcement point
+- The policy engine
+- The policy administrator
+- The certificate authority
+: It belongs to the data plane.
+
+ar2 A user's laptop turns off its antivirus during a session. The session ends at once. Which idea is this?
+= Continuous verification of device health
+- Implicit trust after the first login
+- Separation of duties between two people
+- A session timeout after one hour
+: The check does not stop at the door.
+
+ar2 A login from a new country needs an extra check. A login from the office does not. What is this called?
+= Adaptive identity
+- Implicit trust
+- Mandatory access control
+- Key escrow
+: More risk, more proof.
+
+ar2 Match each part with its plane.
+[Control plane] Policy engine | Policy administrator
+[Data plane] Policy enforcement point | User's laptop
+: Control decides, and data carries the traffic.
+
+ar3 An attacker takes over one laptop in a network with microsegmentation. What is the main benefit?
+= The attacker can reach very little from there
+- The laptop repairs itself automatically
+- The attacker cannot read files on that laptop
+- The password of the user becomes longer
+: Threat scope reduction. The break-in stays small.
+
+ar2 Put one request in a zero trust network in order.
++ The user asks for an app
++ The enforcement point stops the request
++ The policy engine decides
++ The administrator opens a session
++ Traffic flows and is checked again
+: Decision first, traffic later.
+
+ar2 Which is a good **first** step toward zero trust?
+= A full list of users, devices and apps
+- Removing all of the firewalls
+- Trusting the office network completely
+- Buying the largest box on the market
+: You cannot check what you do not know.
+
+@datat
+
+ar1 Which state is data in while it moves over a network?
+= In transit
+- At rest
+- In use
+- In escrow
+: Protect it with TLS or IPsec.
+
+ar2 A shop decides to collect birthdays and why. A mail company sends the birthday letters. What is the mail company?
+= A processor
+- A controller
+- A data subject
+- A data owner
+: It works on orders. The shop is the controller.
+
+ar2 Who is accountable for a set of data and decides who may see it?
+= The owner
+- The custodian
+- The backup administrator
+- The auditor
+: Usually a manager of the department.
+
+ar2 Who makes the backups and sets the permissions that the owner decided?
+= The custodian
+- The controller
+- The subject
+- The regulator
+: Daily care, and not the decision.
+
+ar2 Which is an example of unstructured data?
+= A folder of scanned letters
+- A table with customer numbers
+- A database of orders
+- A list of prices with fixed columns
+: No fixed fields, so it is harder to search and protect.
+
+ar3 A press release will be public on Friday. It is Wednesday. How do you treat it?
+= As confidential until it is published
+- As public, because it will be public soon
+- As a legal hold until Friday
+- As data without a label
+: The label can change with time.
+
+ar2 A secret recipe is a company's most valuable possession. Which data type is it?
+= Trade secret
+- Protected health information
+- Payment data
+- Public data
+: It has value because others do not know it.
+
+ar2 Match each state with its best protection.
+[At rest] Disk encryption
+[In transit] TLS
+[In use] Secure enclave
+: Three states, three tools.
+
+@dataprot
+
+ar1 A call center agent sees only the last four digits of a card number. What is this?
+= Masking
+- Hashing
+- Steganography
+- Salting
+: The rest is covered on the screen.
+
+ar2 Testers need customer data that looks real. What should they get?
+= Masked or made-up data
+- A full copy of the live database
+- The live database with a new password
+- An encrypted copy together with the key
+: Real data does not belong on a test system.
+
+ar2 A shop wants to charge a card again next month, without storing its number. What does it use?
+= Tokenization
+- A salted hash
+- Data transposition
+- A longer retention period
+: The payment company keeps the number and gives the shop a token.
+
+ar2 A tablet opens patient files only inside the hospital building. Which method is this?
+= Geofencing
+- Data sovereignty
+- Key stretching
+- Failover
+: A rule for a place.
+
+ar3 A table without names still shows birth date, sex and postal code. Why is this a risk?
+= People can often be found again by combining these facts
+- The table can no longer be sorted
+- Birth dates may not be stored in tables
+- Postal codes cannot be encrypted
+: Re-identification. Remove or blur these columns too.
+
+ar2 Which method cannot be turned back?
+= Hashing
+- Encryption
+- Tokenization
+- Transposition
+: There is no key and no vault for a hash.
+
+ar2 Match each need with a method.
+[Encryption] Backup tape sent by courier
+[Hashing] Passwords in a web shop
+[Masking] Card number on a receipt
+[De-identification] Patient data for research
+: Who must still be able to use it, and for what?
+
+ar2 Which measure protects a database best against staff who do not need it?
+= Permission restrictions
+- A faster network
+- A longer table name
+- A second backup
+: The simplest tool is often the right one.
+
+@avail
+
+ar1 Which device keeps a server running in the first seconds after a power failure?
+= A UPS
+- A generator
+- A PDU
+- A load balancer
+: The battery bridges the time until the generator runs.
+
+ar2 A company needs a second site that can take over within minutes. Which one?
+= A hot site
+- A warm site
+- A cold site
+- A tape archive
+: Running equipment and current data.
+
+ar2 A room with power, cooling and no computers is a what?
+= Cold site
+- Warm site
+- Hot site
+- Cluster
+: Cheap, and slow to start.
+
+ar2 A RAID 5 with four disks of 4 TB each: how much can be used, and how many disks may fail?
+= 12 TB, one disk
+- 16 TB, no disk
+- 8 TB, two disks
+- 4 TB, three disks
+: One disk's worth of space goes to parity.
+
+ar2 Why is RAID not a backup?
+= A deleted or encrypted file is gone from all disks at once
+- RAID works only with tapes
+- RAID stores a part of the data in another country each night
+- RAID is always slower than a backup
+: It protects against a broken disk, and not against mistakes or attackers.
+
+ar3 A shop has two servers behind a load balancer. Each runs at 70% at peak time. What is the problem?
+= If one fails, the other cannot carry the load
+- The load balancer needs a third address
+- 70% is too low for a server
+- The servers must run at the same time zone
+: 140% on one server does not work. Capacity planning is part of availability.
+
+ar2 A backup site is two miles from the main site, on the same river. What is the weakness?
+= One flood can hit both
+- The data is out of date
+- The sites use the same language
+- A site must be at least warm
+: Geographic dispersion.
+
+ar2 Which TWO remove a single point of failure?
+= Two power supplies on two circuits
+= Two internet providers
+- One very expensive switch
+- A longer maintenance window
+- A larger monitor
+: Two of everything, on different paths.
+
+ar2 A web shop gets 20 times its normal traffic for one hour. Which cloud feature helps?
+= Autoscaling
+- Geofencing
+- Key escrow
+- Journaling
+: Servers are added when needed, and removed later.
+
+@backup
+
+ar1 Which number says how much data a company may lose?
+= RPO
+- RTO
+- MTTR
+- MTBF
+: Recovery point: back to the last backup.
+
+ar2 "The order system must run again within four hours." Which number is this?
+= RTO
+- RPO
+- ALE
+- MTBF
+: Recovery time.
+
+ar2 Full backup on Sunday, incremental each night. The disk fails on Wednesday at noon. What do you need?
+= Sunday's full, and the ones from Monday and Tuesday
+- Only Tuesday's incremental, because it is the newest one
+- Sunday's full and Tuesday's only
+- Only Sunday's full backup
+: Incrementals form a chain. You need every link.
+
+ar2 Ransomware uses a stolen admin account to delete all backups. Which kind would have survived?
+= Immutable backups
+- Snapshots on the same storage
+- A copy on a file share
+- Replication to a second server
+: Nobody can change or delete them for a set time.
+
+ar3 Data is copied to a second site each second. An employee deletes a table by mistake. What happens?
+= The mistake is copied too, so a backup is needed
+- The second site keeps the table forever
+- Replication notices mistakes and stops
+- The table comes back by itself after a day
+: Replication is for failures of machines, and not for mistakes of people.
+
+ar2 What does a high MTBF mean?
+= The device runs for a long time between failures
+- The repair takes a long time after each failure
+- The backup is very large
+- The site is far away
+: Mean time between failures.
+
+ar2 What is the best proof that a backup works?
+= A successful test restore
+- A green light on the backup server
+- A report without errors
+- A large backup file
+: The job may finish, and the data may still be useless.
+
+ar3 A company loses $10,000 for each hour of lost orders and can bear a loss of $20,000. What RPO does it need at most?
+= 2 hours
+- 20 hours
+- 10 hours
+- 24 hours
+: 20,000 / 10,000 = 2 hours of data. So it needs a backup at least every two hours.
+
+ar2 What does the 3-2-1 rule say?
+= Three copies, two kinds of storage, one in another place
+- Three backups a day, two people, one tape
+- Three servers, two disks, one admin
+- Three weeks, two sites, one password
+: Better still: one that cannot be changed.
+
+@cont
+
+ar1 People sit around a table and talk through a flood. What kind of test is this?
+= Tabletop exercise
+- Failover
+- Parallel processing
+- Penetration test
+: Cheap, safe and useful.
+
+ar2 Which test really switches the company to its second site?
+= Failover
+- Tabletop exercise
+- Simulation
+- Walkthrough on paper
+: The strongest proof, and the greatest risk.
+
+ar2 Which document tells you how much an outage of each process costs?
+= The business impact analysis
+- The acceptable use policy
+- The penetration test report
+- The software bill of materials
+: RTO and RPO come out of it.
+
+ar2 Staff take orders on paper while the computers are down. Which plan describes this?
+= Business continuity plan
+- Disaster recovery plan
+- Change management plan
+- Patch plan
+: Keep working. Disaster recovery brings the technology back.
+
+ar3 After a power failure, the team starts the order system first. It does not work, because nobody can log in. What did they forget?
+= The login server has to run before it
+- The order system needs a new license
+- The users were still at home
+- The backup was not encrypted
+: Restore in the order of dependencies.
+
+ar2 The only person who knows the payroll system is ill. What was missing?
+= Capacity planning for people
+- A second internet line
+- A larger UPS
+- A hot site
+: People can be a single point of failure too.
+
+ar2 Put the steps toward a plan in order.
++ Find the important processes
++ Work out what an outage costs
++ Set RTO and RPO
++ Choose sites and technology
++ Test the plan
+: Numbers first, and technology after that.
+
+ar2 The new system runs beside the old one for a week, and the results are compared. Which test is it?
+= Parallel processing
+- Tabletop exercise
+- Failover
+- Simulation
+: The old system keeps doing the real work.

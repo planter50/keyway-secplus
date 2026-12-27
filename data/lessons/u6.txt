@@ -1,0 +1,268 @@
+# firewall | Firewalls and rules
+> A list that is read from the top. The first match wins, and the last line says no.
+## How a rule list works
+Each rule names a **source, destination, port, protocol** and an **action**. The firewall reads from the top and stops at the **first match**. What matches nothing is dropped by the **implicit deny** at the end.
+```A small rule list
+1  allow  any           10.0.5.10   tcp 443
+2  allow  10.0.8.0/24   10.0.5.20   tcp 22
+3  deny   any           any         any
+```
+[widget:aclsim]
+! If traffic is blocked that should pass, look for a **broader rule above** it. **Order** is the most common mistake.
+## Kinds of firewalls
+| Kind | What it can see |
+| **Packet filter (stateless)** | Addresses and ports of each single packet |
+| **Stateful** | Knows which connections are open, and lets answers back in |
+| **Next-generation (NGFW)** | Applications, users, and attacks inside the traffic. **Layer 7** |
+| **Unified threat management (UTM)** | Many tools in one box, for small offices |
+| **Web application firewall (WAF)** | Web requests: SQL injection, cross-site scripting |
+| **Host-based** | Runs on one computer, and moves with it |
+[widget:fwpick]
+**Layer 4** firewalls decide by port. **Layer 7** firewalls understand the application, and can allow a chat app but block its file transfer.
+## Writing good rules
+- Allow what is needed, and deny the rest.
+- Be exact: one address and not `any`.
+- Control **outgoing** traffic too. Malware has to call home.
+- Remove rules that nobody uses.
+- Write down who asked, why, and until when.
+[order] Add a rule the right way
+Get an approved request with a reason
+Write the narrowest rule that works
+Put it above any broader rule
+Test it
+Document it and set a review date
+!! `allow any any` "just for a test" is how many break-ins begin. Tests have a way of staying.
+~ Read one real rule list, if you may. For each line, ask, "What would break if I removed this?" If nobody knows, that is a finding.
+?q Rule 1 denies TCP 22 from anywhere. Rule 2 allows TCP 22 from the admin network. Admins cannot connect. What is the fix?
+= Move rule 2 above rule 1
+* Delete the implicit deny
+* Change the port to 23
+* Add a third rule that denies port 22
+: The first match wins, so the admins are stopped by rule 1 before rule 2 is read.
+
+# ids | Watching, filtering and checking at the door
+> One watches, one blocks, one asks for your papers.
+## IDS and IPS
+| | IDS | IPS |
+| **Place** | Beside the traffic | **In** the traffic |
+| **Can** | Alert | Alert **and block** |
+| **If it is wrong** | One more false alarm | Good traffic is blocked |
+They find attacks in three ways:
+- **Signature**: a known pattern. Exact, and blind to new attacks.
+- **Anomaly or behavior**: different from normal. Finds new attacks, with more false alarms.
+- **Trends**: a slow change over weeks.
+[widget:snort]
+| | Alert | No alert |
+| **Attack** | True positive | **False negative**: the dangerous one |
+| **No attack** | **False positive**: costs time | True negative |
+! A **false negative** is an attack that nobody noticed. If you may choose only one to fear, choose that one.
+## Web and DNS filtering
+- **Proxy**: users go through it to the web. It can log, filter and store pages.
+- **Agent-based filter**: runs on the laptop, so that it also works at home.
+- **URL scanning, categories, reputation, block rules.**
+- **DNS filtering**: bad names get no address. Simple and cheap.
+[widget:webfilter]
+## Network access control
+**NAC** checks a device **before** it gets on the network: known? patched? encrypted?
+- **802.1X** is the standard for the login at the switch port or access point. It uses **EAP**, and a **RADIUS** server decides.
+- A device that fails goes to a **quarantine network**, where it can only get updates.
+- **Agent**: software on the device. **Agentless**: checks from outside, good for visitors.
+[order] A laptop plugs in under 802.1X
+The switch port is closed to normal traffic
+The laptop sends its login
+The switch passes it to the RADIUS server
+The server says yes and names a network
+The port opens
+**Port security** is simpler: a switch port accepts only known MAC addresses. A MAC address is easy to copy, so it is a small fence.
+!! An IPS in blocking mode can stop your own business. Run new rules in **alert mode** first, look at the results, and then switch to block.
+~ Ask to see one day of IDS alerts. Most are noise. Learning why is the job.
+?q A company wants an unpatched laptop to reach only the update server until it is patched. What does this?
+= Network access control
+* An IDS
+* A load balancer
+* DNSSEC
+: NAC checks the health of a device and can put it into a quarantine network.
+
+# mail | Email security and data loss
+> Three records in DNS decide if somebody can write in your name.
+## Who may send as us?
+| Record | What it says |
+| **SPF** | These **servers** may send mail for our domain |
+| **DKIM** | A **signature** proves that the message was not changed, and that our domain signed it |
+| **DMARC** | What to do if the checks fail: **none, quarantine or reject**, and where to send reports |
+| **BIMI** | Shows your logo in the inbox, if DMARC is strict |
+[widget:mailauth]
+```The three records in DNS
+example.com.                 TXT "v=spf1 ip4:198.51.100.10 -all"
+key1._domainkey.example.com. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkq..."
+_dmarc.example.com.          TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.com"
+```
+! **SPF** is a list of servers. **DKIM** is a signature. **DMARC** is the policy that uses both.
+[order] Turn on DMARC without losing mail
+Set up SPF and DKIM for every real sender
+Publish DMARC with p=none and read the reports
+Fix the senders that fail
+Move to p=quarantine
+Move to p=reject
+^^ **BIMI** is new in the outline.
+## The mail gateway
+A **secure email gateway** checks incoming and outgoing mail: reputation, attachments in a **sandbox**, links, spam. It can add a banner: "This message comes from outside."
+!! These records stop people from faking **your** domain. They do **not** stop `examp1e.com` with a perfect SPF record of its own.
+[widget:lookalike]
+## Data loss prevention
+**DLP** looks for data that should not leave.
+| Place | Watches |
+| **Endpoint** | Copying to USB, printing, uploading |
+| **Network** | Mail and web traffic |
+| **Cloud** | Files shared with people outside |
+It knows data by **pattern** (16 digits that pass a check), by **fingerprint** (this exact file) or by **label**.
+[widget:dlp]
+[sort] Which tool?
+SPF: A list of allowed sending servers
+DKIM: A signature in the header
+DMARC: Reject the message if both checks fail
+DLP: Blocks a mail with 200 card numbers
+~ Look up your own domain's DMARC record. If it says `p=none`, anybody can still try to write in your name, and you only get the reports.
+?q Criminals send invoices that seem to come from your exact domain. SPF and DKIM are in place, and the fakes still arrive. What is missing?
+= A DMARC policy of quarantine or reject
+* A longer SPF record
+* A WAF
+* Full disk encryption
+: The checks fail, but nobody told the receivers what to do about it.
+
+# endpoint | Hardening and endpoint protection
+> Take away what is not needed. Then watch what is left.
+## Start from a baseline
+A **secure baseline** is the agreed safe setup for one kind of device. **Establish** it, **deploy** it, **maintain** it. Good starting points are the **CIS Benchmarks** and the **DISA STIGs**.
+[order] Harden a new server
+Install only what the job needs
+Change default passwords and remove unused accounts
+Close ports and stop services
+Install patches
+Turn on the host firewall, encryption and logging
+Install EDR
+Compare it with the baseline
+| What to harden | Special about it |
+| **Workstations** | Many of them. No admin rights for daily work |
+| **Servers** | One job for each server |
+| **Switches and routers** | Management on its own network. Turn off Telnet |
+| **Cloud** | Settings and permissions |
+| **ICS, SCADA, embedded** | Test first. Often segment and do not touch |
+| **Mobile** | Through MDM |
+| **IoT** | Passwords, firmware, own network |
+[widget:hardenline]
+## Tools on the endpoint
+| Tool | What it does |
+| **Antivirus** | Knows bad files |
+| **EDR** | Records behavior, alerts, and can **isolate** the computer |
+| **XDR** | EDR plus network, mail, cloud and identity |
+| **Host firewall, HIPS** | Protects this one computer |
+| **Application allow list** | **Only** approved programs run |
+| **File integrity monitoring** | Notices changed system files |
+[widget:edrpick]
+! "Only approved programs may run" is an **allow list**. It is stronger than a **block list**, and it is more work.
+## Built-in protection
+- **Secure Boot** starts only signed boot software.
+- **Group Policy** pushes settings to all Windows computers in a domain.
+- **SELinux** limits what each Linux program may touch, even if it runs as root.
+- **Patch management**: test, roll out in waves, verify.
+!! Hardening drifts. A **configuration check** each week finds the server that somebody "quickly" opened up.
+[sort] Which one?
+EDR: Shows that Word started PowerShell, and cuts off the computer
+Allow list: Blocks a new tool because nobody approved it
+File integrity monitoring: Reports that a system file changed at 3 a.m.
+Group Policy: Turns off USB storage on 900 computers at once
+~ Look at the programs that start with your computer. Do you know each one? That is hardening on a small scale.
+?q A lab computer must run exactly three programs and nothing else. Which control is best?
+= An application allow list
+* A block list
+* A larger disk
+* An IDS on the network
+: You know all of the good programs, so you allow these and deny everything else.
+
+# mobile | Phones and wireless networks
+> The network with no walls, and the computer that fits in a taxi seat.
+## Who owns the phone?
+| Model | Who owns it | Remember |
+| **BYOD** | The employee | Privacy. Only the work part is managed |
+| **COPE** | The company, private use allowed | More control |
+| **CYOD** | The employee chooses from a list | A middle way |
+| **COBO** | The company, work only | Most control |
+**Mobile device management (MDM)** sets a PIN, encryption, apps and updates. It can **wipe** a lost phone. A **container** keeps work and private data apart, so that you can wipe only the work part.
+[widget:mdmpick]
+## Wireless security
+| Standard | Use it? |
+| **WEP, WPA** | No. Broken |
+| **WPA2** with AES | Acceptable, with a long password |
+| **WPA3 Personal** | Yes. **SAE** stops offline guessing |
+| **WPA2 or WPA3 Enterprise** | Best for companies: **each person** logs in with 802.1X and RADIUS |
+! "Each user with their own login" on wireless means **Enterprise, 802.1X and RADIUS**. "One shared password" is **Personal**.
+[widget:wifipick]
+**EAP** has several forms. **EAP-TLS** uses certificates on **both** sides and is the strongest. **PEAP** needs a certificate only on the server.
+## Before you hang up access points
+- **Site survey**: walk through the building and measure.
+- **Heat map**: a picture of strong and weak spots.
+- Turn down the power, so that the signal does not reach the parking lot.
+- **Guest network** with its own way to the internet. A **captive portal** shows the rules before you go online.
+- A **wireless intrusion prevention system (WIPS)** finds rogue access points and evil twins.
+## Connections
+**Cellular, Wi-Fi, Bluetooth, NFC.** Turn off what you do not use. **Bluetooth** should not be visible to everybody.
+!! Hiding the network name and filtering MAC addresses stop nobody. Both can be read from the air in seconds.
+[sort] Which measure helps?
+Lost phone: Remote wipe | Screen lock and encryption
+Evil twin: Certificates with 802.1X | WIPS
+Weak signal in one corner: Heat map
+Visitors: Guest network with a captive portal
+~ Look at the list of networks that your phone remembers. Delete the airports, hotels and coffee shops.
+?q A company wants wireless access that ends for one person when that person leaves, without changing anything for the others. What is needed?
+= WPA3 Enterprise with 802.1X
+* WPA3 Personal with a longer password
+* A hidden network name
+* MAC address filtering
+: Each user has an own login, so you turn off one account.
+
+# decoy | Decoys, sandboxes and safer apps
+> Set a trap, build a glass box, and write code that does not trust anybody.
+## Deception
+Nobody has a reason to touch a decoy. So **every** touch is an alarm.
+| Decoy | What it is |
+| **Honeypot** | A fake system |
+| **Honeynet** | A whole fake network |
+| **Honeyfile** | A fake file, such as `passwords.xlsx` |
+| **Honeytoken** | Fake data: a key or a card number |
+| **Canary account** | An account that nobody uses. If it logs in, somebody is inside |
+[widget:decoypick]
+A **DNS sinkhole** sends bad names to a harmless address, and shows you which computers asked for them.
+! Decoys give you **few alarms, and almost all are real**. That is their strength.
+## Sandbox
+A **sandbox** is a safe place to run something unknown. It can be a test machine, a browser tab or an app on your phone. What happens inside stays inside.
+## Safer applications
+| Method | What it does |
+| **Input validation** | Accept only what you expect |
+| **Secure cookies** | `Secure`: only over HTTPS. `HttpOnly`: scripts cannot read it. `SameSite`: helps against CSRF |
+| **Static analysis (SAST)** | Reads the **code** without running it |
+| **Dynamic analysis (DAST)** | Attacks the **running** app |
+| **Code signing** | Proves who made it, and that it was not changed |
+| **Rate limiting** | Only so many tries a minute |
+| **Secrets scanning** | Finds keys in the code |
+| **Secrets management** | Keeps them in a vault |
+[widget:cookiew]
+!! Check input **on the server**. Checks in the browser are only a convenience, because an attacker does not use your web page.
+[sort] SAST or DAST?
+SAST: Finds a password in the source code | Runs on every commit
+DAST: Sends a quote mark to a login form | Needs a running test server
+^^ **Rate limiting**, **canary accounts** and **secrets scanning** are new names in the outline.
+[order] A safe path for new code
+The developer writes it
+A colleague reviews it
+Static analysis and secrets scan
+Build and test
+Dynamic analysis on a test server
+Sign it and release it
+~ Put one canary file on a shared drive: "salaries_draft.xlsx," with an alarm on it. With permission. It costs nothing, and it never sleeps.
+?q An account named "svc-oldbackup" has no use and no owner in daily work. It exists only so that a login raises an alarm. What is it?
+= A canary account
+* A stale account that was forgotten
+* A service account
+* A break-glass account
+: It is a decoy. Any use at all is a sign of an intruder.

@@ -1,0 +1,276 @@
+# idlife | Accounts, from first day to last
+> Give it on day one, change it with the job, and take it back on the last day.
+## The life of an account
+[order] Joiner, mover, leaver
+Prove who the person is
+Create the account
+Give rights by role
+Change the rights when the job changes
+Review the rights every few months
+Turn off the account on the last day
+- **Identity proofing**: checking an ID **before** the account exists.
+- **Provisioning**: giving. **Deprovisioning**: taking away.
+- **Attestation**: a manager confirms, "Yes, she still needs this."
+!! **Disable** first, and delete later. If you delete at once, files and evidence may go with the account.
+## Who decides what you may do?
+| Model | Who or what decides | Example |
+| **Discretionary (DAC)** | The **owner** of the file | You share a folder with a friend |
+| **Mandatory (MAC)** | **Labels** and clearances, set by the system | Military: Secret, Top Secret |
+| **Role-based (RBAC)** | Your **job** | All nurses can open charts |
+| **Rule-based** | A **rule** for everybody | No logins from 10 p.m. to 6 a.m. |
+| **Attribute-based (ABAC)** | **Many facts** together | Doctor + own patient + hospital device + on duty |
+[widget:acmpick]
+! **Job title** means role-based. **Labels** mean mandatory. **The owner decides** means discretionary. **Time of day for all** is a rule.
+^ **Attribute-based** access control is named only in the older outline.
+## Fine points
+- **Time-of-day restrictions** and **least privilege** go with every model.
+- **Groups** save work: give rights to the group, and put people in it.
+- **Service accounts** belong to programs. Nobody should log in with them. A **group managed service account (gMSA)** changes its own password.
+[widget:accessreview]
+[sort] Which model?
+Discretionary: Ana lets Ben edit her document
+Mandatory: A file marked Secret opens only with a Secret clearance
+Role-based: The new cashier gets the same rights as all cashiers
+Rule-based: Nobody can log in on Sundays
+~ Ask how many days it takes until a leaver's last account is off. The honest answer is often "we do not know."
+?q A nurse moves to the billing department. She keeps her access to patient charts for two years. What went wrong?
+= Her old rights were not removed when her job changed
+* The hospital used role-based access control
+* Her identity was never proven
+* Her account was deleted too early
+: Privilege creep. A review or a good mover process would have found it.
+
+# sso | Federation and single sign-on
+> One login, many doors. So that one login had better be strong.
+## Two ideas
+- **Single sign-on (SSO)**: log in once, and use many apps.
+- **Federation**: **another organization** vouches for you. "Sign in with your school account."
+| Word | Who it is |
+| **Identity provider (IdP)** | Checks your login |
+| **Service provider, relying party** | The app that trusts the IdP |
+| **Token or assertion** | The signed note that says, "This is Ana" |
+[widget:ssoflow]
+[order] SAML login to an app
+You open the app
+The app sends you to the identity provider
+You log in there with MFA
+The provider gives your browser a signed assertion
+The app checks the signature and lets you in
+: The app never sees your password.
+## Three standards, three jobs
+| Standard | Job | Format | Typical |
+| **SAML** | Authentication for companies | XML | Office web apps |
+| **OAuth 2.0** | **Authorization**: an app may use some of your data | Tokens | "This app wants to read your calendar" |
+| **OpenID Connect (OIDC)** | Authentication **on top of** OAuth | JSON (JWT) | "Sign in with..." buttons |
+! **OAuth alone does not log you in.** It gives an app **permission**. OIDC adds the login.
+## Inside the company
+- **LDAP**: the language for asking a directory. Use **LDAPS**.
+- **Active Directory**: Microsoft's directory. It uses LDAP and **Kerberos**.
+- **Kerberos**: tickets in place of passwords. It needs clocks that agree within **five minutes**.
+[widget:kerb]
+[widget:ssopick]
+!! With SSO, one stolen login opens everything. That is why MFA at the identity provider is not optional.
+**Interoperability**: will the app work with our identity provider at all? Ask **before** you buy.
+**Attestation** here means that a device or key can prove what it is.
+[sort] Which standard?
+SAML: A company portal passes a signed XML assertion
+OAuth: A photo app may open your cloud folder
+OIDC: A game lets you sign in with your email provider
+LDAP: A printer looks up a name in the directory
+~ Look at which apps may use your main account. Remove the ones you forgot. That list is OAuth in real life.
+?q A budgeting app asks for permission to read your calendar, without ever seeing your password. Which standard is this?
+= OAuth 2.0
+* RADIUS
+* LDAP
+* Kerberos
+: OAuth passes permission and not your password.
+
+# mfa | MFA, passkeys and passwords
+> Two locks of different kinds. Two of the same kind are only one lock.
+## The factors
+| Factor | Example |
+| **Something you know** | Password, PIN |
+| **Something you have** | Phone, security key, smart card |
+| **Something you are** | Fingerprint, face |
+| **Somewhere you are** | Location, company network |
+[widget:factors]
+! A password and a PIN are **one** factor, twice. MFA needs **different** kinds.
+## Strong, stronger, strongest
+| Method | Weak spot |
+| **SMS code** | SIM swapping, phishing |
+| **App code (TOTP)** | Phishing in real time |
+| **Push** | Fatigue. Better with number matching |
+| **Security key, passkey** | **Resists phishing** |
+[widget:totp]
+A **one-time password** app shares a secret with the server, and both work out a code from the **time**. **HOTP** uses a **counter** and not the time.
+## Passkeys
+A **passkey** is a key pair. The private key stays on your phone or key, and your finger or face unlocks it. The site keeps only the public key, so **there is no password to steal**. It works **only on the real site**, so a fake page gets nothing.
+^^ **Passkeys** and **backup codes** are new in the outline.
+**Backup codes** are for the day you lose your phone. Keep them off the phone.
+## Fingerprints and faces
+| Rate | Meaning |
+| **False acceptance (FAR)** | Lets in the **wrong** person. The security problem |
+| **False rejection (FRR)** | Keeps out the **right** person. The annoying one |
+| **Crossover error rate (CER)** | Where both are equal. **Lower is better** |
+[widget:biometric]
+## Passwords that work
+- **Long** beats complicated. Length matters most.
+- Check new ones against lists of **stolen** passwords.
+- A **password manager** makes a different one for each site.
+- NIST says: do not force a change every 90 days. Change it when there is a sign of theft.
+[widget:pwmeter]
+!! Exam questions may still list **age, reuse, expiry, complexity and length** as password policy. Know the words, even if the advice has changed.
+[sort] Real MFA or not?
+Real MFA: Password and a security key | Smart card and PIN
+Not MFA: Password and a secret question | PIN and pattern | Two passwords
+~ Turn on a passkey for your most important account today. Then write down your backup codes and put them in a drawer.
+?q A company wants a login that a fake website cannot steal. What is best?
+= Passkeys or FIDO2 security keys
+* SMS codes
+* A longer password
+* Security questions
+: They check the address of the site, so they stay silent on a fake one.
+
+# pam | Privileged access
+> Admin accounts are the master keys. Hand them out like that.
+## Keep them apart
+- Admins have **two accounts**: one for email, and one for admin work.
+- **No** daily work with admin rights.
+- Admin work happens from a clean computer or a **jump server**.
+## Tools for powerful accounts
+| Tool | What it does |
+| **Just-in-time access** | Rights for one hour, for one task, then gone |
+| **Password vault** | Nobody knows the password. The vault opens the session |
+| **Ephemeral credentials** | A login that lives only minutes |
+| **Session recording** | A film of what was done |
+| **Access review** | Who still has these rights? |
+[widget:jit]
+! "Only when needed and only for a short time" is **just-in-time**. **Zero standing privileges** means that nobody has admin rights all the time.
+^ The older outline lists the three tools **just-in-time permissions, password vaulting and ephemeral credentials** as one group.
+## Special accounts
+| Account | Rule |
+| **Break-glass** (emergency) | Long password in a safe, tested, and **every use is an alarm** |
+| **Service account** | No login by people, few rights, rotate the secret |
+| **Third-party account** | Named person, end date, only when needed |
+| **Shared account** | Avoid it. Nobody can say who did it |
+[order] An admin needs to change a server
+Ask for access with a ticket number
+Somebody approves
+The vault opens a session for one hour
+The session is recorded
+The rights end by themselves
+The password changes
+## Check it
+**Access reviews**, **account audits** and **policy reports** find what grew over the years. **Compromised credential monitoring** looks for your passwords in stolen lists.
+[widget:accessreview]
+!! An attacker who gets a domain admin account does not need another flaw. Protect these accounts **first**.
+[sort] Good or bad practice?
+Good: A separate admin account | Rights that end after an hour | An alarm when the break-glass account is used
+Bad: Reading email as domain admin | One admin password for all servers | A vendor account that is always on
+~ Count the people with full admin rights where you work. Then ask how many need them **every** day.
+?q A database expert needs full rights for a repair that takes one hour, twice a year. What is best?
+= Just-in-time access that ends by itself
+* Permanent admin rights
+* The shared administrator password
+* A break-glass account for each repair
+: The rights exist only while they are needed.
+
+# irproc | Incident response
+> Seven steps. The exam loves their order, and so does real life.
+## The process
+[order] Incident response in the exam outline
+Preparation
+Detection
+Analysis
+Containment
+Eradication
+Recovery
+Lessons learned
+| Step | What you do |
+| **Preparation** | Plan, team, tools, training |
+| **Detection** | Notice it, or be told |
+| **Analysis** | Is it real? What, where, how bad? |
+| **Containment** | **Stop the spread** |
+| **Eradication** | Remove the cause: malware, accounts, flaw |
+| **Recovery** | Bring systems back and watch them |
+| **Lessons learned** | What do we change? |
+[widget:irphase]
+! **Containment comes before eradication.** If the question asks "what first?" on a live infection: **isolate**.
+[widget:containpick]
+!! Isolate the computer, and do **not** switch it off. The memory holds evidence that power off destroys.
+## Being ready
+- **Incident response plan** and **playbooks** for each kind of incident
+- **Tabletop**: talk it through. **Simulation**: act it out
+- Phone numbers on paper, and a **second way to communicate**. The intruder may read your email.
+- **Threat hunting**: look for intruders **before** an alarm.
+## Talking with a blackmailer
+**Negotiation** is a job for leadership, lawyers, the insurance company and specialists. Not for the technician. Paying does not guarantee that you get your data, it may break sanctions law, and it pays for the next attack. The FBI advises against it.
+^^ **Negotiation** and the **post-incident report** are new in the outline.
+## Whom do you tell?
+**Management, legal, privacy, police, regulators, customers, insurance.** Laws set deadlines: GDPR gives **72 hours** to tell the authority.
+[widget:clocks]
+## Afterward
+**Root cause analysis** asks **why** until you reach something you can change. The meeting looks for **causes and not for someone to blame**.
+[widget:whys]
+[sort] Which step?
+Containment: Cut the laptop off from the network | Block the account
+Eradication: Delete the malware | Close the flaw that let them in
+Recovery: Restore from a clean backup | Watch the server closely for a week
+Preparation: Write a playbook | Run a tabletop
+~ Print the first page of your plan: whom do I call, in what order, with what number? Tape it inside a cupboard door.
+?q EDR shows that ransomware is running on one laptop right now. What is the best first action?
+= Isolate the laptop from the network
+* Turn the laptop off
+* Write the final report
+* Restore the laptop from backup
+: Stop the spread first. Isolation keeps the memory for the investigation.
+
+# forens | Forensics and evidence
+> Collect it as if a judge will ask. One day, one might.
+## Order of volatility
+Take first what **disappears first**.
+[order] What to collect first
+CPU registers and cache
+Memory (RAM)
+Network connections and running programs
+Disk
+Logs on other systems
+Backups and archives
+[widget:volatile]
+! **RAM before disk.** That is the short form.
+## The steps
+| Step | Meaning |
+| **Legal hold** | Do not delete anything that could matter |
+| **Acquisition** | Make an exact copy |
+| **Chain of custody** | Who had it, when, and why. Without a gap |
+| **Preservation** | Keep it unchanged and safe |
+| **Reporting** | What was found, without guessing |
+| **E-discovery** | Finding and handing over data for a court case |
+[widget:hashcheck]
+A **bit-level copy** holds everything, also deleted files. A **write blocker** makes sure that you change nothing. **Hash** the original and the copy: equal hashes prove that they are the same.
+!! Work on the **copy**. Never on the original.
+[order] Copy a disk for evidence
+Take a photo and write down the details
+Connect the disk through a write blocker
+Hash the original
+Make a bit-level copy
+Hash the copy and compare
+Seal the original and fill in the custody form
+## Images and snapshots
+| Kind | Use |
+| **Memory dump** | Programs, keys and connections at that moment |
+| **Disk image** | The full disk |
+| **Snapshot** | A virtual machine frozen in time. Quick, and handy in the cloud |
+## Who else is involved?
+**Legal** (is it allowed?), **HR** (an employee), **privacy**, **police**, the **cloud provider** (whose logs do you need?). In the cloud you often cannot touch the hardware, so the **contract** decides what you get.
+[widget:custody]
+[sort] Volatile or lasting?
+Gone after power off: Memory | Open connections | Running programs
+Still there: Disk | Logs on the SIEM | Paper notes
+~ If you ever find something strange on a computer, take a photo of the screen with your phone, note the time, and stop touching. You just did good forensics.
+?q A detective copies a disk and finds files. In court, the defense asks how anybody can know that the copy equals the original. What is the answer?
+= The hashes of the original and the copy match
+* The detective has a good memory
+* The copy has the same file names
+* The disk has the same size
+: Equal hashes prove that every bit is the same.

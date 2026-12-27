@@ -1,0 +1,580 @@
+# exam | How the Security+ exam works
+> Facts checked in December 2026. Confirm the details at comptia.org before you book.
+## At a glance
+| | |
+| **Exam code** | **SY0-801**, also called version 8. It started on November 17, 2026. The older **SY0-701** runs beside it until June 2027 |
+| **Questions** | At most 90 |
+| **Time** | 90 minutes |
+| **Passing** | **750** on a scale from 100 to 900. That is not 75% |
+| **Question types** | Multiple choice, and **performance-based questions** (PBQs): small hands-on tasks |
+| **Experience** | About 2 years in IT with a focus on security is recommended. It is not required |
+| **Fee** | $439 in the US in late 2026. Prices differ by country, and discounts are common |
+| **Good for** | 3 years. Renew with 50 continuing education units and a fee, or with a higher certification |
+## What is on it
+| Domain | SY0-801 | SY0-701 |
+| **1. General security concepts** | 16% | 12% |
+| **2. Threats, vulnerabilities and attacks** | 24% | 22% |
+| **3. Security architecture** | 19% | 18% |
+| **4. Security operations** | 27% | 28% |
+| **5. Program management and oversight** | 14% | 20% |
+Units 1 and 2 of this site cover domain 1 and the start of domain 2. Units 2, 3 and part of 4 cover domain 2. Units 4 and 5 cover domain 3. Units 6, 7 and 8 cover domain 4, and Unit 9 covers domain 5.
+## Your ninety minutes
+- One minute for each question. PBQs often come **first** and need more.
+- Look at a PBQ for a moment. If you do not see the way, **flag it** and go on.
+- After the last question, go back to what you flagged.
+- There is no penalty for a wrong answer. Never leave one blank.
+## If you do not pass
+You can try again. CompTIA asks for no waiting time before the second try, and for **14 days** before a third or later one. You pay each time.
+## A plan that works
+[order] Use this site in this order
+Take the first check-up to find your low pins
+Read each lesson and take its 10-question quiz
+Do daily mixed practice and flashcards
+Work through the lab and the investigations
+Take a short exam every week or two
+Take two full exams in the last two weeks
+Rest the day before
+: Plan 8 to 12 weeks if you are new, and less if you work in IT. Short daily sessions beat long weekends.
+## Answering tips
+- Find the word that decides: **best**, **first**, **most likely**, **least**.
+- Say your own answer before you read the four choices.
+- If two answers look right, take the one that solves **exactly** the problem in the question.
+- Cross out what is true but does not answer the question.
+- People come before machines, and evidence comes before cleaning up.
+
+# which | SY0-801 or SY0-701?
+> Two versions are open until June 2027. Both give you the same certification.
+## The short answer
+- **Starting from zero?** Take **SY0-801**. It is newer, and this site follows it.
+- **Already well into a course or book for SY0-701?** Finish it, and take the test **before June 11, 2027**, when the English version ends. Other languages end on August 13, 2027.
+- **Does your school or employer name a version?** Ask them.
+A US voucher costs the same for both. The certificate says "Security+" and not the version.
+## What changed
+| Topic | SY0-701 | SY0-801 |
+| **Artificial intelligence** | A few lines | Its own objective: prompt injection, poisoning, hallucination, jailbreaking and more |
+| **Messages** | Email, SMS, voice | Also QR codes, RCS and deepfakes |
+| **Logins** | MFA, tokens | Also passkeys, session tokens and backup codes |
+| **Remote access** | SASE, SD-WAN | Security service edge (SSE), zero trust |
+| **Attack models** | Not a main point | ATT&CK, Kill Chain and Diamond Model |
+| **Buying** | Agreements | Also RFI, RFP, RFQ and expression of interest |
+| **Smaller now** | Blockchain, containers, key stretching, risk appetite types | Mostly gone |
+| **Program management** | 20% | 14% |
+## How this site handles it
+Look for two kinds of notes in the lessons. **New in SY0-801** marks what the older exam does not ask. **Only on SY0-701** marks what the new one dropped. Choose your version in [Progress](#/progress). Then the practice exam uses the right mix, and lessons for SY0-801 leave out the old parts.
+For extra practice for SY0-701, spend more time on Unit 9, since that domain counts for more.
+
+# start | New to security? Start here
+> Security+ is an entry-level exam. You can start from zero, if you give it time.
+## What the exam is about
+Security+ checks if you know the **whole map**: how attackers get in, how systems are built, how you watch over them, and how a company runs it all. It goes wide, and not very deep.
+## Words you will see
+[cards]
+Network :: Computers that talk to each other.
+IP address :: The number of a computer on a network, such as 10.1.4.20.
+Port :: A numbered door on a computer. Web pages use door 443.
+Server :: A computer that does work for others.
+Client :: The computer that asks.
+Encryption :: Making data unreadable for everybody without the key.
+Hash :: A fingerprint of data. Change one letter, and the fingerprint changes.
+Vulnerability :: A weak spot.
+Threat :: Something or someone that could use it.
+Risk :: How likely that is, and how bad it would be.
+Control :: Anything that makes the risk smaller.
+Log :: A diary that a computer keeps. One line for each event.
+## Three things to know first
+- **Networks.** What an address, a port and a firewall are. The lab has a [network map](#/drills/zones) to tap through.
+- **Accounts.** Who you are, what you may do, and what you did.
+- **People.** Most attacks begin with a message to a person.
+## If you never worked in IT
+Many people take CompTIA **Network+** first. You do not have to. If ports and addresses feel strange, watch a free networking course beside this site. Professor Messer's videos are a good choice. See the [sources](#/ref/resources).
+## Practice at home, for free
+Look at the certificate of a website: click the icon beside the address. Turn on two-factor login for your own email. Look at the rules of the firewall in Windows. Hash a file with `Get-FileHash`. Only test systems that you own or have permission to test.
+## Where to begin
+Start with [lesson 1.1](#/learn/cia), or take the first check-up, and it will show you where to start.
+
+# ports | Ports to know
+> TCP unless noted. Security+ asks which protocol is the **secure** one, and what a firewall should allow.
+## Unsafe, and what to use in its place
+| Unsafe | Port | Use this | Port |
+| **FTP** | 20, 21 | SFTP or FTPS | 22 or 990 |
+| **Telnet** | 23 | SSH | 22 |
+| **HTTP** | 80 | HTTPS | 443 |
+| **LDAP** | 389 | LDAPS | 636 |
+| **SMTP** for sending with a login | 25 | SMTP with TLS | 587 or 465 |
+| **POP3** | 110 | POP3S | 995 |
+| **IMAP** | 143 | IMAPS | 993 |
+| **SNMP v1 and v2c** | 161, 162 (UDP) | SNMP v3 | the same ports |
+| **DNS** | 53 | DNS over TLS or HTTPS | 853 or 443 |
+| **Syslog** | 514 (UDP) | Syslog over TLS | 6514 |
+| **RTP** for calls | varies | SRTP | varies |
+## Other ports
+| Port | Service | Remember |
+| **53** (TCP and UDP) | DNS | Names to addresses |
+| **67, 68** (UDP) | DHCP | Gives out addresses |
+| **69** (UDP) | TFTP | No login at all |
+| **88** | Kerberos | Windows logins |
+| **123** (UDP) | NTP | Same time everywhere |
+| **137 to 139** | NetBIOS | Old Windows sharing |
+| **445** | SMB | File sharing. Never open to the internet |
+| **500, 4500** (UDP) | IPsec key exchange | VPNs |
+| **1433** | Microsoft SQL Server | Inside only |
+| **1812, 1813** (UDP) | RADIUS | Login and accounting |
+| **49** | TACACS+ | Logins for network devices |
+| **3306** | MySQL | Inside only |
+| **3389** | RDP | Remote desktop. Put it behind a VPN |
+
+# controls | Controls on one page
+> Two questions for each control: **who or what does it**, and **what does it do**?
+## Categories
+| Category | Done by | Examples |
+| **Technical** | Systems | Firewall, encryption, antivirus |
+| **Managerial** | Planning and oversight | Risk assessment, policy review, change approval |
+| **Operational** | People | Training, guards, log review |
+| **Physical** | Things you can touch | Fence, lock, camera, badge reader |
+## Types
+| Type | Does | Examples |
+| **Preventive** | Stops it | Firewall rule, lock |
+| **Deterrent** | Discourages | Warning sign, lights |
+| **Detective** | Notices | IDS, camera, log review |
+| **Corrective** | Repairs | Restore, patch after an incident |
+| **Compensating** | Second best, for now | Isolating what cannot be patched |
+| **Directive** | Tells people | Policy, "Staff only" sign |
+One thing can be several types. A camera detects, and it also deters. Take the one that fits the **purpose** in the question.
+[widget:controls]
+## Physical controls
+| Control | Against |
+| **Bollard** | Cars |
+| **Access control vestibule** | Tailgating |
+| **Badge** | Strangers, and it leaves a record |
+| **Fence and lights** | Quiet visits at night |
+| **Sensors** | Infrared notices heat, pressure notices weight, microwave and ultrasonic notice movement |
+
+# crypto | Encryption on one page
+> What to use for what, and what to avoid.
+## Methods
+| Method | Kind | Status |
+| **AES** (128, 192, 256) | Symmetric, block | Use it |
+| **ChaCha20** | Symmetric, stream | Use it |
+| **3DES, DES, RC4** | Symmetric | Do not use |
+| **RSA** (2,048 bits or more) | Asymmetric | Fine for now |
+| **ECC** (256 bits or more) | Asymmetric | Short keys, good for phones |
+| **Diffie-Hellman, ECDHE** | Key exchange | ECDHE gives forward secrecy |
+| **ML-KEM, ML-DSA** | Made for the time of quantum computers | New standards by NIST |
+| **SHA-256, SHA-3** | Hash | Use it |
+| **MD5, SHA-1** | Hash | Do not use for security |
+| **Argon2, bcrypt, PBKDF2** | Password hashing | Slow on purpose |
+| **HMAC** | Hash with a key | Integrity and origin |
+## Which key?
+| Task | Key |
+| **Send a secret** | The receiver's public key |
+| **Open it** | The receiver's private key |
+| **Sign** | The sender's private key |
+| **Check a signature** | The sender's public key |
+[widget:keypair]
+## Certificates
+| Term | Is |
+| **CSR** | Your request, with your public key |
+| **CA** | Signs it |
+| **CRL** | List of revoked certificates |
+| **OCSP** | Live question about one |
+| **Wildcard** | One level: `*.example.com` |
+| **SAN** | A list of names in one certificate |
+| **Self-signed** | Vouches for itself. Browsers warn |
+## Where to encrypt
+| Level | Protects against |
+| **Full disk** | A stolen laptop that is off |
+| **File or volume** | People with access to the machine |
+| **Database, record, column** | People with access to the database |
+| **Transport** | Listeners on the network |
+
+# identity | Logins and access on one page
+> Who you are, what you may do, and how systems pass that on.
+## Factors
+| Factor | Examples |
+| **Something you know** | Password, PIN |
+| **Something you have** | Security key, phone, smart card |
+| **Something you are** | Finger, face |
+| **Somewhere you are** | Place, network |
+Two passwords are **one** factor. A password and a code from an app are two.
+## From weak to strong
+SMS code, then app code, then push with number matching, then **passkey or security key**. Only the last ones are safe from fake websites.
+## Models
+| Model | Who decides | Sign in the question |
+| **Discretionary (DAC)** | The owner | "The creator shares the file" |
+| **Mandatory (MAC)** | Labels | "Secret," "clearance" |
+| **Role-based (RBAC)** | The job | "All cashiers" |
+| **Rule-based** | A rule for all | "After 6 p.m. nobody" |
+| **Attribute-based (ABAC)** | Many facts | "A manager, on a company laptop, in the US" |
+## Standards
+| Standard | Job |
+| **SAML** | Company login, XML |
+| **OAuth 2.0** | Permission for an app |
+| **OpenID Connect** | Login on top of OAuth |
+| **Kerberos** | Tickets in a Windows domain |
+| **LDAP** | Asks the directory. LDAPS is the safe version |
+| **RADIUS** | Logins for Wi-Fi and VPN |
+| **TACACS+** | Logins for network devices |
+
+# wireless | Wireless on one page
+> Standards, attacks and the right choice.
+| Standard | Status |
+| **WEP** | Broken. Never |
+| **WPA** | Old. Never |
+| **WPA2 with AES** | Acceptable if WPA3 is not possible |
+| **WPA3 Personal** | One password, protected by **SAE** |
+| **WPA3 Enterprise** | Each user logs in, with 802.1X and RADIUS |
+## EAP methods
+| Method | Certificate on | Note |
+| **EAP-TLS** | Both sides | Strongest. No password to steal |
+| **PEAP** | Server only | Password inside a tunnel |
+| **EAP-TTLS** | Server only | Like PEAP, for many systems |
+| **EAP-FAST** | None needed | From Cisco |
+## Attacks and answers
+| Attack | Answer |
+| **Evil twin** | EAP-TLS, VPN, and no automatic joining |
+| **Rogue access point** | Scans, and 802.1X on wired ports |
+| **Deauthentication** | Protected management frames |
+| **Password guessing** | WPA3, long password |
+| **Jamming** | Find the source. No setting helps |
+
+# tools | Tool guide
+> What each kind of tool is for. The exam names kinds of tools and seldom brands.
+## Watch and respond
+[drug] SIEM
+Class: Logs
+Use: Collects logs, connects events and raises alerts
+Watch: Only as good as its logs and its rules
+[drug] SOAR
+Class: Automation
+Use: Runs playbooks across many tools
+Watch: Mistakes run fast. Add limits and approval
+[drug] EDR and XDR
+Class: Endpoint
+Use: Records what happens, finds attacks and can isolate a computer. XDR adds mail, cloud and network
+Watch: Computers without the agent are blind spots
+[drug] IDS and IPS
+Class: Network
+Use: IDS alerts. IPS stands in the path and blocks
+Watch: A false alarm in an IPS stops real work
+[drug] UBA
+Class: Behavior
+Use: Learns what is normal for each user
+Watch: Needs weeks to learn
+[drug] File integrity monitoring
+Class: Endpoint
+Use: Notices changed system files
+Watch: Tell it about planned updates
+## Guard the edge
+[drug] Next-generation firewall
+Class: Network
+Use: Rules by app and user, with IPS built in
+Watch: Slower when it must open encrypted traffic
+[drug] Web application firewall
+Class: Web
+Use: Stops SQL injection and XSS
+Watch: It does not repair the app
+[drug] Proxy and web filter
+Class: Web
+Use: Blocks sites by category or reputation, and logs visits
+Watch: Laptops at home need an agent
+[drug] NAC
+Class: Network
+Use: Checks a device before it joins
+Watch: Printers and cameras need exceptions
+[drug] DLP
+Class: Data
+Use: Stops secret data on its way out
+Watch: Needs labels and patterns
+[drug] Email gateway
+Class: Mail
+Use: Filters spam, malware and links
+Watch: SPF, DKIM and DMARC do another job
+## Cloud and access
+[drug] CASB
+Class: Cloud
+Use: Applies your rules to cloud apps, and finds shadow IT
+Watch: Part of SSE
+[drug] CSPM
+Class: Cloud
+Use: Finds wrong settings
+Watch: Each finding needs an owner
+[drug] ZTNA
+Class: Access
+Use: Opens one app for one user after a check
+Watch: Not for old programs that need the whole network
+[drug] PAM
+Class: Access
+Use: Keeps admin passwords, gives rights for a short time, records sessions
+Watch: Protect it like a crown jewel
+[drug] MDM
+Class: Mobile
+Use: Rules, lock and wipe for phones
+Watch: On private phones, use a container
+## Find weaknesses
+[drug] Vulnerability scanner
+Class: Testing
+Use: Lists known flaws
+Watch: Scan with a login for better results
+[drug] SAST and DAST
+Class: Code
+Use: SAST reads the source. DAST attacks the running app
+Watch: Use both
+[drug] Secrets scanning
+Class: Code
+Use: Finds keys and passwords in code
+Watch: Rotate the key. Deleting the line is not enough
+[drug] Sandbox
+Class: Testing
+Use: Runs a file safely
+Watch: Some malware notices and stays quiet
+[drug] Packet capture and protocol analyzer
+Class: Network
+Use: Shows every packet. Wireshark is the best known
+Watch: Cannot read inside TLS without keys
+
+# commands | Commands you should recognize
+> You will not have to type many of them, but you must know what they show.
+## Windows
+| Command | Shows |
+| `ipconfig /all` | Address, gateway, DNS |
+| `netstat -abno` | Connections, with program |
+| `nslookup name` | Address of a name |
+| `tracert host` | The way to a host |
+| `arp -a` | IP addresses and MAC addresses. Two equal MACs are a warning |
+| `Get-FileHash a.exe` | SHA-256 of a file |
+| `gpupdate /force` | Fetches Group Policy now |
+| `vssadmin delete shadows /all` | Deletes restore copies. A very bad sign |
+## Linux
+| Command | Shows |
+| `ip a` | Addresses |
+| `ss -tulpn` | Open ports and their programs |
+| `chmod 600 file` | Only the owner may read and write |
+| `sha256sum file` | Hash |
+| `dig TXT example.com` | SPF and other text records |
+| `getenforce` | Is SELinux on? |
+| `tail -f /var/log/auth.log` | Logins as they happen |
+## For testers, with permission
+| Command | Does |
+| `nmap -sV host` | Open ports and versions |
+| `tcpdump -i eth0 port 53` | Records DNS traffic |
+| `openssl s_client -connect host:443` | Shows a certificate |
+| `curl -I https://host` | Headers of a page |
+
+# scores | Formulas and numbers
+> Everything you may have to work out. Try the [risk calculator](#/drills/riskcalc).
+## Risk in money
+| Formula | Example |
+| **SLE** = asset value x exposure factor | $200,000 x 40% = $80,000 |
+| **ARO** = times in a year | Once in 20 years = 0.05 |
+| **ALE** = SLE x ARO | $80,000 x 0.05 = $4,000 |
+| **Value of a control** = ALE before - ALE after - cost for a year | $20,000 - $5,000 - $6,000 = $9,000 |
+[widget:ale]
+## Recovery
+| Number | Question |
+| **RPO** | How much data may we lose? |
+| **RTO** | How soon must it run again? |
+| **MTTR** | How long does a repair take? |
+| **MTBF** | How long does it run between failures? |
+## Uptime
+| Uptime | Down in a year |
+| **99%** | 3.65 days |
+| **99.9%** | 8.8 hours |
+| **99.99%** | 53 minutes |
+| **99.999%** | 5.3 minutes |
+## RAID
+| Level | Disks | May fail | Space |
+| **0** | 2 or more | None | All |
+| **1** | 2 | One | Half |
+| **5** | 3 or more | One | All but one disk |
+| **6** | 4 or more | Two | All but two disks |
+| **10** | 4 or more | One in each pair | Half |
+## CVSS severity
+| Score | Severity |
+| **0.1 to 3.9** | Low |
+| **4.0 to 6.9** | Medium |
+| **7.0 to 8.9** | High |
+| **9.0 to 10.0** | Critical |
+## Syslog levels
+0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notice, 6 informational, 7 debug. **Lower is worse.**
+
+# papers | Agreements and documents
+> Which paper does what. A favorite topic for quick points.
+## With other companies
+| Paper | For |
+| **SLA** | Service in numbers: uptime, answer time |
+| **NDA** | Keeping secrets |
+| **MSA** | General terms for all projects |
+| **SOW** or work order | Tasks, dates and price of one project |
+| **MOU** | A written intention. Usually not binding |
+| **MOA** | More formal, with duties |
+| **BPA** | Partners share work and profit |
+| **Rules of engagement** | What a tester may do |
+## Buying
+| Paper | Asks |
+| **EOI** | Who is interested? |
+| **RFI** | What do you offer? |
+| **RFP** | How would you solve this? |
+| **RFQ** | What does it cost? |
+## Inside the company
+| Paper | Says |
+| **Policy** | What must be done, and why |
+| **Standard** | How much, exactly |
+| **Procedure** | Step by step |
+| **Guideline** | Good advice |
+| **Playbook** | What to do in one kind of incident |
+| **AUP** | What staff may do with computers |
+| **BCP** | How the business goes on |
+| **DRP** | How the technology comes back |
+| **BIA** | What an outage costs |
+| **Risk register** | All risks, with owner and score |
+[widget:agreepick]
+
+# laws | Laws, standards and clocks
+> What applies to whom. This is study help and not legal advice.
+## Rules
+| Rule | Protects | Kind |
+| **GDPR** | Personal data of people in the EU | Law |
+| **HIPAA** | Health data in the US | Law |
+| **PCI DSS** | Card data | Contract |
+| **SOX** | Honest financial reports | US law |
+| **GLBA** | Customer data at US financial companies | Law |
+| **CCPA** | Personal data of people in California | State law |
+| **AML and CTF rules** | Against hiding money and paying for terrorism | Laws in many countries |
+## Reporting clocks
+| Rule | Clock |
+| **GDPR** | 72 hours to tell the authority, after you become aware |
+| **HIPAA** | Without delay, at most 60 days |
+| **SEC rule** for US public companies | 4 business days after deciding that it is material |
+| **US state laws** | Differ. Ask legal |
+## Frameworks
+| Name | Is |
+| **NIST CSF 2.0** | Govern, identify, protect, detect, respond, recover |
+| **ISO 27001** | A system you can be certified for |
+| **ISO 27002** | The guide to its controls |
+| **CIS Benchmarks** | Exact settings for each product |
+| **SOC 2** | An auditor's report. Type I is one day, and Type II covers a period |
+| **MITRE ATT&CK** | What real attackers do |
+| **OWASP Top 10** | The main risks in web apps |
+
+# playbooks | Six pocket playbooks
+> The first hour, step by step. Adapt them to your own plan.
+## Attacks on people
+[checklist] A user entered a password on a fake page
+* Reset the password and end all sessions
+* Check for new MFA methods and mail rules
+Search the mail for the same sender and link
+Block the site and remove the email from all mailboxes
+Warn finance if money could be the goal
+Thank the user
+[checklist] Payment fraud
+* Call the bank at once and ask to recall the payment
+* Call the supplier on a number already on file
+Secure the mailbox that was used
+Keep the emails
+Tell legal and the insurer
+Make a rule: new bank details always need a call back
+## Malware and theft
+[checklist] Ransomware
+* Isolate the computer, and disconnect the shares
+* Check that the backups are offline and safe
+* Declare the incident, and use a separate channel
+Find the first computer and the stolen account
+Close the way in, before you restore
+Restore from a backup that is older than the break-in
+Hold a lessons learned meeting
+[checklist] A lost phone or laptop
+* Lock it and end all sessions
+Check that the disk was encrypted
+Wipe it if it does not come back
+Remove its certificates
+Write a report, and tell legal if personal data was on it
+## Systems
+[checklist] A key in public code
+* Make the key useless and create a new one
+Read the logs since the day it was published
+Look for new servers, users and keys
+Move keys to a vault, and turn on secrets scanning
+[checklist] A new critical flaw
+Which of our systems have it? Ask the inventory
+* Fix what faces the internet first
+Isolate what cannot be patched
+Look for signs that it was already used
+Scan again to prove the fix
+Report
+
+# pbq | Performance-based questions
+> Hands-on tasks at the start of the exam. How to stay calm, and what to expect.
+## What they look like
+- **Firewall rules:** choose source, destination, port and action so that the tests pass.
+- **Network map:** drag servers and devices into the right zone.
+- **Logs:** find the infected computer, or the first one.
+- **Matching:** attacks with signs, controls with types, data with protection.
+- **Order:** incident response, evidence, recovery.
+- **Settings:** wireless, certificates, email records, password rules.
+## A method
+[order] When a hands-on task opens
+Read the whole task and the goal
+Look at every tab and window
+Do the parts that you are sure about
+Check each part against the goal
+Flag it if it takes more than five minutes
+: Partly right answers may earn points, so fill in everything.
+## Traps in firewall tasks
+- The **first match** wins. Put narrow rules above broad ones.
+- Source and destination are easy to swap.
+- "Only this server" means **one address**, and not the whole network.
+- Do not open more ports than the task asks for.
+## Where to train
+Try [Fix the firewall](#/drills/firewall), [the network map](#/drills/zones), [the email records](#/drills/mailset), [the certificates](#/drills/certs) and [the recovery plan](#/drills/recover) in the lab.
+
+# mnemonics | Memory aids
+> Short hooks for long lists.
+## Lists in order
+[cards]
+Incident response: **"Please Do Always Contain Every Raging Lion"** :: Preparation, Detection, Analysis, Containment, Eradication, Recovery, Lessons learned.
+Kill Chain: **"Real World Data Exploits Install Common Attacks"** :: Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command and control, Actions on objectives.
+CSF 2.0: **"Good Internet Practice Detects Real Risks"** :: Govern, Identify, Protect, Detect, Respond, Recover.
+Volatility: **"Cache, RAM, Disk, Tape"** :: From gone in a blink to there for years.
+Risk answers: **"MATA"** :: Mitigate, Accept, Transfer, Avoid.
+Control types: **"Please Don't Dance, Come Come Dance"** :: Preventive, Deterrent, Detective, Corrective, Compensating, Directive.
+## Easy to mix up
+[cards]
+RPO and RTO :: **P**oint is how far back. **T**ime is how long down.
+SPF, DKIM, DMARC: **"Sender, Seal, Sentence"** :: Who may send, was it changed, and what happens if it fails.
+Encrypt or sign? :: **Lock with theirs, sign with yours.**
+IDS and IPS :: **D** detects. **P** prevents.
+Tailgating and piggybacking :: On a **piggyback** ride, the other person knows.
+Controller and processor :: The controller **c**hooses. The processor **p**erforms.
+Owner and custodian :: The owner decides. The custodian cleans and cares, like at a school.
+SAML and OAuth :: **SAM** logs in at work. **OAuth** asks: "Oh, may this app...?"
+FAR and FRR :: False **a**cceptance lets in an **a**ttacker. False **r**ejection makes a user try again.
+Incremental and differential :: **I**ncremental: many small ones. **D**ifferential: just **d**uo, the full one and the last one.
+SAST and DAST :: **S**tatic reads the **s**ource. **D**ynamic pokes at the **d**oor.
+Authentication and authorization :: First **who** are you, and then **what** may you do.
+Misinformation and disinformation :: **M**is is a **m**istake. **D**is is **d**eliberate.
+
+# resources | Sources and free resources
+> Where the facts come from, and where to go deeper. Links open the source site.
+## From CompTIA
+[links]
+Security+ page :: https://www.comptia.org/en-us/certifications/security/ :: Exam details, objectives and booking
+SY0-701 (V7) page :: https://www.comptia.org/en-us/certifications/security/v7/ :: The older exam and its end date
+## Free courses and practice
+[links]
+Professor Messer :: https://www.professormesser.com :: Free video courses for Security+ and Network+
+TryHackMe :: https://tryhackme.com :: Guided hands-on rooms, many of them free
+PortSwigger Web Security Academy :: https://portswigger.net/web-security :: Free web labs
+Wireshark :: https://www.wireshark.org :: Look at your own network traffic
+CyberChef :: https://gchq.github.io/CyberChef/ :: Encode, decode and hash in the browser
+## Go deeper
+[links]
+MITRE ATT&CK :: https://attack.mitre.org :: Tactics, techniques and groups
+OWASP Top 10 :: https://owasp.org/www-project-top-ten/ :: Web app risks with examples
+OWASP Top 10 for LLM apps :: https://genai.owasp.org :: AI risks
+NIST Cybersecurity Framework :: https://www.nist.gov/cyberframework :: The six functions
+NIST SP 800-63B :: https://pages.nist.gov/800-63-4/sp800-63b.html :: Today's advice on passwords and logins
+NIST SP 800-207 :: https://csrc.nist.gov/pubs/sp/800/207/final :: Zero trust architecture
+CISA KEV catalog :: https://www.cisa.gov/known-exploited-vulnerabilities-catalog :: Flaws used in real attacks
+CVSS :: https://www.first.org/cvss/ :: Guides and calculators
+## About this site
+All questions, logs and cases are written for this site. None come from the real exam. Addresses such as 203.0.113.x and names that end in .example are reserved for teaching and belong to nobody. This site is not connected to CompTIA. If you find a mistake, use "Report a problem" under any question or at the bottom of any page.

@@ -1,0 +1,395 @@
+@gov
+
+pm1 Which document is only a recommendation?
+= A guideline
+- A policy
+- A standard
+- A procedure
+: "Consider" and "should" are typical words.
+
+pm2 "All laptops are encrypted with AES-256." Which document is this from?
+= A standard
+- A guideline
+- A procedure
+- A playbook
+: An exact, required measure.
+
+pm2 "1. Open the console. 2. Choose New user. 3. ..." Which document is this?
+= A procedure
+- A policy
+- A standard
+- A charter
+: Step by step.
+
+pm2 A new employee signs a paper about what may be done with the company's computers. What is it?
+= Acceptable use policy
+- Service level agreement
+- Business impact analysis
+- Statement of work
+: Usually on the first day.
+
+pm2 What is the difference between a playbook and a runbook?
+= A playbook guides through a kind of incident, and a runbook lists exact steps for a routine task
+- A playbook is for games, and a runbook is for sports
+- A runbook is written by lawyers for a court case, and a playbook is written by the sales team
+- There is no difference
+: The playbook has decisions. The runbook can often be automated.
+
+pm3 A policy from 2016 does not mention the cloud. What is the main problem?
+= It was not reviewed and updated
+- It is too short
+- It was signed by the wrong color of pen
+- Policies may not mention technology
+: Review at least once a year, and after large changes.
+
+pm2 Which function was added in NIST CSF 2.0?
+= Govern
+- Detect
+- Recover
+- Protect
+: It sits in the middle of the other five.
+
+pm2 A finder of a flaw wants to know how to report it, and whether you will sue. Which policy answers this?
+= Vulnerability disclosure policy
+- Clean desk policy
+- Change management policy
+- Bring your own device policy
+: It turns strangers into helpers.
+
+pm2 Match each document with an example.
+[Policy] Visitors must be accompanied
+[Standard] Passwords have at least 14 characters
+[Procedure] Click New user, and type the name
+[Guideline] Consider a privacy filter on trains
+: What, how much, how, and good advice.
+
+@risk
+
+pm1 A company buys cyber insurance. Which answer to the risk is this?
+= Transfer
+- Avoid
+- Accept
+- Mitigate
+: Somebody else pays part of the cost.
+
+pm2 A server is worth $50,000. A fire would destroy 40% of it. What is the single loss expectancy?
+= $20,000
+- $50,000
+- $2,000
+- $125,000
+: 50,000 x 0.4.
+
+pm2 The single loss expectancy is $20,000. It happens once in ten years. What is the annualized loss?
+= $2,000
+- $20,000
+- $200,000
+- $200
+: 20,000 x 0.1.
+
+pm3 A risk costs $30,000 a year. A control costs $12,000 a year and lowers the loss to $10,000. Is it worth it?
+= Yes, it saves $8,000 a year
+- No, it costs $12,000 more than it saves
+- Yes, it saves $30,000 a year
+- No, since some risk is left
+: 30,000 - 10,000 - 12,000 = 8,000.
+
+pm2 What is left after all controls are in place?
+= Residual risk
+- Inherent risk
+- Risk appetite
+- Exposure factor
+: Someone must accept it.
+
+pm2 A company decides not to store card numbers at all. Which answer is this?
+= Avoid
+- Transfer
+- Accept
+- Mitigate
+: No data, no theft.
+
+pm2 "High, medium, low" in a risk report is what kind of analysis?
+= Qualitative
+- Quantitative
+- Forensic
+- Statistical sampling
+: Words and colors. Quantitative uses money.
+
+pm2 Where does a company write down its risks with owner, score and date?
+= In the risk register
+- In the asset tag
+- In the audit charter
+- In the routing table
+: It is reviewed regularly.
+
+pm2 What does risk appetite describe?
+= How much risk a company is willing to take to reach its goals
+- How many risks the company found last year and has not yet fixed
+- How much the insurance costs
+- How hungry the attackers are
+: Expansionary, neutral or conservative.
+
+@vendor
+
+pm1 Which agreement says, "99.9% uptime each month"?
+= SLA
+- NDA
+- MOU
+- BPA
+: Measurable service.
+
+pm2 A company wants general terms for all future projects with one supplier. What does it sign?
+= A master service agreement
+- A statement of work
+- A nondisclosure agreement
+- A request for quotation
+: Each project then gets its own statement of work.
+
+pm2 Which clause lets you check a supplier's security yourself?
+= Right to audit
+- Force majeure
+- Return on investment
+- Right to be forgotten
+: It must be in the contract before you need it.
+
+pm2 A company wants to know what several suppliers would charge for the same 40 laptops. What does it send?
+= A request for quotation
+- A nondisclosure agreement
+- A memorandum of understanding
+- A legal hold
+: RFQ: the thing is clear, and only the price is open.
+
+pm2 The person who chooses the supplier owns shares in one of them. What is this?
+= A conflict of interest
+- Due diligence
+- Vendor lock-in
+- A service level objective
+: It must be made known, and somebody else should decide.
+
+pm3 A cloud supplier sends a SOC 2 Type II report. Why is it better than a questionnaire?
+= An independent auditor checked the controls over a period of time
+- It was written by the supplier's own sales team
+- It is much shorter, so that the buyer can read it in only five minutes
+- It replaces the contract
+: Evidence from outside beats a yes in a form.
+
+pm2 The contract with a supplier ends. Which TWO steps are important?
+= Get proof that your data was deleted
+= Turn off all of the supplier's accounts
+- Give the supplier a new admin account
+- Delete the contract
+- Publish the supplier's report
+: The end of a contract is part of the risk.
+
+pm2 Which paper describes the exact tasks, dates and price of one project?
+= Statement of work
+- Memorandum of understanding
+- Nondisclosure agreement
+- Acceptable use policy
+: Tasks and results.
+
+pm2 Before a penetration test, both sides write down what may be attacked, when, and whom to call. What is this?
+= Rules of engagement
+- Risk register
+- Audit trail
+- Terms of retention
+: It protects both sides.
+
+@comply
+
+pm1 Which rule protects health data in the United States?
+= HIPAA
+- GDPR
+- PCI DSS
+- SOX
+: Clinics, insurers and their partners.
+
+pm2 A US shop sells to customers in France and collects their data. Which rule applies to that data?
+= GDPR
+- Only US law, since the shop is in the US
+- HIPAA
+- None, because the shop is small
+: It protects people in the EU, wherever the company is.
+
+pm2 Who decides why and how personal data is used?
+= The controller
+- The processor
+- The custodian
+- The subject
+: The processor works on its orders.
+
+pm2 A customer asks a company to delete her data. Which right is this?
+= Erasure
+- Portability
+- Rectification
+- Attestation
+: Also called the right to be forgotten. It has limits.
+
+pm2 Newsletters start only after the customer ticks a box. What is this?
+= Opt-in
+- Opt-out
+- Legal hold
+- Implied consent by silence
+: Nothing happens until you say yes.
+
+pm3 A customer wants all of her data deleted. Tax law says that invoices must be kept for seven years. What do you do?
+= Delete what you can, and keep the invoices as long as the law says
+- Delete everything, since her wish comes first
+- Keep everything for seven years, since the tax law comes first in all cases
+- Do not answer
+: Explain it to her as well.
+
+pm2 Which is a possible result of not following the rules?
+= Fines and loss of contracts
+- A higher risk appetite
+- A longer key length
+- Faster networks
+: Also damage to the name, and loss of a license.
+
+pm2 What is PCI DSS?
+= A contract standard for companies that handle card data
+- A US law for hospitals
+- A type of firewall
+- A European law about the privacy of card holders
+: The card brands demand it.
+
+pm2 Match each rule with its field.
+[HIPAA] Patient files
+[PCI DSS] Card numbers
+[SOX] Financial reports of listed companies
+[GDPR] Personal data of people in the EU
+: Ask whose data it is, and where they are.
+
+@audit
+
+pm1 A tester gets no information except the company's name. What kind of test is this?
+= Unknown environment
+- Known environment
+- Partially known environment
+- Self-assessment
+: Also called black box.
+
+pm2 Reading a company's job ads to learn about its software is what?
+= Passive reconnaissance
+- Active reconnaissance
+- A vulnerability scan
+- Lateral movement
+: The target notices nothing.
+
+pm2 Which model describes an attack as seven steps in a line?
+= The Cyber Kill Chain
+- The Diamond Model
+- MITRE ATT&CK
+- The OSI model
+: Break one step, and the attack stops.
+
+pm2 Which model has four corners: adversary, capability, infrastructure and victim?
+= The Diamond Model
+- The Cyber Kill Chain
+- The CIA triad
+- NIST CSF
+: Lines between the corners help you find the next clue.
+
+pm2 A report says, "Technique T1566, phishing." Which source is this from?
+= MITRE ATT&CK
+- CVSS
+- The Kill Chain
+- ISO 27001
+: Tactics and techniques with IDs.
+
+pm3 A company compares its controls with ISO 27001 and lists what is missing. What is this?
+= A gap analysis
+- A penetration test
+- A tabletop exercise
+- A bug bounty
+: Where are we, and where should we be?
+
+pm2 Red team and blue team sit together and learn from each other after each step. What is this?
+= Purple teaming
+- An external audit
+- A failover test
+- Separation of duties
+: Integrated testing.
+
+pm2 Who usually carries out a regulatory examination?
+= An outside authority
+- The company's own help desk
+- The newest employee
+- The supplier of the printers
+: External, and not by choice.
+
+pm2 Put the Cyber Kill Chain in order.
++ Reconnaissance
++ Weaponization
++ Delivery
++ Exploitation
++ Installation
++ Command and control
++ Actions on objectives
+: The earlier you stop it, the better.
+
+@aware
+
+pm1 What is the best thing to do with a suspicious email?
+= Report it
+- Forward it to all colleagues
+- Reply and ask who it is
+- Open the attachment to check it
+: One report can protect everybody.
+
+pm2 Which number shows best that a phishing training works?
+= More people report the message, and faster
+- All staff watched the whole video by the end of May
+- The training was the most expensive one so far
+- Many posters were printed
+: Behavior counts and not attendance.
+
+pm2 Which group most needs training about changed bank details?
+= Accounting
+- The cleaning staff
+- The web designers
+- The network team
+: Business email compromise aims at those who can pay.
+
+pm2 An employee clicks on a test phishing message. What is the best reaction?
+= A short, friendly lesson right away
+- A public list with the names of all who clicked
+- A cut in pay
+- Nothing, so that nobody is upset
+: Shame teaches people to hide mistakes.
+
+pm3 A company trains everybody with the same one-hour video each year, and incidents stay the same. What would you change?
+= Short, frequent training that fits each role, with measured results
+- A two-hour video that everyone has to watch twice each year
+- No training at all, since it does not work
+- The same video in another color
+: Role-based, short and often.
+
+pm2 A user finds a USB stick in the parking lot. What should the training teach?
+= Hand it to IT and do not plug it in
+- Plug it in to find the owner
+- Plug it in at home, where it is safe
+- Throw it over the fence
+: It may be a keyboard in disguise.
+
+pm2 An accountant who never works at night logs in at 3 a.m. What kind of behavior is this?
+= Unexpected
+- Unintentional
+- Compliant
+- Seasonal
+: Look at it. It may be another person.
+
+pm2 Which TWO are good habits for working in a train?
+= A privacy filter on the screen
+= Locking the laptop when leaving the seat
+- Loud calls about customers
+- Joining any open network without a VPN
+- Leaving the badge on the table
+: Situational awareness.
+
+pm2 Put the steps of an awareness program in order.
++ Find the risks and the groups
++ Set a goal that you can measure
++ Create the training
++ Deliver it
++ Measure and improve
+: Then start again.

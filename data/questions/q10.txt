@@ -1,0 +1,451 @@
+@cia
+
+gc3 A hospital wants to be sure that nobody can change a patient's record unnoticed, and that a doctor cannot deny an entry. What does it need?
+= Digital signatures on the entries
+- Full disk encryption on the server
+- A faster network between the wards
+- A second copy of the database
+: Signatures give integrity and non-repudiation. Encryption gives only secrecy.
+
+@controls
+
+gc2 A bank puts a guard in the lobby. Which category of control is the guard?
+= Operational
+- Technical
+- Managerial
+- Compensating
+: Operational controls are carried out by people. "Compensating" is a type and not a category.
+
+@ztp
+
+gc2 A cashier can enter a refund, but only a supervisor can release it. What does this prevent best?
+= Fraud by one person
+- Loss of power in the store
+- A flaw in the software
+- Theft of the cash register
+: Separation of duties. Two people would have to work together.
+
+gc2 A new intern gets the same rights as the administrator, "to save time." Which principle is broken?
+= Least privilege
+- Non-repudiation
+- Data sovereignty
+- Defense in depth
+: Rights should fit the job.
+
+@change
+
+gc3 A critical flaw is being attacked right now, and the change board meets in five days. What is right?
+= Use the emergency change process, and document it afterward
+- Wait five days, since a board must see every change first
+- Install the patch in secret and tell nobody about it
+- Turn off the change process for the rest of the year
+: A good process has a fast lane. It still needs an approval and a record.
+
+@sym
+
+gc2 Forty people want to talk in pairs with symmetric keys only. What is the main problem?
+= Far too many keys must be shared safely
+- Symmetric methods are too slow for text
+- The messages would become too long
+- Each message would need a certificate
+: 40 x 39 / 2 = 780 keys. Asymmetric methods solve the exchange.
+
+gc2 A laptop maker wants strong keys that are short and use little power. What fits best?
+= Elliptic curve cryptography
+- RSA with keys of 4,096 bits or more
+- Triple DES
+- SHA-256
+: ECC gives the same strength with much shorter keys.
+
+@hash
+
+gc2 A file on a website has a SHA-256 value beside it. Your copy gives another value. What do you do?
+= Delete it and download it again from the official source
+- Open it, since small differences are normal
+- Rename the file so that both of the values become equal again
+- Encrypt the file before you open it
+: One changed bit gives a different hash. The file is damaged or was changed.
+
+gc3 Why do attackers love a password table that was hashed with plain SHA-256?
+= They can test billions of guesses in a second
+- SHA-256 can be turned back with the public key
+- SHA-256 always gives the same hash for all users
+- The table shows the length of each password
+: A fast hash is good for files and bad for passwords. Use Argon2 or bcrypt.
+
+@pki
+
+gc2 A company's internal website uses a certificate from its own CA. Guests see a warning, and employees do not. Why?
+= Only company computers trust the company's CA
+- The guests use an older version of TLS
+- The certificate is valid only during office hours
+- Guests cannot use HTTPS on a guest network
+: The root certificate was installed on the company's computers.
+
+gc2 The private key of a web server was stolen. What should happen to its certificate?
+= It must be revoked and replaced with a new key pair
+- It can stay until it expires
+- It must be printed and kept in a safe
+- Its name must be changed in the SAN field of the same file
+: Whoever has the key can pretend to be your site.
+
+@cryptouse
+
+gc2 A phone unlocks with a fingerprint. Where is the fingerprint data best kept?
+= In the secure enclave of the phone
+- In a hidden text file in the phone's storage
+- On the website of the maker
+- In the contact list
+: A protected part of the processor. It never leaves the phone.
+
+gc2 A bank must create and use keys for millions of payments a day in tamper-proof hardware. What does it buy?
+= A hardware security module
+- A Trusted Platform Module for each clerk
+- A password manager
+- A wildcard certificate
+: An HSM serves many systems. A TPM serves one computer.
+
+@actors
+
+tv2 A group breaks into an energy company, stays hidden for a year, and steals nothing that can be sold. Who is most likely behind it?
+= A nation-state
+- An unskilled attacker
+- Organized crime
+- An angry customer
+: Patience, a strategic target and no wish for money.
+
+tv2 A company's own salesperson copies the customer list before he moves to a competitor. What is he?
+= An insider threat
+- A hacktivist
+- A script kiddie
+- An external auditor
+: He had the access already. DLP and a good exit process help.
+
+@intel
+
+tv2 Which source tells you that criminals are selling logins to your company?
+= Dark web monitoring
+- A CVSS calculator
+- Your own asset inventory
+- The change calendar
+: Leaked logins are traded there. Then reset them.
+
+tv2 What are priority intelligence requirements?
+= The questions that leaders most need answered
+- The oldest entries in the CVE list
+- The salaries of the intelligence team
+- The rules for writing a firewall policy
+: They keep the team from collecting everything and answering nothing.
+
+@vecmsg
+
+tv2 A page says, "To prove that you are human, press Windows + R, paste, and press Enter." What is this?
+= A fake CAPTCHA that makes the user run a command
+- A new kind of multifactor login without any phone
+- A normal test against robots
+- A captive portal of a hotel
+: A real check never asks you to run something.
+
+tv2 A picture in an email shows a QR code: "Scan to keep your mailbox." Why do attackers use this?
+= The email filter sees no link, and a private phone opens it
+- QR codes encrypt the message
+- QR codes can be opened only on computers that belong to the company
+- The code proves who sent the email
+: Quishing moves the victim to a less protected device.
+
+@vecother
+
+tv3 The update server of a trusted program was hacked, and 18,000 customers installed a changed update. What would have limited the damage most at a customer?
+= Letting the program reach only what it needs on the network
+- Installing updates on the first day in all cases
+- A longer password for the program's website
+- Trusting every file that carries a valid signature of the maker
+: Even signed software can be bad. Segmentation and egress rules keep it small.
+
+tv2 A vendor with a permanent VPN account is hacked, and the intruders come in through it. What was missing?
+= Access that is limited in time and scope
+- A longer contract with the vendor of the VPN
+- A second internet connection
+- A public list of all vendors
+: Vendor access should open for a task and then close.
+
+@surface
+
+tv2 A web server shows its exact version in each answer. Why should you turn that off?
+= It helps attackers look up known flaws
+- It makes each of the pages load more slowly
+- It breaks the certificate
+- It uses up the storage
+: Give away as little as possible. Patching is still the real fix.
+
+tv2 Which finding from an outside scan should worry you most?
+= A database port that is open to the internet
+- A website on port 443
+- A mail gateway that receives mail on port 25
+- A VPN gateway with MFA
+: Databases belong inside.
+
+@flaws
+
+tv2 After login, a user changes `?account=1001` to `?account=1002` and sees another customer's data. What is missing?
+= A check on the server that the user may see this account
+- A longer account number
+- A certificate for the page
+- A CAPTCHA that proves that the user is not a robot, on each page
+: Broken access control. Never trust a number from the browser.
+
+tv3 An attacker sends you a link. You are logged in to your bank, click it, and a transfer starts. What is this, and what stops it?
+= Cross-site request forgery, stopped by a secret token in each form
+- SQL injection, stopped by a longer password
+- Directory traversal, stopped by a faster server with a larger disk
+- DNS poisoning, stopped by a second browser
+: Your browser sent the request with your cookie. SameSite cookies help too.
+
+@malware
+
+tv2 A laptop sends the same small request to one address every 60 seconds, day and night. What do you suspect?
+= Malware that calls its command server
+- A user who reads the news
+- A backup of the laptop to the file server
+- A clock that runs too fast
+: Beaconing. People are never that regular.
+
+tv2 Which malware is hardest to find with a list of known file hashes?
+= Polymorphic malware
+- A ten-year-old virus
+- A worm with one fixed file
+- Adware from a well-known maker
+: It changes with each copy, so each hash is new.
+
+@netatk
+
+tv2 A login page asks for the password on `http://` although the site normally uses `https://`. Which attack fits?
+= SSL stripping by someone on the path
+- A password spray from many addresses
+- A hash collision
+- A race condition
+: HSTS tells the browser to insist on HTTPS.
+
+tv2 Someone breaks a window and carries away a server. Which two things would have helped most?
+= Physical locks, and disk encryption
+- A web application firewall, and a proxy
+- A longer domain name, and SPF
+- NetFlow, and a load balancer
+: Stop the theft, and make the stolen data useless.
+
+@social
+
+tv3 A caller knows your name, your manager and your project. She asks for a code that "just arrived on your phone." What is true?
+= She has your password and needs the code to log in
+- She must be from IT, since she knows the project
+- The code is harmless, because it changes
+- She is testing whether your phone works
+: Never read out a code. Names and projects are on social media.
+
+tv2 Which message is a hoax?
+= "Delete this system file now, it is a virus, and tell all friends!"
+- "Your invoice for June is attached. Please pay by the 30th," from a supplier
+- "The office is closed on Monday," from your manager
+- "Your backup has finished," from the backup server
+: It scares people into harming themselves and spreading it.
+
+@creds
+
+tv2 Which defense makes stolen passwords from other sites useless on yours?
+= Multifactor authentication
+- A longer user name
+- A new logo on the login page
+- A rule that passwords change each month
+: The attacker lacks the second factor.
+
+tv3 A log shows a login without any password or MFA step, from a new address, for a user who is logged in at the office. What was stolen?
+= A session token
+- A public key
+- A salt
+- A certificate request
+: End the session. A new password alone may not help.
+
+@ai
+
+tv2 A company trains a hiring model on ten years of its own decisions, and it prefers men. What is this?
+= Bias from the training data
+- Prompt injection by an applicant
+- An evasion attack on the model
+- A stolen session
+: The model learned the old habits. Test for it, and correct it.
+
+tv2 Which step protects best against wrong facts from an AI assistant in a report?
+= A person checks the sources before it goes out
+- Asking the assistant if it is sure of its answer
+- Using a friendlier prompt
+- Making the report shorter
+: It will say that it is sure.
+
+@cloud
+
+ar2 In a SaaS email service, who has to turn on MFA for the users?
+= The customer
+- The cloud provider
+- The maker of the phones
+- The government
+: Accounts and settings are the customer's part.
+
+ar2 Two companies share the same physical server at a provider, kept apart by software. What is this called?
+= Multitenancy
+- Federation
+- Clustering
+- Escrow
+: If the separation fails, one customer could see another's data.
+
+@archm
+
+ar2 A company runs 400 virtual machines, and nobody knows what 90 of them do. What is this problem?
+= VM sprawl
+- VM escape
+- An air gap
+- Vendor lock-in
+: Unknown machines are not patched. Give each one an owner and an end date.
+
+ar2 Which is a real risk of a fully centralized system?
+= One failure or break-in affects everybody
+- It can never be patched
+- It cannot be protected by any kind of firewall
+- Its data has no owner
+: Easier to manage, and a single point of failure.
+
+@ot
+
+ar2 Why are old industrial protocols such as Modbus risky on a shared network?
+= They have no login and no encryption
+- They are too fast for firewalls
+- They work only in the cloud
+- They need a new password each hour
+: Anyone who can reach the controller can give it orders.
+
+ar2 A smart lamp no longer gets updates from its maker. What is the best choice at an office?
+= Replace it, or keep it on an isolated network
+- Connect it to the server network
+- Give it a public address, so that the maker can help
+- Rename it, so that nobody finds it
+: Small devices can be a way in.
+
+@zones
+
+ar2 A web server in the screened subnet must read from a database inside. Which rule is best?
+= Only this server, only to this database, only on its port
+- Any server in the screened subnet to the whole inside
+- The database may be reached from the internet as well
+- All traffic from inside and outside on all ports
+: If the web server is hacked, the attacker finds only one narrow door.
+
+ar3 An IPS must never stop surgery systems, even if it breaks. Which setup do you choose?
+= In line, set to fail open, with an alarm
+- In line, set to fail closed, without an alarm
+- Turned off during the day
+- In the guest network, in front of the printers
+: Availability is about lives here.
+
+@remote
+
+ar2 A user's VPN connects, but the laptop has no antivirus and old patches. What should the gateway do?
+= Check the device's health, and give little or no access
+- Give full access, since the password of the user was right
+- Install Windows again from a distance
+- Send the user to another gateway
+: A trusted user on a sick device is still a risk.
+
+ar2 What is a disadvantage of a full tunnel VPN?
+= All traffic goes through the company and may slow it down
+- The company cannot see any of the web traffic of its own users
+- It works only in the office
+- It cannot be encrypted
+: In return, the company can filter everything.
+
+@ztarch
+
+ar2 Which statement fits zero trust best?
+= Being in the office network gives no extra rights
+- Everybody inside the building is trusted
+- After one login, no more checks are needed for a day
+- Only visitors have to be checked
+: The place does not count. Identity, device and need do.
+
+@datat
+
+ar2 Which data needs the strongest protection?
+= A list of patients with their diagnoses
+- The opening hours and address of the clinic
+- A map of the parking lot
+- A job ad from last week
+: Health data that points to people.
+
+ar2 A company moves its customer data to servers in another country. What must it check first?
+= Which laws apply there, and if the move is allowed
+- If the servers have the same color
+- If the other country has the same time zone
+- If the files have short names
+: Data sovereignty.
+
+@dataprot
+
+ar3 A developer says, "The card numbers are safe, because we store them in Base64." What is wrong?
+= Base64 is only another way of writing, and anybody can turn it back
+- Base64 is a kind of encryption, but its key is too short for card numbers
+- Base64 is a hash, so that the numbers are lost
+- Nothing, as long as the table has a password
+: Encoding is not encryption. Use tokenization, or do not store them at all.
+
+ar2 Which method lets a support team find a customer by the last four digits without seeing the rest?
+= Masking
+- Degaussing
+- Key escrow
+- Steganography
+: The screen shows only what is needed.
+
+@avail
+
+ar3 A server must run through a power cut of six hours. What is needed?
+= A UPS for the first minutes and a generator for the rest
+- Only a UPS, because it lasts for days
+- Only a generator, because it starts at once and never needs fuel
+- A second power strip on the same circuit
+: The battery bridges the time until the engine runs.
+
+ar2 All of a company's servers run the same system from one vendor. A single bad update stops all of them. What would have helped?
+= Platform diversity, and updates in small groups
+- A larger disk and a faster processor in each server
+- A shorter password policy
+- More users on each server
+: Not everything should fail for the same reason.
+
+@backup
+
+ar2 Which backup is fastest to **make** each night and slowest to **restore**?
+= Incremental
+- Full
+- Differential
+- A copy to a second hard disk in the same computer
+: It saves only the day's changes, and you need the whole chain.
+
+ar2 Where should the encryption key of a backup be kept?
+= In a safe place apart from the backup
+- On a label on the tape
+- In the same folder as the backup
+- Nowhere, since keys are not needed for a restore
+: With the key beside it, encryption is worthless. Without a key, the backup is.
+
+@cont
+
+ar2 A tabletop exercise shows that nobody has the phone number of the insurer. What is the right next step?
+= Add it to the plan, and test again later
+- Cancel all further exercises
+- Look for the person who is to blame
+- Buy a new firewall
+: Finding gaps is the purpose of the exercise.
+
+ar2 Which test has the smallest risk for daily business?
+= A tabletop exercise
+- A full failover
+- Turning off the power
+- A move to the cold site
+: Only words are moved.

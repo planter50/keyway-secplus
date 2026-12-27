@@ -1,0 +1,244 @@
+# surface | The attack surface
+> Every system you forgot is a system the attacker will find.
+## Things nobody looks after
+| Weakness | Why it hurts | What helps |
+| **Unsupported system** | No more patches, ever | Replace it, or isolate it |
+| **Unpatched system** | The patch exists, and nobody installed it | Patch management |
+| **Unmanaged or rogue device** | Not in your list, not monitored | Inventory, NAC |
+| **Shadow IT** | A team signed up for its own cloud app | Discovery, and a quick way to say yes |
+| **Stale account** | The owner left, and the login still works | Offboarding, access reviews |
+| **Default credentials** | They are printed in the manual | Change them on day one |
+| **Open service ports** | Each one is a door | Close what is not needed |
+[widget:exposed]
+**End of life (EOL)** means that a product is no longer sold. **End of support** means **no more security patches**. The second one is the dangerous date.
+## Misconfiguration
+The software is fine, and the settings are not.
+- A storage bucket that the whole internet can read
+- An admin page with no password
+- Error messages that show code and server names
+- Permissions of "everyone: full control"
+!! In the cloud, **misconfiguration by the customer** causes many more leaks than a flaw at the provider.
+## Secrets in the wrong place
+**Hardcoded secrets** are passwords or API keys written in the code. When the code lands in a **public repository**, robots find the key within minutes. Deleting the line is not enough, because the history keeps it. **Rotate** the key first.
+[order] A key was pushed to a public repository
+Revoke or rotate the key
+Check the logs for its use
+Remove it from the code and the history
+Move secrets into a vault
+Turn on secrets scanning
+## Newer surfaces
+**Identity providers** (one login opens everything), **mobile devices**, **virtual machines**, **Bluetooth and other low-power radios**, and **large language models**.
+- **VM escape**: code breaks out of a virtual machine and reaches the host or its neighbors.
+- **Resource reuse**: leftovers in memory or on disk pass to the next customer.
+- **Side loading**: installing apps from outside the official store.
+- **Jailbreaking or rooting**: removing the phone's own protections.
+~ Search for your company's name on a public code site one day. Do it with permission, and tell the team what you find.
+?q A developer finds an active cloud key in a public repository, and deletes the line. What is still the most urgent step?
+= Revoke the key and create a new one
+* Ask everyone not to look at the old version
+* Make the repository private
+* Rename the variable
+: The key has been seen. It must be useless from now on.
+
+# flaws | Flaws in software
+> Programs that trust their input too much.
+## Injection
+The attacker types **code** where the program expects **data**.
+| Flaw | What happens | Fix |
+| **SQL injection** | `' OR 1=1--` changes the database query | **Parameterized queries**, input validation |
+| **Cross-site scripting (XSS)** | A script runs in **another user's browser** | Output encoding, input validation |
+| **Command injection** | The server runs the attacker's command | Never pass input to a shell |
+| **Directory traversal** | `../../etc/passwd` climbs out of the folder | Check and limit paths |
+[widget:weblog]
+! SQL injection attacks the **database**. XSS attacks **other users**. **CSRF** abuses a user who is already logged in, and makes the browser send a request the user never wanted.
+## Memory and timing
+A **buffer overflow** writes more data than fits, and runs into the memory next to it. The program crashes, or it runs the attacker's code. **Memory injection** puts code straight into a running process.
+**Race condition**: two things happen at once, and the order matters. In a **time-of-check to time-of-use (TOCTOU)** flaw, the program checks a file, and the attacker swaps it before the program uses it.
+**Unsafe exception handling**: an error leaves the program open, or tells the attacker too much.
+[widget:fixcode]
+## Forgery, replay and rights
+- **SSRF**: the attacker makes **the server** send a request, often to an internal address.
+- **Replay**: a valid message is recorded and sent again. **Timestamps, nonces and session IDs** stop it.
+- **Privilege escalation**: from user to administrator (vertical), or to another user's data (horizontal).
+[sort] Which flaw?
+SQL injection: A quote mark in the login box shows every account
+XSS: A comment on a forum steals the readers' cookies
+Buffer overflow: 5,000 letters in a name field crash the service
+Race condition: Two withdrawals at the same moment both succeed
+Directory traversal: The address contains `%2e%2e%2f` three times
+## Weak cryptography
+Old algorithms (MD5, DES), short keys, keys in the code, or a **downgrade attack** that talks both sides into an old, weak version of a protocol.
+~ You do not have to write code to help. If you see an error page with a file path or a database name on it, report it.
+?q A forum lets users post comments. After one comment, everyone who reads the page sends their session cookie to a strange server. What is the flaw?
+= Stored cross-site scripting
+* SQL injection
+* Buffer overflow
+* Directory traversal
+: The script is stored on the server and runs in each reader's browser.
+
+# malware | Malware
+> Ask two questions: how does it spread, and what does it want?
+## The family
+| Kind | Its mark |
+| **Virus** | Attaches to a file, and needs someone to **run** it |
+| **Worm** | Spreads **by itself** over the network |
+| **Trojan** | Looks useful, and carries something bad |
+| **Ransomware** | Encrypts files, and often steals them first |
+| **Spyware** | Watches what you do |
+| **Keylogger** | Records every key |
+| **Rootkit** | Hides deep in the system, even from the OS |
+| **Logic bomb** | Waits for a date or an event |
+| **Adware and bloatware** | Unwanted ads, or programs that came with the computer |
+| **Fileless malware** | Lives in memory and uses trusted tools |
+[widget:malpick]
+! A **virus** needs a person. A **worm** does not. Expect a question on this pair.
+## Ransomware, step by step
+[order] A typical ransomware attack
+Get in with phishing or a stolen VPN password
+Steal more passwords and move between machines
+Copy the data out
+Delete the backups
+Encrypt everything and leave a note
+: Many gangs steal the data first, and then threaten to publish it. That is **double extortion**. Good backups solve only half of it.
+## What you would notice
+- Files with a new ending, and a note in every folder
+- **Shadow copies deleted**
+- A **CPU at 100%** all night: maybe a **cryptominer**
+- Traffic to one address **every five minutes**: a **beacon** to a command-and-control server
+- Antivirus that turned itself off
+[widget:beacon]
+## What stops it
+**Patching, EDR, least privilege, allow lists, segmentation, email filtering** and backups that an attacker **cannot change**.
+!! A **rootkit** can lie to every tool on the machine. Do not try to clean it. **Rebuild from a known good image**.
+~ If a machine shows a ransom note: unplug the network, leave the power on, and call. Memory may hold evidence, or even the key.
+?q Malware appeared on 400 computers within an hour. No one clicked on anything. All had file sharing open and lacked one patch. What is it?
+= A worm
+* A virus
+* A logic bomb
+* Spyware
+: It spread by itself through a network flaw.
+
+# netatk | Network, wireless and physical attacks
+> Flooding, listening, lying about names, and picking up a crowbar.
+## Denial of service
+A **DDoS** attack uses many machines at once.
+| Kind | How it works |
+| **Volumetric** | Simply too much traffic |
+| **Reflected and amplified** | A small question with a **fake sender address** makes a server send a huge answer to the victim. DNS and NTP are favorites |
+| **Protocol** | Uses up connections, such as a **SYN flood** |
+| **Application** | Slow or heavy requests to one web page |
+[widget:amplify]
+Help comes from the internet provider, a **content delivery network**, a scrubbing service, and **rate limiting**.
+## In the middle
+- **On-path attack** (once called man-in-the-middle): the attacker sits between two parties and can read or change the traffic. **ARP poisoning** is a common way on a local network.
+- **Sniffing**: listening only.
+- **Spoofing**: a fake address, name or caller ID.
+- **DNS poisoning**: the name is right, and the address is wrong. **DNSSEC** signs the answers.
+- **Protocol downgrade**: forcing an old, weak version.
+- **Credential replay**: sending captured login data again.
+[widget:netpick]
+!! If users type the correct address and land on a fake site, think of **DNS**. If they typed it wrong, think of **typosquatting**.
+## Wireless
+| Attack | Sign |
+| **Evil twin** | A second access point with **your** network's name |
+| **Rogue access point** | Someone plugged one in at the office |
+| **Deauthentication** | Devices drop off again and again |
+| **Jamming** | Noise on the whole channel |
+| **Bluesnarfing** | Data stolen over Bluetooth |
+**Protected management frames**, which WPA3 requires, stop deauthentication attacks.
+## Physical
+- **Brute force**: breaking the door
+- **RFID cloning**: copying a badge
+- **Environmental**: heat, water, cutting the power
+[sort] Name the attack
+On-path: The gateway suddenly has a different MAC address
+DDoS: 40,000 addresses ask for the same page at once
+Evil twin: The coffee shop has two networks with the same name
+RFID cloning: A badge opens doors while its owner is on vacation
+~ On public wireless, let your devices forget the network afterward. An evil twin works because your phone joins names that it knows.
+?q A company's DNS server gets thousands of answers that it never asked for, from public DNS servers all over the world. What is going on?
+= A reflected, amplified DDoS attack
+* DNS poisoning
+* An evil twin
+* Normal zone transfers
+: Someone sent small questions with the company's address as the fake sender.
+
+# social | Social engineering
+> No code needed. Only a good story and a little pressure.
+## The buttons they press
+**Authority** ("this is the CEO"), **urgency** ("in ten minutes"), **scarcity**, **fear**, **familiarity**, **trust** and **consensus** ("everybody already did it").
+[widget:levers]
+## The names
+| Attack | What makes it different |
+| **Phishing** | Sent to everyone |
+| **Spear phishing** | Written for one person or team |
+| **Whaling** | Aimed at a top manager |
+| **Business email compromise (BEC)** | A real or look-alike mailbox asks for a payment |
+| **Pretexting** | An invented story: "I am from the help desk" |
+| **Impersonation** | Pretends to be a known person |
+| **Brand impersonation** | Pretends to be a known company |
+| **Typosquatting** | `examp1e.com` waits for your typing mistake |
+| **Watering hole** | Poisons a site that the group visits |
+[widget:socpick]
+## BEC, the expensive one
+[order] A typical fake-invoice fraud
+The attacker reads a stolen mailbox for weeks
+A real invoice is expected
+A message changes the bank account
+Accounting pays
+The money is gone within hours
+: **Call the supplier on a number you already have**, and need two people for every change of bank details.
+There is often **no link and no file**, so filters find nothing.
+## Deepfakes
+AI can copy a voice from a few seconds of sound, and a face in a live video call. In 2024 an employee in Hong Kong paid about 25 million dollars after a video call in which the other people were fake.
+**What helps:** a code word, a call back on a known number, and a rule that **no** payment is approved in a call alone.
+^^ **Deepfakes** and **quishing** are new in the outline.
+## Misinformation and disinformation
+**Misinformation** is false, and the person believes it. **Disinformation** is false **on purpose**.
+! If the message was written for one named person with personal details, it is **spear phishing**. If that person is a top manager, choose **whaling**.
+~ Give people a kind way to say no: "I am sorry, our rule is that I have to call you back." Nobody loses face, and most attacks end there.
+?q The finance chief gets an email that seems to come from the CEO. It is urgent, mentions a real merger, and asks for a transfer. What is the best description?
+= Whaling
+* Smishing
+* A watering hole
+* Typosquatting
+: It targets a top manager with inside details.
+
+# creds | Password and login attacks
+> Why break in, when you can log in?
+## Guessing
+| Attack | How it works | What you see |
+| **Brute force** | Every combination on one account | One name, thousands of failures |
+| **Dictionary** | A list of likely words | The same, but faster |
+| **Password spraying** | **One** password on **many** accounts | One failure each, on hundreds of names |
+| **Credential stuffing** | Real pairs from another site's leak | Many names, and some work right away |
+| **Rainbow table** | Ready-made hashes | Nothing. It happens offline. Salt stops it |
+[widget:crackt]
+! **Spraying** stays under the lockout limit. If the log shows **many users, one address, one try each**, it is spraying.
+## Getting around MFA
+- **Push fatigue**: forty prompts at night, until the user taps Approve. **Number matching** helps.
+- **Real-time phishing**: a fake page passes your code to the real site at once.
+- **SIM swapping**: the attacker moves your phone number to their own card.
+- **Session theft**: stealing the cookie after the login.
+**Passkeys and hardware keys** resist phishing, because they check the address of the site.
+[widget:travel]
+## Pass the hash
+Windows can accept a **hash** in place of a password. Someone who steals it from memory can log in elsewhere without ever cracking it.
+## Signs of a stolen account
+| Sign | What it means |
+| **Impossible travel** | Boston at 9:00, Lagos at 9:30 |
+| **Concurrent sessions** | One user in two places |
+| **Account lockouts** | Someone is guessing |
+| **Resource use at odd hours** | A program or a person who should not be there |
+| **Missing or changed logs** | Someone is covering tracks |
+| **Published data** | It is already on a leak site |
+[widget:credpick]
+!! One failed login is noise. The **pattern** tells the story: how many names, how many tries, from where, how fast.
+^^ **User enumeration** is new: the site answers "no such user" or "wrong password," and so tells the attacker which names exist. A good site says the same thing for both.
+~ Check your own address on a breach notification service. Then change the passwords that you used twice.
+?q A log shows 300 accounts with one failed login each, all from one address, within ten minutes. Then one account logs in. What was it?
+= Password spraying
+* Brute force on one account
+* A replay attack
+* An offline rainbow table attack
+: One common password on many names. The last line is the one that needs you right away.

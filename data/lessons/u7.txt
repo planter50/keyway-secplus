@@ -1,0 +1,250 @@
+# assets | Assets, from purchase to shredder
+> You cannot protect what is not on the list.
+## The life of an asset
+[order] From need to disposal
+Plan the need and the budget
+Buy from an approved supplier
+Assign an owner and a label
+Configure it with the baseline
+Monitor and maintain it
+Take it out of service
+Wipe or destroy it, and keep the proof
+**Assets** are hardware, software **and data**. Each one needs an **owner** and a **classification**.
+- **Inventory**: the list. **Enumeration**: finding out what is really there.
+- **Tracking**: labels, MDM, software agents.
+- **Procurement** is a security step. Buying from an unknown seller can bring fake hardware.
+!! Two lists that do not match are a finding: devices on the network that are not in the inventory, and devices in the inventory that nobody has seen.
+## Getting rid of it
+| Method | What it does | The device afterward |
+| **Clearing or overwriting** | Writes over the data | Can be used again |
+| **Cryptographic erase** | Destroys the key of an encrypted drive | Can be used again. Seconds |
+| **Degaussing** | A strong magnet | **Hard disks and tapes only**. The disk is dead |
+| **Shredding, pulverizing, incineration** | Physical destruction | Gone |
+[widget:disposepick]
+! **Degaussing does nothing to an SSD**, because an SSD is not magnetic. Choose cryptographic erase or destruction.
+**Sanitization** makes the data impossible to recover. **Destruction** ends the device. **Certification**: an outside company gives you a **certificate of destruction**. NIST **SP 800-88** is the guide.
+## How long do we keep it?
+**Data retention**: laws and contracts tell you how long. Keep it no longer, because old data can still leak. A **legal hold** stops all deletion.
+[sort] Which method?
+Cryptographic erase: An encrypted SSD that goes to another team
+Degaussing: A box of old backup tapes
+Shredding: A broken drive with secret designs
+Do not delete: Emails under a legal hold
+~ Look in the closet with old laptops. Somebody's data is still on them.
+?q A company wants to sell used laptops with encrypted SSDs. What is quick and safe, and keeps the laptops usable?
+= Cryptographic erase
+* Degaussing
+* Emptying the recycle bin
+* Shredding the drives
+: Without the key, the data is noise. The drive still works.
+
+# scan | Finding weaknesses
+> Many ways to look. Each one sees something the others miss.
+## Ways to find them
+| Method | Good at |
+| **Vulnerability scan** | Known flaws on many systems, quickly |
+| **Static and dynamic analysis** | Flaws in your own apps |
+| **Package monitoring** | Libraries with known flaws |
+| **Code review** | Logic mistakes that no tool sees |
+| **Penetration test** | What a person can really reach |
+| **Threat feeds** | New flaws in the world |
+| **Bug bounty** | Many outside eyes, paid for each find |
+| **Cloud posture management (CSPM)** | Wrong cloud settings |
+| **IP address management (IPAM)** | What addresses are in use at all |
+| **System and process audits** | Do we do what we wrote down? |
+[widget:scanpick]
+## Reading a scan
+| | With a login | Without a login |
+| **Name** | **Credentialed** | **Non-credentialed** |
+| **Sees** | Missing patches, settings, installed programs | What an outsider sees |
+| **False alarms** | Fewer | More |
+[widget:nessus]
+**Active** scans send traffic. **Passive** ones listen. **Agent** scans run on the device, also when it is at home.
+! "Fewer false positives" and "more detail" point to a **credentialed** scan.
+## Scan or test?
+[sort] Vulnerability scan or penetration test?
+Vulnerability scan: Runs every week by itself | Lists what might be weak
+Penetration test: A person tries to break in | Shows what can really be reached
+!! A scanner says "might." A tester says "I did." Both need **written permission**.
+## Telling the world
+**Responsible disclosure**: tell the vendor first, give time for a fix, and then publish. A **vulnerability disclosure policy** tells finders how to reach you, and promises not to sue them for honest work. A **bug bounty** also pays them.
+^^ **CSPM**, **IPAM** and **vulnerability disclosure policies** are new in the outline.
+~ Many websites have a file called `security.txt` that tells you where to report a flaw. Does yours?
+?q A scan of a server without a login shows 4 findings. With a login it shows 61. Why?
+= The scanner could look at installed software and patches from inside
+* The server was attacked between the scans
+* The first scan removed 57 flaws
+* A login always adds false positives
+: A credentialed scan sees much more, and guesses less.
+
+# prior | Rating, fixing and checking
+> You will never fix everything. So fix the right thing first.
+## What makes it urgent?
+| Factor | Question |
+| **Severity** | What is the CVSS score? |
+| **Exploited?** | Is it used in real attacks? |
+| **Exposure** | Can the internet reach it? |
+| **Asset value** | What does the system do? |
+| **Environment** | Are there other controls in front of it? |
+| **Risk tolerance** | How much can we live with? |
+[widget:priority]
+First **confirm** the finding. A **false positive** wastes an evening. A **false negative** costs a company.
+! **Exposed and exploited** beats a higher score almost every time.
+## What to do about it
+| Answer | When |
+| **Patch** | The normal way |
+| **Segment** | It cannot be patched |
+| **Compensating control** | The best control is not possible |
+| **Exception or exemption** | Somebody with authority accepts it, in writing, with an end date |
+| **Insurance** | Pays part of the cost. It does not fix anything |
+[widget:comp]
+[order] The vulnerability management cycle
+Find it
+Confirm it
+Prioritize it
+Fix it or reduce it
+Check that the fix worked
+Report
+## Prove it
+**Rescan**, **audit** or **verify by hand**. "The patch is installed" is a claim. A clean rescan is proof.
+!! Some patches need a **restart** or a setting to take effect. The scanner still finds the flaw, and it is right.
+[sort] Confirm or fix?
+Confirm: Check the installed version by hand | Compare with a second tool
+Fix: Install the update | Turn off the weak service
+Validate: Scan again after the restart
+~ Report with one number that people understand: "Eleven systems on the internet have a flaw that criminals use today. Last month it was nineteen."
+?q A patch was installed on a server. The next scan still shows the flaw. What do you check first?
+= Whether the server was restarted, and whether the patch is active
+* Whether the scanner should be replaced
+* Whether the finding can be deleted from the report
+* Whether the server can be sold
+: The most common reason is a restart that nobody did.
+
+# siem | Monitoring and the SIEM
+> Ten million lines a day. One of them matters.
+## What a SIEM does
+[order] From event to answer
+Systems send their logs to a collector
+The SIEM brings them into one format
+It connects events from different systems
+A rule raises an alert
+An analyst looks at it
+The alert is closed or becomes an incident
+**Log aggregation** brings everything to one place. **Correlation** connects a failed VPN login, a new admin account and a big download into **one** story.
+[widget:query]
+## The activities
+| Activity | Meaning |
+| **Alerting** | Tell somebody **now** |
+| **Alert tuning** | Fewer false alarms, without going blind |
+| **Reporting** | Tell the manager on Friday |
+| **Archiving** | Keep it for the law, or for next year's investigation |
+| **Quarantine** | Cut off the suspect |
+| **Dashboards** | See the state at a glance |
+[widget:tuning]
+!! Too many alarms make people ignore alarms. This is **alert fatigue**. Tune the rule. Do not turn it off.
+## What to monitor
+**Systems** (CPU, disk, logins), **applications** (errors, response time) and **infrastructure** (links, temperature, power).
+## Agent or no agent?
+| | Agent | Agentless |
+| **How** | Software on the device | Asks over the network |
+| **Good** | Much detail, also offline | Nothing to install |
+| **Bad** | Must be installed and updated | Less detail |
+## Time
+Every system needs the **same clock**: **NTP**. Without it you cannot say what came first.
+[widget:timesync]
+! "Events from different systems do not line up" means **time synchronization**.
+~ Open a log on your own computer. Find your last login. Then find one line that you cannot explain, and look it up. That is the job.
+?q A SIEM shows an alert when one account fails to log in ten times and then succeeds from a new country. What is this called?
+= Correlation
+* Archiving
+* Quarantine
+* Aggregation
+: It connects several events that would mean little one by one.
+
+# logs | Logs and other sources
+> Pick the right witness. Not everybody saw everything.
+## Who saw what?
+| Question | Ask |
+| Was the connection allowed? | **Firewall** log |
+| Which program ran? | **Endpoint** log, EDR |
+| Who logged in? | **OS security** log, identity provider |
+| What did they do in the app? | **Application** log |
+| Was it a known attack? | **IDS/IPS** log |
+| How much data, to whom? | **NetFlow** |
+| What exactly was in it? | **Packet capture** |
+| When was the file made, and by whom? | **Metadata** |
+| Who walked in? | **Camera**, badge system |
+[widget:srcpick]
+## Tools of monitoring
+| Tool | What it does |
+| **Syslog** | The standard way to send logs. Severity 0 is an emergency, 7 is debug |
+| **SNMP** | Asks devices how they are. A **trap** is a message that a device sends **by itself**. Use version 3 |
+| **NetFlow, IPFIX** | Who talked with whom, when and how much. **No contents** |
+| **Packet capture** | Everything, contents included. Needs a lot of space |
+| **SCAP** | A common language for automatic checks against a **benchmark** |
+| **DLP, antivirus** | Send alerts to the SIEM too |
+[widget:pcap]
+! **NetFlow** is the phone bill. **Packet capture** is the recording of the call.
+[widget:formats]
+## Windows events worth knowing
+[widget:eventids]
+## Handle logs with care
+- Send them **away** from the system at once. An intruder deletes them first.
+- Protect their **integrity**: hashes, write-once storage.
+- A **gap** in the log is also evidence.
+- **Parse** the raw lines into fields before you search.
+[sort] Contents or only the connection?
+Shows contents: Packet capture | Full email copy
+Shows only who and how much: NetFlow | A firewall log line
+~ Before an incident, write down for each source: where is it, how far back does it go, and who can give it to me? At 2 a.m. it is too late to ask.
+?q You must find out whether 40 GB left the company last night, and to where. You do not need the contents. What is quickest?
+= NetFlow records
+* A full packet capture
+* The antivirus log
+* The badge system
+: Flow data shows both ends, the time and the amount, and it is small enough to search quickly.
+
+# auto | Automation and AI at work
+> Let the machine do the boring part. Keep a person at the dangerous part.
+## What to automate
+| Task | Example |
+| **User provisioning** | A new hire gets the right accounts on day one |
+| **Resource provisioning** | New servers come with the baseline |
+| **Guardrails** | A public bucket is closed by itself |
+| **Security groups** | Changes are checked and logged |
+| **Tickets and escalation** | An alert opens a ticket and wakes the right person |
+| **Turning services and access off** | A leaver's accounts end at 5 p.m. |
+| **CI/CD** | Each change is tested and scanned |
+| **APIs and integrations** | Tools talk with each other |
+[widget:soar]
+**SOAR** runs a **playbook** by itself: look up the address, ask the EDR, isolate the computer, write the ticket.
+[order] An automatic answer to phishing
+A user reports the message
+The tool takes out the links and files
+It checks them against threat feeds
+It finds the same message in other mailboxes
+A person approves
+The message is removed everywhere
+## Why, and why not
+| Good | Take care |
+| Saves time | **Complexity** |
+| Same result every time | **Cost** |
+| Grows with the company | **Single point of failure** |
+| Faster reaction | **Technical debt**: a script that nobody understands |
+| People keep the interesting work | Who supports it next year? |
+[widget:autopick]
+!! An automatic block with one mistake can cut off your own company in a second. Start with "suggest," and move to "do" when you trust it.
+## AI in the team
+- **Anomaly detection**: learns what is normal, and shows what is not.
+- **Predictive analysis**: where will it probably go wrong next?
+- **Chatbots and assistants**: summarize an alert, write a search.
+- **Agentic AI**: plans and **acts** by itself. Give it few rights, a log, and a person who approves the big steps.
+^^ **Agentic AI, chatbots and predictive analysis** are new in the outline.
+! For anything that **cannot be undone**, the best answer keeps a **human in the loop**.
+~ Which task do you do every Monday that a small script could do? Write the steps down first. That is already half of the script.
+?q A SOAR playbook disables accounts by itself. One wrong rule turned off 300 staff accounts at 8 a.m. What would have limited the damage?
+= A person must approve when many accounts are affected
+* A faster playbook
+* More administrators with full rights
+* No logging, to save time
+: A guardrail with a limit and a human in the loop for large actions.

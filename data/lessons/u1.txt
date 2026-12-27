@@ -1,0 +1,216 @@
+# cia | What security protects
+> Three goals, three questions at the door, and one promise nobody can take back.
+## The CIA triad
+Every control on the exam protects at least one of these.
+| Goal | It means | It fails when | Typical controls |
+| **Confidentiality** | Only the right people can read it | A customer list leaks | Encryption, access control |
+| **Integrity** | Nobody changed it without permission | A payment amount is altered | Hashes, digital signatures |
+| **Availability** | It works when you need it | Ransomware locks the files | Backups, redundancy, patching |
+[sort] Which goal was hurt?
+Confidentiality: A stolen laptop with patient files | An email sent to the wrong person
+Integrity: A grade changed in the school system | A log file edited by an intruder
+Availability: A website flooded with traffic | A power failure in the server room
+: Ask what the attacker did: did they **read** it, **change** it or **stop** it?
+## Non-repudiation
+**Non-repudiation** means that someone cannot later deny what they did. A **digital signature** gives you this, because only one person holds the private key. A shared password never can.
+! When a question says "prove who sent it" or "cannot deny," the answer is a **digital signature**.
+## AAA: the three questions at the door
+| Step | Question | Example |
+| **Authentication** | Are you who you say you are? | Password and a passkey |
+| **Authorization** | What may you do? | Read the file, but not change it |
+| **Accounting** | What did you do? | A log of logins and commands |
+People prove themselves with passwords, keys and fingerprints. **Systems** do it with certificates.
+[order] What happens when you log in
+Identification: you give a user name
+Authentication: you prove it is you
+Authorization: the system checks what you may do
+Accounting: your actions are logged
+: Identification is only a claim. Authentication is the proof.
+[widget:ciapick]
+## RADIUS and TACACS+
+Both are AAA servers for network access. **RADIUS** uses UDP and hides only the password. **TACACS+** uses TCP, encrypts the whole message body, and is popular for managing routers and switches.
+~ When a ticket arrives, name the goal in one word first: read, changed or stopped. It tells you whom to call and how fast to move.
+?q A manager says that she never approved a transfer. The approval carries her digital signature. Which property settles the argument?
+= Non-repudiation
+* Availability
+* Accounting
+* Confidentiality
+: The signature could only be made with her private key. The company must be able to show that the key was in her control.
+
+# controls | Security controls
+> Two labels for every control: how it is carried out, and what it does.
+## Four categories: how it is carried out
+| Category | Carried out by | Example |
+| **Technical** | Hardware and software | Firewall, encryption |
+| **Managerial** | Decisions and planning | Risk assessment, security policy |
+| **Operational** | People, day by day | Awareness training, log review |
+| **Physical** | Things you can touch | Fence, lock, badge reader |
+## Six types: what it does
+| Type | It | Example |
+| **Preventive** | Stops the attack | Lock, access control list |
+| **Deterrent** | Makes the attacker think twice | Warning sign, splash screen |
+| **Detective** | Notices it | Log review, motion sensor |
+| **Corrective** | Repairs it | Restoring a backup |
+| **Compensating** | Stands in for a control you cannot use | Isolating a machine that cannot be patched |
+| **Directive** | Tells people what to do | Policy, "authorized staff only" |
+!! One item can be several types. A **camera** detects, and a camera that everybody can see also deters. Read what the question says the control is **for**.
+[widget:controls]
+[sort] Which type is it?
+Preventive: Door lock | Firewall rule that blocks a port
+Detective: Intrusion detection system | Motion sensor
+Corrective: Restoring files after ransomware | Reimaging an infected laptop
+Compensating: Extra monitoring on a server that cannot run EDR
+## Compensating is not corrective
+**Corrective** comes **after** something went wrong. **Compensating** is an **alternative**, chosen because the best control is not possible. An old medical device cannot be patched, so you put it in its own network segment.
+! "Cannot patch," "legacy" and "until the vendor delivers a fix" point to a **compensating** control.
+~ Audit reports are full of these words. If you can label a control twice, once by category and once by type, you can write half of a control matrix.
+?q A hospital scanner runs an operating system that no longer gets patches. The team puts it on an isolated segment with strict firewall rules. What type of control is this?
+= Compensating
+* Corrective
+* Directive
+* Deterrent
+: The patch is not possible, so segmentation stands in for it.
+
+# ztp | Least privilege, layers and zero trust
+> Give little, layer much, trust nobody by default.
+## Least privilege
+Give each person, program and device **only the access the job needs, and only for as long as needed**. A stolen account can then do little harm.
+- **Separation of duties**: two people are needed for one risky task. The person who adds a supplier cannot also pay it.
+- **Need to know**: a high clearance alone is not enough. You also need a reason.
+- **Privilege creep**: people change jobs and keep their old rights. Regular **access reviews** remove them.
+## Defense in depth
+No control works every time, so you stack **different** ones. If the email filter misses a message, MFA may stop the stolen password. If that fails, EDR may stop the malware.
+[widget:layers]
+**Diversity** makes layers stronger. Two firewalls from two vendors do not share the same flaw.
+## Zero trust: the idea
+The old model was a castle: hard outside, soft inside. **Zero trust** gives no credit for being inside.
+- **Never trust, always verify.** Check every request, also from the office.
+- **Assume breach.** Plan as if someone is already in.
+- **Use least privilege** for each session.
+You will see how it is built in [lesson 5.1](#/learn/ztarch).
+[sort] Castle or zero trust?
+Castle thinking: Anyone on the VPN can reach every server | Internal traffic is not inspected
+Zero trust: Each app checks the user and the device | A session ends when the device fails its health check
+!! Zero trust is **a way of designing**, not a product you can buy. An answer that says "install zero trust" is a trap.
+~ Look at your own account at work. How many folders could you open that you have no reason to open? That gap is what least privilege is about.
+?q A clerk can create a new vendor and also approve payments to it. Which principle is missing?
+= Separation of duties
+* Defense in depth
+* Non-repudiation
+* Availability
+: One person can commit fraud alone. With two people, they would have to work together.
+
+# change | Change management
+> Many outages are not attacks. They are changes that nobody checked.
+## Why it is a security topic
+An untested change can open a port, break a control or stop a business. **Change management** makes sure that changes are requested, reviewed, tested, approved and written down.
+[order] The life of a change
+Submit a change request with an owner
+Analyze the impact and the security risk
+Test it outside production
+Get approval from the change advisory board
+Make the change in the maintenance window
+Verify that it works
+Update the documents
+## The words to know
+| Term | Meaning |
+| **Change advisory board (CAB)** | The group that approves changes |
+| **Owner** | The person responsible for the change |
+| **Stakeholders** | Everyone the change affects |
+| **Impact analysis** | What could go wrong, and for whom |
+| **Backout plan** | How to go back if it fails |
+| **Fail forward** | Fix the problem in place, without going back |
+| **Maintenance window** | The agreed time for changes, often at night |
+| **Standard operating procedure (SOP)** | The usual steps, written down |
+! If a change goes wrong and the question asks what was missing, look for the **backout plan**, **testing** or **impact analysis**.
+## Technical side effects
+- **Allow and deny lists** need updates. Otherwise the new app is blocked, or an old one stays allowed.
+- **Restarts** of services and applications cause **downtime**.
+- **Legacy applications** may stop working after an update.
+- **Dependencies**: updating one library can break three programs.
+[widget:changeboard]
+## Documents and version control
+After the change, update **network diagrams, policies and procedures**. **Version control** keeps each version of a file with who changed it and when, so that you can compare and go back.
+!! An **emergency change** may be approved quickly, but it is still documented and reviewed afterward. "Skip the process, it is urgent" is never the best answer.
+~ Before you touch a system, ask, "How do I undo this, and how long will that take?" If nobody knows, you are not ready.
+?q A firewall update was approved and installed on time. The next morning a payment app fails, because it needed a port that the update closed. What should have found this?
+= Impact analysis and testing
+* A longer maintenance window
+* Version control
+* A deterrent control
+: The dependency was there to be found before the change.
+
+# sym | Encryption and keys
+> One shared key or a pair of keys. Everything else follows from that choice.
+## Two families
+| | Symmetric | Asymmetric |
+| **Keys** | One key, shared | A pair: public and private |
+| **Speed** | Fast | Slow |
+| **Good for** | Large amounts of data | Exchanging keys, signatures |
+| **Problem** | How do you share the key safely? | Too slow for big files |
+| **Names** | **AES**, ChaCha20 | **RSA**, **ECC**, Diffie-Hellman |
+[widget:keypair]
+## Which key does what?
+- To send a **secret** to Ana: encrypt with **Ana's public key**. Only her private key opens it.
+- To **sign** as Ben: use **Ben's private key**. Anyone can check it with his public key.
+! Remember: **lock with theirs, sign with yours.**
+## Working together
+Real systems use both. That is called **hybrid** encryption.
+[order] How a website starts an encrypted session
+The browser says hello
+The server sends its certificate
+Both sides agree on a secret with a key exchange
+All data flows under a fast symmetric key
+: Asymmetric crypto solves the sharing problem. Then symmetric crypto does the heavy work.
+## Key exchange
+**Diffie-Hellman** lets two sides create the same secret while everyone listens. The **ephemeral** kind (DHE, ECDHE) makes a new key for each session. That gives **perfect forward secrecy**: a key stolen next year cannot open the traffic of today.
+[widget:dh]
+## Key length
+Longer keys take longer to guess. **AES-256** is stronger than AES-128. You cannot compare between families: a **256-bit ECC** key is about as strong as a **3072-bit RSA** key. That makes ECC a good fit for phones and small devices.
+| Broken or old | Use instead |
+| DES, 3DES, RC4 | AES |
+| RSA under 2048 bits | RSA 2048 and up, or ECC |
+^ **Key stretching** is named only in the older outline. It runs a password through many rounds (PBKDF2, bcrypt) to slow down guessing.
+~ When someone says "it is encrypted," ask, "Who has the key?" The answer tells you more than the name of the algorithm.
+?q Ana wants to send Ben a confidential file with asymmetric encryption. Which key does she use to encrypt it?
+= Ben's public key
+* Ben's private key
+* Her own private key
+* Her own public key
+: Only Ben's private key can open it. She never needs his private key, and never sees it.
+
+# hash | Hashes, salts and signatures
+> A hash is a fingerprint for data. It proves sameness, and it hides nothing.
+## What a hash does
+A **hash** turns any input into a value of fixed length. The same input always gives the same hash. A tiny change gives a completely different one. You **cannot turn it back**.
+[widget:hashlab]
+| Algorithm | Output | Use it? |
+| **MD5** | 128 bits | No. Two files with the same hash can be made |
+| **SHA-1** | 160 bits | No |
+| **SHA-256** | 256 bits | Yes |
+| **SHA-3** | 224 to 512 bits | Yes |
+Two different inputs with the same hash are called a **collision**.
+[sort] Hash or encryption?
+Hash: Check that a download is unchanged | Store a password so that nobody can read it
+Encryption: Send a file that the receiver must read | Protect a stolen laptop's disk
+: If someone must read the data again, it has to be encryption.
+## Salt
+A **salt** is random text that is added to each password **before** hashing. Two people with the same password then get different hashes, and lists of ready-made hashes (**rainbow tables**) become useless. The salt is stored with the hash. It is not a secret.
+[widget:saltw]
+!! A salt does not make a weak password strong. It stops attackers from cracking all accounts **at once**.
+## Digital signatures
+[order] How a digital signature works
+Hash the message
+Sign the hash with the sender's private key
+Send the message with the signature
+The receiver checks it with the sender's public key
+: It gives **integrity**, **authentication** and **non-repudiation**. It does **not** hide the message.
+**HMAC** mixes a **shared** key into a hash. It proves integrity and that the sender knows the key. There is no non-repudiation, because both sides have the key.
+! "Integrity" alone points to a **hash**. "Integrity and proof of the sender" points to a **digital signature**.
+~ Vendors print SHA-256 values beside their downloads. Compare one today. It takes ten seconds, and it is a real control.
+?q Two users have the same password, but the stored hashes are different. Why?
+= Each password was salted
+* One of the hashes is damaged
+* The hashes were encrypted twice
+* The system uses MD5
+: A different random salt for each user gives a different hash, even for equal passwords.

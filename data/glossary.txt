@@ -1,0 +1,898 @@
+## Core ideas
+Accounting :: Recording who did what, and when.
+Adaptive identity :: A login that asks for more proof when the risk is higher, such as from a new country.
+Asset :: Anything of value: a computer, a file, a person, a name.
+Attestation :: A formal statement that something is true, such as "my team still needs this access."
+Authentication :: Proving who you are.
+Authorization :: Deciding what a person or program may do.
+Availability :: Things work when you need them. One of the three parts of the CIA triad.
+Baseline :: The agreed normal state. Everything else is compared with it.
+CIA triad :: The three goals of security: confidentiality, integrity and availability.
+Compensating control :: A second choice that protects you while the first choice is not possible.
+Confidentiality :: Only the right people can read something.
+Control plane :: The part of a network that makes decisions.
+Corrective control :: Repairs damage after it has happened, such as a restore from backup.
+Data plane :: The part of a network that carries the traffic.
+Defense in depth :: Several different layers, so that one failure is not the end.
+Detective control :: Notices that something has happened, such as a log review or a camera.
+Deterrent control :: Makes an attacker think twice, such as a warning sign.
+Directive control :: Tells people what to do, such as a policy.
+Gap analysis :: Comparing where you are with where you should be.
+Implicit trust zone :: A place in which systems trust each other without a new check.
+Integrity :: Nobody has changed something without permission.
+Least privilege :: Only the rights that the job needs, and only as long as it needs them.
+Managerial control :: Works through planning and oversight, such as a risk assessment.
+Need to know :: You may see it only if your own task requires it.
+Non-repudiation :: Nobody can later deny having done something. A digital signature gives this.
+Operational control :: Is carried out by people, such as awareness training or guard rounds.
+Physical control :: Something you can touch: a fence, a lock, a camera.
+Policy administrator :: In zero trust, the part that opens and closes sessions after a decision.
+Policy enforcement point :: In zero trust, the part that stands in the traffic and lets it through or not.
+Policy engine :: In zero trust, the part that decides.
+Preventive control :: Stops something before it happens, such as a firewall rule.
+Security posture :: How well an organization is protected as a whole.
+Separation of duties :: One person cannot finish a risky task alone.
+Subject :: The user or program that asks for access. In privacy law, the person that the data is about.
+Technical control :: Is carried out by technology, such as encryption.
+Threat scope reduction :: Keeping the damage of one break-in small.
+Zero trust :: No place and no person is trusted by default. Each request is checked.
+## Doors and buildings
+Access badge :: A card that opens doors and leaves a record.
+Access control vestibule [VES-tih-byool] :: A small room with two doors. The second opens only after the first has closed. Also called a mantrap.
+Bollard [BOL-erd] :: A short, strong post that stops cars and not people.
+Fencing :: Slows intruders and shows where the border is.
+Infrared sensor :: Notices body heat.
+Microwave sensor :: Notices movement by sending waves and reading the echo. It covers large areas.
+Piggybacking :: Following someone through a door with that person's permission.
+Pressure sensor :: Notices weight, for example under a floor mat.
+Shoulder surfing :: Reading a screen or PIN by looking over someone's shoulder.
+Tailgating :: Slipping through a door behind someone who does not notice.
+Ultrasonic sensor :: Notices movement by sound that people cannot hear.
+Video surveillance :: Cameras. They detect, and they also deter.
+## Change and versions
+Allow list :: A list of what is permitted. Everything else is blocked.
+Approval process :: The steps by which the right people say yes to a change.
+Backout plan :: How to go back if a change fails.
+Change management :: The process that makes changes safe: request, impact, test, approval, window, backout, documents.
+Deny list :: A list of what is blocked. Everything else is permitted.
+Dependency :: Something that another thing needs in order to work.
+Downtime :: The time in which a service does not work.
+Impact analysis :: Finding out who and what a change will touch.
+Legacy application :: Old software that is still needed and often cannot be updated.
+Maintenance window :: An agreed quiet time for changes.
+Stakeholder :: Anyone who is affected by a decision.
+Standard operating procedure :: The written steps for a routine task.
+Version control :: Keeping every version of a file, so that you can see changes and go back.
+## Cryptography
+Asymmetric encryption :: Two keys that belong together. What one locks, only the other opens.
+Birthday attack :: Uses the fact that two inputs with the same hash are found sooner than you would expect.
+Block cipher :: Encrypts data in blocks of a fixed size. AES uses 128 bits.
+Blockchain :: A shared list of records in which each block holds the hash of the one before.
+Certificate :: A signed file that ties a public key to a name.
+Certificate authority :: An organization that signs certificates and is trusted by browsers.
+Certificate pinning :: An app accepts only one known certificate or key for a site.
+Certificate revocation list :: A list of certificates that are no longer valid, although they have not expired.
+Certificate signing request :: The file you send to a CA. It holds your name and public key, and never your private key.
+Cipher [SY-fer] :: A method of encryption.
+Cipher suite :: The set of methods that two computers agree on for a TLS connection.
+Collision [kuh-LIZH-un] :: Two different inputs with the same hash.
+Cryptographic erase :: Deleting the key, so that the encrypted data can never be read again.
+Data masking :: Hiding part of the data on screen, such as all but the last four digits.
+Diffie-Hellman [DIF-ee HEL-mun] :: A way for two parties to agree on a secret key over an open line.
+Digital signature :: A hash that is encrypted with the sender's private key. It proves who sent something, and that it was not changed.
+Downgrade attack :: Forcing two computers to use an older and weaker method.
+Elliptic curve cryptography :: Asymmetric encryption with short keys. A 256-bit key is about as strong as RSA with 3,072 bits.
+Ephemeral key [ih-FEM-er-ul] :: A key that is used for one session and then thrown away.
+Full disk encryption :: The whole disk is encrypted. A thief sees only noise.
+Hardware security module :: A hardened device that creates, stores and uses keys for a whole company.
+Hash :: A short fingerprint of data. It cannot be turned back.
+Hybrid encryption :: A slow asymmetric method protects a fast symmetric key. TLS works this way.
+Initialization vector [ih-NISH-uh-luh-ZAY-shun] :: Random data at the start of encryption, so that equal messages look different.
+Key escrow [ES-kroh] :: A copy of a key is kept by a trusted third party.
+Key exchange :: Agreeing on a key that both sides can use.
+Key length :: The size of a key in bits. More bits mean more work for an attacker.
+Key management system :: Software that creates, stores, rotates and deletes keys.
+Key stretching :: Running a password through many rounds, so that guessing becomes slow.
+Nonce [nonss] :: A number that is used only once. It stops replay attacks.
+Obfuscation [ob-fuss-KAY-shun] :: Making something hard to understand. It is not encryption.
+Perfect forward secrecy :: Each session has its own key. A key that is stolen later does not open old recordings.
+Post-quantum cryptography :: Methods that should also withstand quantum computers, such as ML-KEM.
+Private key :: The secret half of a key pair. Never share it.
+Public key :: The open half of a key pair. Everybody may have it.
+Public key infrastructure :: The people, rules and systems that create, sign and revoke certificates.
+Rainbow table :: A large, ready-made list of hashes and their passwords. A salt makes it useless.
+Registration authority :: Checks the identity of someone who asks for a certificate, before the CA signs.
+Root of trust :: The starting point that everything else relies on, such as a root CA or a chip.
+Salt :: Random text that is added to a password before hashing.
+Secure enclave :: A protected part of a processor for keys and secret work.
+Self-signed certificate :: A certificate that vouches for itself. Browsers warn about it.
+Steganography [steg-uh-NOG-ruh-fee] :: Hiding a message inside something harmless, such as a picture.
+Stream cipher :: Encrypts data bit by bit or byte by byte.
+Subject alternative name :: The field in a certificate that lists further names for which it is valid.
+Symmetric encryption :: One key locks and opens. It is fast.
+Tokenization :: Replacing a value with a stand-in. Only a protected vault knows the real one.
+Transport encryption :: Protects data while it moves, such as TLS.
+Trusted Platform Module :: A chip in a computer that stores keys and checks how the computer starts.
+Wildcard certificate :: A certificate for all names one level below a domain, such as *.example.com.
+## Attackers and threat intelligence
+Advanced persistent threat :: A skilled, patient group, often working for a state.
+Attribution :: Working out who is behind an attack.
+Blackmail :: Demanding something under the threat of publishing secrets.
+Dark web :: Sites that you can reach only with special software. Stolen data is sold there.
+Espionage [ES-pee-uh-nahzh] :: Spying, for a state or a competitor.
+Hacktivist :: An attacker with a political or social cause.
+Indicator of attack :: A sign that an attack is going on now.
+Indicator of compromise :: A trace that shows a break-in, such as a hash or an address.
+Information sharing organization :: A group that passes on threat news to its members, often for one industry.
+Insider threat :: A danger from someone who already has access, on purpose or by mistake.
+Nation-state actor :: An attacker who works for a government.
+Open-source intelligence :: Information that anybody can find: websites, social media, public records.
+Organized crime :: Groups that attack for money, with roles like in a company.
+Priority intelligence requirements :: The questions that leaders most need answered. They steer the search for threat news.
+Script kiddie :: An unskilled attacker who uses tools made by others.
+Shadow IT :: Systems and services that staff use without the IT department.
+Tactics, techniques and procedures :: How an attacker works: the goal, the method and the exact steps.
+Threat actor :: Whoever is behind an attack.
+Threat feed :: A steady stream of data about current threats.
+Threat hunting :: Looking for intruders although no alarm has gone off.
+Threat intelligence :: Checked information about attackers that helps you decide.
+## Ways in
+Attack surface :: All the places where an attacker could try to get in.
+Attack vector :: The way that an attacker uses to get in.
+Default credentials :: The user name and password from the manual. Change them first.
+Island hopping :: Attacking a large target through its smaller partners.
+Living off the land :: Using tools that are already on the computer, so that nothing looks strange.
+Managed service provider :: A company that runs IT for others. One break-in there can reach all its customers.
+Open port :: A door for network traffic that a program is listening on.
+Removable device :: A USB stick, a disk or anything else that you can plug in.
+Supply chain attack :: Attacking a supplier in order to reach its customers.
+Third party :: A company or person outside your organization that you work with.
+Unsupported system :: One for which the maker no longer releases patches.
+Watering hole :: Infecting a website that the victims visit anyway.
+## Tricks on people
+Authority :: A trick that uses rank: "I am the director."
+Brand impersonation :: Pretending to be a known company.
+Business email compromise :: Fraud with a real or copied business mailbox, usually about payments.
+CAPTCHA abuse :: A fake "I am not a robot" page that makes the victim run a command.
+Clean desk policy :: Nothing secret stays on the desk when you leave.
+Consensus :: A trick that says that everybody else has already done it. Also called social proof.
+Deepfake :: A fake voice, picture or video made by AI.
+Disinformation :: False information that is spread on purpose.
+Dumpster diving :: Looking for useful papers and devices in the trash.
+Hoax :: A false alarm or story that makes people act.
+Impersonation :: Pretending to be somebody else.
+Influence campaign :: A planned effort to change what many people think.
+Intimidation :: A trick that uses threats.
+Misinformation :: False information that is spread by people who believe it.
+Phishing :: Fake messages that try to get passwords, money or clicks.
+Pretexting :: An invented story that makes a request sound normal.
+Quishing :: Phishing with a QR code.
+Scarcity :: A trick that says that there are only a few left.
+Smishing :: Phishing by text message.
+Social engineering :: Attacking people and not machines.
+Spear phishing :: Phishing that is written for one person or a small group.
+Typosquatting :: Registering a web address that looks like a known one, such as examp1e.com.
+Urgency :: A trick that leaves no time to think.
+Vishing :: Phishing by phone call.
+Whaling :: Phishing that is aimed at top managers.
+## Malware
+Adware :: Software that shows unwanted advertising.
+Backdoor :: A hidden way in that skips the login.
+Beaconing :: Regular short calls from an infected computer to its master.
+Bloatware :: Software that came with the device and that nobody needs.
+Bot :: An infected computer that takes orders from far away.
+Botnet :: Many bots under one control.
+Command and control :: The server and channel through which an attacker gives orders to infected computers.
+Cryptominer :: A program that uses your computer to make digital money for someone else.
+Dropper :: A small program that brings in the real malware.
+Fileless malware :: Works in memory with tools that are already there, and leaves few files.
+Keylogger :: Records every key you press.
+Logic bomb :: Code that waits for a date or an event.
+Malware :: Any harmful software.
+Payload :: The part of an attack that does the damage.
+Polymorphic malware [pol-ee-MOR-fik] :: Changes its look with each copy, so that signatures miss it.
+Ransomware :: Encrypts files and demands money. Often it steals them first.
+Remote access trojan :: Gives the attacker control of the computer, screen and camera included.
+Rootkit :: Hides deep in the system, so that you cannot trust what the system tells you.
+Spyware :: Watches what you do and reports it.
+Trojan :: Looks useful and hides something harmful.
+Virus :: Sits in a file and needs a person to start it.
+Worm :: Spreads over the network by itself.
+## Weak spots and app attacks
+Buffer overflow :: More data than fits runs into the memory beside it, and may bring code with it.
+Bug bounty :: A program that pays people for reporting flaws.
+Command injection :: Input that makes the server run an operating system command.
+Common Vulnerabilities and Exposures :: The public list that gives each known flaw a number, such as CVE-2026-1234.
+Common Vulnerability Scoring System :: Rates a flaw from 0 to 10. From 9.0 on it is critical.
+Cross-site request forgery :: A foreign page makes your browser send a request to a site where you are logged in.
+Cross-site scripting :: A script that an attacker placed in a page runs in the browsers of its visitors.
+Directory traversal :: Using ../ in a path to climb out of the web folder.
+Exploit :: Code or a method that uses a flaw.
+Exposure factor :: The share of an asset that one event would destroy, in percent.
+False negative :: There is a real problem, and the tool says nothing.
+False positive :: The tool raises an alarm, and nothing is wrong.
+Firmware :: Software inside a device, below the operating system.
+Hardcoded secret :: A password or key written into the source code.
+Injection :: Input that is treated as a command.
+Input validation :: Checking everything that comes in before you use it.
+Integer overflow :: A number grows too large for its place and turns into something else.
+Jailbreaking :: Removing the maker's limits from a phone. With AI: talking a model out of its rules.
+Known exploited vulnerabilities catalog :: A list by the US agency CISA of flaws that are used in real attacks.
+Lateral movement :: Going from one computer to the next inside a network.
+Memory injection :: Placing code into the memory of a running program.
+Misconfiguration :: The software is fine, and a setting is wrong.
+Parameterized query :: A database query in which input is always data and never a command. It stops SQL injection.
+Penetration test :: A person with permission tries to break in, and reports how.
+Privilege escalation :: Getting higher rights than you were given.
+Race condition :: The result depends on which of two actions is faster.
+Resource reuse :: New users of memory or a disk can read what the last one left behind.
+Server-side request forgery :: A server is tricked into calling an address that the attacker chose.
+Side loading :: Installing an app from outside the official store.
+SQL injection [ES-kyoo-EL or SEE-kwul] :: Input that changes a database query.
+Time-of-check to time-of-use :: Something changes between the check and the use.
+Virtual machine escape :: Code breaks out of a virtual machine and reaches the host.
+Vulnerability :: A weak spot that could be used.
+Zero-day :: A flaw for which there is no patch yet.
+## Network attacks
+Amplification :: A small question leads to a large answer, which is sent to the victim.
+ARP poisoning :: False answers about which hardware address belongs to an IP address. It puts the attacker in the middle.
+Badge cloning :: Copying the signal of an RFID card.
+Bluejacking :: Sending unwanted messages over Bluetooth.
+Bluesnarfing :: Stealing data over Bluetooth.
+Brute force :: Trying every possible password. At a door: breaking it open.
+Credential replay :: Using a recorded login again.
+Credential stuffing :: Trying names and passwords that leaked from another site.
+Deauthentication attack :: Fake "goodbye" messages that throw devices off a wireless network.
+Denial of service :: Making a service unavailable.
+Dictionary attack :: Trying a list of likely passwords.
+Distributed denial of service :: Denial of service from many computers at once.
+DNS poisoning :: A false answer in the address book of the internet. The right name leads to the wrong place.
+DNS tunneling :: Hiding data in DNS questions.
+Domain hijacking :: Taking over a domain at the registrar.
+Evil twin :: A fake access point with the name of a real one.
+Exfiltration :: Taking data out of a network without permission.
+Impossible travel :: Two logins from places that are too far apart for the time between them.
+MAC flooding :: Filling the memory of a switch, so that it sends traffic to every port.
+On-path attack :: The attacker sits between two parties and reads or changes what they send. Formerly called man-in-the-middle.
+Pass the hash :: Logging in with a stolen password hash, without knowing the password.
+Password spraying :: Trying one common password on many accounts.
+Push fatigue :: Sending login prompts until the user taps Approve.
+Reflected attack :: Questions with the victim's address as the sender, so that all answers go there.
+Replay attack :: Sending a recorded message a second time.
+Rogue access point :: An access point that nobody approved.
+Session hijacking :: Stealing the token of a login and using it.
+Session token :: The value that shows a site that you have already logged in.
+Spoofing :: Faking an address or name.
+SSL stripping :: Changing an encrypted connection to an open one without the user noticing.
+## Artificial intelligence
+Agentic AI :: An AI that plans steps and carries them out by itself with tools.
+Bias :: A model treats some groups worse, because of its data or design.
+Data poisoning :: Bad examples in the training data, so that the model learns something wrong.
+Ethical considerations :: Whether a use of AI is fair and right, and not only possible.
+Evasion attack :: Small changes to the input, so that the model misjudges it.
+Explainability :: Being able to say why a model decided as it did.
+Generative AI :: A model that makes new text, pictures, sound or code.
+Hallucination :: An AI states something false with full confidence.
+Indirect prompt injection :: The harmful instruction hides in a page, file or email that the AI reads.
+Large language model :: An AI that was trained on very much text and predicts what comes next.
+Machine learning :: Software that finds rules in examples, and does not get them from a programmer.
+Model manipulation :: Changing a model or its settings so that it behaves differently.
+Model theft :: Copying a model, for example by asking it a great many questions.
+Prompt :: What you type into an AI.
+Prompt injection :: Text that makes an AI follow the attacker's instructions.
+Training data :: The examples from which a model learns.
+## Cloud and architecture
+Air gap :: A network with no connection to any other.
+Anything as a service :: Any kind of IT that you rent over the internet.
+Application programming interface :: The way in which one program talks to another.
+Autoscaling :: More servers when there is more work, and fewer when there is less.
+Centralized architecture :: One main place runs and decides everything.
+Cloud access security broker :: Stands between users and cloud apps, and applies the company's rules.
+Cloud security posture management :: A tool that looks for wrong settings in the cloud all the time.
+Community cloud :: A cloud that is shared by organizations with the same needs.
+Configuration drift :: Systems slowly move away from their approved settings.
+Container :: An app packed with everything it needs. Containers on a host share its operating system kernel.
+Data sovereignty [SOV-rin-tee] :: Data falls under the law of the country in which it is stored.
+Decentralized architecture :: Many places run and decide on their own.
+Edge computing :: Working on data close to where it is made.
+Elasticity :: Growing and shrinking by itself as needed.
+Embedded system :: A small computer inside another device.
+Hybrid cloud :: Your own systems and a public cloud, connected.
+Hypervisor :: The software that runs virtual machines.
+Industrial control system :: Computers that run machines, plants and pipelines.
+Infrastructure as a service :: You rent virtual machines, storage and networks, and you care for everything above them.
+Infrastructure as code :: Servers and networks are described in files and built from them.
+Internet of Things :: Everyday devices with a network connection, from bulbs to cameras.
+Microservices :: One app split into many small services.
+Multitenancy :: Several customers share the same hardware or app, kept apart by software.
+On-premises :: In your own building.
+Operational technology :: Hardware and software that controls machines in the real world.
+Orchestration :: Many automatic steps in many tools, working together.
+Platform as a service :: You bring the code, and the provider runs everything below it.
+Private cloud :: A cloud for one organization.
+Programmable logic controller :: A small, tough computer that controls a machine.
+Public cloud :: Cloud services that anybody can rent.
+Real-time operating system :: Always answers within a fixed time. Used in cars, planes and medical devices.
+Scalability :: The ability to grow.
+Serverless :: You upload a function, and the provider runs it when it is called.
+Shared responsibility model :: Who does what in the cloud: the provider or you.
+Software as a service :: A finished app over the internet. You care for your data and accounts.
+Software-defined networking :: The network is controlled by software from one place.
+Supervisory control and data acquisition :: A system that watches and controls equipment over long distances. Usually called SCADA.
+System on a chip :: A whole computer on one chip.
+Vendor lock-in :: Leaving a provider would be too hard or too expensive.
+Virtualization :: Several virtual computers on one real one.
+VM sprawl :: So many virtual machines that nobody knows them all.
+## Networks and remote access
+Always-on VPN :: The tunnel starts with the computer, and the user cannot forget it.
+Bastion host :: A hardened computer that is open to attack from outside. Often another word for a jump server.
+Broadcast domain :: All devices that hear each other's broadcasts. A VLAN is one.
+Captive portal :: The page that you see before you get online in a hotel.
+Data loss prevention :: Tools that notice and stop secret data on its way out.
+East-west traffic :: Traffic between servers inside.
+Fail closed :: If the device breaks, nothing gets through. Security comes first.
+Fail open :: If the device breaks, everything gets through. Availability comes first.
+Firewall :: Lets traffic through or blocks it according to rules.
+Forward proxy :: Makes web requests for the users, and can filter and log them.
+Full tunnel :: All traffic goes through the VPN.
+Implicit deny :: What no rule allows is blocked.
+Inline device :: Stands in the path of the traffic and can block it.
+Intrusion detection system :: Watches traffic and raises an alarm.
+Intrusion prevention system :: Watches traffic and blocks attacks.
+IP address management :: A tool that keeps track of which addresses are in use and by what.
+Jump server :: The one door through which admins reach protected systems.
+Load balancer :: Spreads requests over several servers.
+Microsegmentation :: Very small zones, down to a single server or app.
+Network access control :: Checks a device before it may join the network.
+Network address translation :: Many private addresses share one public address.
+Network segmentation :: Splitting a network into parts with controlled doors between them.
+Next-generation firewall :: Knows apps and users, and not only ports.
+North-south traffic :: Traffic that goes in or out of the network.
+Out-of-band management :: A separate way to reach devices when the normal network is down.
+Packet :: A small piece of data on its way through a network.
+Port mirroring :: A switch sends a copy of the traffic to a monitoring device. Also called SPAN.
+Port security :: A switch accepts only known devices on a port.
+Quality of service :: Giving important traffic the right of way.
+Reverse proxy :: Stands in front of web servers and takes requests for them.
+Screened subnet :: The zone for servers that the public may reach. Formerly called DMZ.
+Secure access service edge :: Network and security from the cloud, in one service: SD-WAN plus SSE.
+Secure web gateway :: Filters the web traffic of users wherever they are.
+Security service edge :: The security part of SASE: web gateway, CASB and ZTNA.
+Site-to-site VPN :: A tunnel between two offices that is always on.
+Split tunnel :: Only company traffic goes through the VPN.
+Stateful firewall :: Remembers connections and lets the answers back in.
+Stateless firewall :: Looks at each packet alone.
+Subnet :: A part of a network with its own range of addresses.
+Transport Layer Security :: Encrypts connections, such as HTTPS. Use version 1.2 or 1.3.
+Tunneling :: Packing one connection inside another.
+Unified threat management :: One box with many security functions.
+Virtual LAN :: A network that is separated by settings and not by cables.
+Virtual private network :: An encrypted tunnel through an open network.
+Web application firewall :: Reads web requests and blocks attacks on web apps.
+Zero trust network access :: Gives a user one app and not the whole network.
+## Data and privacy
+Anonymization [uh-non-uh-my-ZAY-shun] :: Removing everything that points to a person, for good.
+Classification :: Sorting data by how much harm its loss would do.
+Controller :: Decides why and how personal data is used.
+Custodian [kuh-STOH-dee-un] :: Takes daily care of data: backups, permissions.
+Data at rest :: Data that is stored.
+Data in transit :: Data that is moving.
+Data in use :: Data that is being worked on in memory.
+Data inventory :: A list of which data you have and where.
+Data owner :: The manager who answers for a set of data.
+Data retention :: How long you keep data.
+De-identification :: Removing names and other details, so that data no longer points to a person.
+Geofencing :: A rule that applies inside a certain place.
+Geolocation :: Finding out where a device is.
+Intellectual property :: Ideas and works that belong to someone: designs, code, brands.
+Opt-in :: Nothing happens until you say yes.
+Opt-out :: It happens until you say no.
+Personally identifiable information :: Data that points to a person, such as a name with a birth date.
+Privacy by design :: Protecting personal data from the first plan on.
+Processor :: Handles personal data on the orders of the controller.
+Protected health information :: Health data that points to a person.
+Pseudonymization [soo-DON-uh-muh-ZAY-shun] :: Replacing names with codes. With the key list you can go back.
+Right to be forgotten :: The right to have your data deleted. It has limits.
+Structured data :: Data with fixed fields, such as a table.
+Trade secret :: Knowledge that has value because others do not have it.
+Unstructured data :: Data without fixed fields, such as emails and pictures.
+## Backup and continuity
+Active-active :: Two sites or servers both work, and each can take over for the other.
+Active-passive :: One works, and one waits.
+Business continuity plan :: How the business goes on during a problem.
+Business impact analysis :: What an outage of each process would cost, and how soon it must be back.
+Capacity planning :: Having enough people, technology and infrastructure.
+Clustering :: Several servers that act as one.
+Cold site :: A room with power and no computers. Cheap and slow.
+Continuity of operations plan :: How a government body keeps its most important work going.
+Differential backup :: Everything since the last full backup.
+Disaster recovery plan :: How to bring the technology back.
+Failover :: The second system takes over.
+Full backup :: A copy of everything.
+Generator :: Makes power for hours or days, once it has started.
+Geographic dispersion :: Sites far apart, so that one disaster does not hit both.
+High availability :: Built so that it almost never stops.
+Hot site :: A second site that can take over in minutes or hours.
+Immutable backup [ih-MYOO-tuh-bul] :: A backup that nobody can change or delete for a set time.
+Incremental backup :: Everything since the last backup of any kind.
+Journaling :: Writing down each change, so that you can replay them.
+Mean time between failures :: How long a device usually runs until it fails.
+Mean time to repair :: How long a repair takes on average.
+Parallel processing :: Running the old and the new system side by side as a test.
+Power distribution unit :: Spreads power to the devices in a rack.
+RAID :: Several disks that work as one, so that one may fail. It is not a backup.
+Recovery point objective :: How much data you may lose, measured in time.
+Recovery time objective :: How soon a system must run again.
+Redundancy :: Having more than one, in case one fails.
+Replication :: Copying data to another place all the time.
+Resilience [rih-ZIL-yuns] :: Being able to take a hit and go on.
+Single point of failure :: One part whose failure stops everything.
+Snapshot :: The state of a system at one moment.
+Tabletop exercise :: The team talks through an emergency at a table.
+Uninterruptible power supply :: A battery that takes over at once and lasts for minutes.
+Warm site :: A second site with equipment that still needs the data.
+## Email, web and endpoint defense
+Agent :: A small program on a device that reports to a central system.
+Antivirus :: Software that finds and removes known malware.
+Application allow list :: Only programs on the list may run.
+Canary account :: An account that nobody uses. If it logs in, someone is inside.
+Code signing :: A signature that shows who made a program, and that it was not changed.
+Content filter :: Blocks websites by category or address.
+Cookie :: A small piece of text that a website stores in your browser.
+DMARC [DEE-mark] :: A DNS record that tells receivers what to do with mail that fails SPF and DKIM.
+DNS filtering :: Refusing to give the address of known bad names.
+DomainKeys Identified Mail :: A signature on each email from a domain.
+Dynamic analysis :: Testing an app while it runs.
+Email gateway :: Checks all mail before it reaches the inbox.
+Endpoint detection and response :: Records what happens on a computer, finds attacks and can isolate it.
+Extended detection and response :: EDR that also uses signals from mail, network and cloud.
+File integrity monitoring :: Notices when an important file changes.
+Fuzzing :: Throwing random input at a program to see if it breaks.
+Group Policy :: Settings for all Windows computers in a domain, from one place.
+Hardening :: Making a system safer by taking away what it does not need.
+Honeyfile :: A tempting fake file that raises an alarm.
+Honeynet :: A whole network of decoys.
+Honeypot :: A fake system that attracts attackers.
+Honeytoken :: A fake record or key that raises an alarm when it is used.
+Host-based intrusion prevention :: Blocks attacks on the computer itself.
+Patch :: A small update that fixes a flaw.
+Quarantine :: Putting a suspicious file or device where it can do no harm.
+Rate limiting :: Allowing only so many tries in a given time.
+Sandbox :: A closed room in which you can run something unknown.
+Secrets scanning :: Searching code for passwords and keys.
+Secure Boot :: The computer starts only signed software.
+Secure cookie :: A cookie that is sent only over an encrypted connection.
+Security-Enhanced Linux :: Mandatory access control for Linux. Also called SELinux.
+Sender Policy Framework :: A DNS record that lists the servers that may send mail for a domain.
+Static analysis :: Checking source code without running it.
+User behavior analytics :: Learns what is normal for each user and reports what is not.
+## Mobile and wireless
+Bluetooth :: Wireless over a few yards.
+Bring your own device :: Staff use their own phones for work.
+Choose your own device :: Staff pick from a list of company devices.
+Containerization :: On phones: a separate, encrypted place for work data.
+Corporate-owned, personally enabled :: The company owns the phone, and private use is allowed.
+Heat map :: A picture of the wireless signal in a building.
+Mobile device management :: Sets rules on phones and can lock or wipe them.
+Near-field communication :: Wireless over an inch or two, as in contactless payment.
+Preshared key :: One password for everyone on a wireless network.
+RADIUS [RAY-dee-us] :: A server that checks logins for networks and Wi-Fi.
+Remote wipe :: Erasing a lost device from far away.
+Site survey :: Measuring the wireless signal in a building before you install or change it.
+Wi-Fi Protected Access 3 :: The current standard for wireless security.
+## Vulnerabilities and assets
+Agent-based scan :: A scan by a program on the device. It also works away from the office.
+Certificate of destruction :: Written proof that a device or data was destroyed.
+Credentialed scan :: A scan with a login. It sees more and has fewer false positives.
+Decommissioning :: Taking a system out of service in an orderly way.
+Degaussing [dee-GOWSS-ing] :: Erasing magnetic media with a strong magnet. It does nothing to an SSD.
+Enumeration :: Listing what is there: devices, users, services.
+Environmental variable :: Something about your own situation that makes a flaw more or less urgent.
+Exception :: A written permission not to follow a rule, with a reason and an end date.
+Inventory :: The list of all assets.
+Non-credentialed scan :: A scan without a login. It sees what an outsider sees.
+Package monitoring :: Watching the outside code you use for new flaws.
+Patch management :: Finding, testing, installing and checking patches.
+Prioritization :: Deciding what comes first.
+Procurement :: Buying, with security in mind.
+Remediation :: Fixing the problem itself.
+Rescan :: Scanning again to prove that a fix worked.
+Responsible disclosure :: Telling the maker about a flaw first, and giving time to fix it before going public.
+Sanitization :: Removing data from a device so that it cannot be recovered.
+Shredding :: Cutting media into small pieces.
+Software bill of materials :: A list of all parts inside a piece of software.
+Vulnerability scan :: An automatic search for known flaws.
+## Logs and monitoring
+Alert fatigue :: So many alerts that people stop looking.
+Alert tuning :: Changing rules so that there are fewer false alarms.
+Archiving :: Keeping old logs safe for later.
+Benchmark :: A published set of safe settings, such as those from CIS.
+Concurrent session usage :: The same account is in use in two places at once.
+Correlation :: Connecting events from several sources.
+Dashboard :: A screen that shows the most important numbers.
+Event :: Anything that happens and can be recorded.
+Log aggregation :: Bringing all logs to one place.
+Metadata :: Data about data: when, where, by whom.
+NetFlow :: A record of who talked with whom, when and how much, without the contents.
+Network Time Protocol :: Keeps clocks the same. Without it, timelines are wrong.
+Normalization :: Bringing logs into one common format.
+Packet capture :: A complete recording of network traffic.
+Resource inaccessibility :: Something can no longer be reached. It may be a sign of an attack.
+Resource consumption :: Unusual use of processor, memory or network. It may be a sign of an attack.
+Security Content Automation Protocol :: A common language for automatic security checks.
+Security information and event management :: Collects logs, connects them and raises alerts. Usually called SIEM.
+Security operations center :: The team that watches and reacts.
+SIEM [sim] :: Security information and event management: the place where all logs come together.
+Simple Network Management Protocol :: Reads the state of network devices. Use version 3.
+SNMP trap :: A message that a device sends by itself when something happens.
+Syslog :: The common way to send log messages. Level 0 is an emergency, and 7 is debug.
+Threshold :: The value at which an alarm goes off.
+## Automation
+Continuous delivery :: Each change is ready to go live at any time.
+Continuous integration :: Developers merge their work often, and tests run each time.
+Escalation :: Passing something on to someone with more knowledge or authority.
+Guardrail :: An automatic limit that keeps people from dangerous settings.
+Playbook :: A guide for one kind of incident, with decisions.
+Provisioning :: Creating accounts and systems with the right settings.
+Runbook :: The exact steps of a routine task, often automated.
+Script :: A small program that does a task.
+Security orchestration, automation and response :: Connects tools and runs playbooks by itself. Usually called SOAR.
+Technical debt :: The cost of quick solutions that must be cleaned up later.
+Ticketing system :: Keeps track of requests and incidents.
+Webhook :: One system calls another as soon as something happens.
+Workforce multiplier :: Something that lets a small team do more.
+## Identity and access
+Access review :: A regular check of who still needs which rights.
+Attribute-based access control :: Many facts decide together: role, place, time, device.
+Authentication token :: A thing or a piece of data that proves who you are.
+Backup code :: A code to log in with if you lose your phone or key.
+Biometrics :: Logging in with your body: finger, face, eye.
+Break-glass account :: An account for emergencies only. Each use raises an alarm.
+Crossover error rate :: The point where false acceptances and false rejections are equal. Lower is better.
+Deprovisioning :: Taking away accounts and rights.
+Directory service :: The central list of users and computers, such as Active Directory.
+Discretionary access control :: The owner of a file decides who may see it.
+Ephemeral credentials :: Logins that live only for minutes.
+False acceptance rate :: How often a reader lets in the wrong person.
+False rejection rate :: How often a reader turns away the right person.
+Federation :: One organization trusts the logins of another.
+Hard authentication token :: A device for logging in, such as a security key.
+Identity proofing :: Checking that a person is who they claim to be, before an account is made.
+Identity provider :: The system that checks logins for many apps.
+Interoperability :: Different systems work together.
+Just-in-time permissions :: Rights that are given when needed and end by themselves.
+Kerberos [KUR-buh-ros] :: Login with tickets, used in Windows domains.
+Mandatory access control :: Labels and clearances decide, and nobody can change that alone.
+Multifactor authentication :: Proof of two or more different kinds.
+Number matching :: You type the number from the login screen into your phone. It stops push fatigue.
+OAuth [OH-auth] :: Lets an app use something of yours without your password.
+OpenID Connect :: Adds a login to OAuth. Known from "Sign in with" buttons.
+Passkey :: A key pair in place of a password. A fake site cannot steal it.
+Passphrase :: A password made of several words.
+Password manager :: Creates and remembers a different password for each site.
+Password reuse :: Using the same password in several places. It makes credential stuffing work.
+Password vaulting :: Admin passwords are kept and changed by a tool, and nobody knows them.
+Passwordless :: Logging in without any password.
+Phishing-resistant authentication :: A login that is useless to a fake website, such as a passkey or security key.
+Privilege creep :: Rights add up over the years, because nobody takes the old ones away.
+Privileged access management :: Tools and rules for powerful accounts.
+Role-based access control :: The job decides.
+Rule-based access control :: The same rule applies to everyone.
+Security Assertion Markup Language :: Company logins with signed XML messages. Usually called SAML.
+Security key :: A small device that you plug in or tap to log in.
+Service account :: An account that a program uses, and no person.
+Service provider :: In single sign-on, the app that trusts the identity provider.
+Single sign-on :: One login for many apps.
+Soft authentication token :: An app that makes login codes.
+Time-based one-time password :: A code that changes every 30 seconds.
+Time-of-day restriction :: Logins only at certain hours.
+## Incidents and evidence
+Acquisition :: Making a copy of evidence without changing it.
+Admissibility :: Whether a court accepts evidence.
+After-action report :: What happened, what went well and what must change.
+Analysis :: Working out what happened, how far it spread and how bad it is.
+Chain of custody :: A list of who had the evidence, when and why.
+Containment :: Stopping the spread.
+Digital forensics [fuh-REN-siks] :: Finding and keeping evidence on computers.
+E-discovery :: Finding and handing over electronic data for a court case.
+Eradication :: Removing the cause: the malware, the account, the flaw.
+Forensic image :: An exact copy of a disk, bit by bit.
+Incident :: An event that harms security or could do so.
+Incident response plan :: Who does what in an incident, decided in advance.
+Legal hold :: An order to keep certain data. Normal deletion stops.
+Lessons learned :: The meeting after an incident. Its goal is to improve, and not to blame.
+Negotiation :: Talking with extortionists. It is a job for specialists, with lawyers.
+Order of volatility :: Collect first what disappears first: memory, then disk, then backups.
+Out-of-band communication :: Talking over a channel that the intruder cannot read.
+Preservation :: Keeping evidence safe and unchanged.
+Recovery :: Bringing systems back to normal and watching them.
+Root cause analysis :: Asking why until you find what must change.
+Simulation :: A practice attack that feels real and harms nothing.
+Triage [TREE-ahzh] :: Deciding quickly what needs attention first.
+Volatile data [VOL-uh-tul] :: Data that is lost when the power goes off.
+Write blocker :: Lets you read a disk without changing it.
+## Governance and risk
+Acceptable use policy :: What staff may do with company computers.
+Annualized loss expectancy :: The expected loss in a year: SLE times ARO.
+Annualized rate of occurrence :: How often something happens in a year. Once in ten years is 0.1.
+Due care :: Doing what a sensible person would do to prevent harm.
+Due diligence :: Checking carefully before you decide.
+Exposure :: How much of something is open to harm.
+Governance :: Who decides, by which rules, and who checks.
+Guideline :: Good advice that nobody has to follow.
+Inherent risk :: The risk before you do anything about it.
+Key risk indicator :: A number that warns you early that a risk is growing.
+Likelihood :: How probable something is.
+NIST Cybersecurity Framework :: Six functions: govern, identify, protect, detect, respond, recover.
+Policy :: What must be done and why, decided at the top.
+Probability :: The chance that something happens, as a number.
+Procedure :: How to do something, step by step.
+Qualitative risk analysis :: Risk in words and colors: low, medium, high.
+Quantitative risk analysis :: Risk in numbers and money.
+Residual risk [rih-ZIJ-oo-ul] :: What is left after your controls.
+Risk acceptance :: Living with a risk, knowingly and in writing.
+Risk appetite :: How much risk an organization is willing to take.
+Risk assessment :: Finding and rating risks.
+Risk avoidance :: Not doing the risky thing at all.
+Risk mitigation :: Making a risk smaller.
+Risk owner :: The person who answers for a risk.
+Risk register :: The list of risks with owner, score and plan.
+Risk threshold :: The line at which you must act.
+Risk tolerance :: How far you may move away from the target before you must act.
+Risk transference :: Letting someone else carry the cost, such as an insurer.
+Single loss expectancy :: The loss from one event: asset value times exposure factor.
+Software development life cycle :: The stages of making software, from plan to retirement.
+Standard :: An exact measure that must be met.
+Vulnerability disclosure policy :: How outsiders can report a flaw to you, and what they can expect.
+## Vendors and contracts
+Business partners agreement :: How partners share work, costs and profit.
+Conflict of interest :: A private interest gets in the way of a fair decision.
+Expression of interest :: A first public question: who could do this?
+Master service agreement :: General terms for all later projects.
+Memorandum of agreement :: A written plan with clear duties for both sides. More formal than an MOU.
+Memorandum of understanding :: A written intention to work together. It is usually not binding.
+Nondisclosure agreement :: A promise to keep secrets.
+Questionnaire :: A list of security questions for a supplier. It shows only what the supplier says.
+Request for information :: Asking suppliers what they offer.
+Request for proposal :: Asking suppliers how they would solve your problem, and for what price.
+Request for quotation :: Asking for the price of something that is already clear.
+Right-to-audit clause :: Lets you check a supplier.
+Rules of engagement :: What a tester may do, when, where and whom to call.
+Service level agreement :: Promised service in numbers, such as 99.9% uptime.
+Statement of work :: The tasks, dates and price of one project.
+Supply chain :: Everyone who takes part in making and delivering a product.
+## Laws, audits and testing
+Active reconnaissance [rih-KON-uh-suns] :: Learning about a target by touching it, for example with a port scan.
+Anti-money laundering :: Rules against hiding where money comes from.
+Attack framework :: A model that describes how attacks work.
+Audit :: A formal check against rules.
+Audit committee :: The part of the board that watches over audits.
+Compliance :: Following laws, contracts and rules.
+Cyber Kill Chain :: Seven steps of an attack, from reconnaissance to actions on objectives.
+Diamond Model :: Four corners of an attack: adversary, capability, infrastructure, victim.
+External audit :: A check by an independent outsider.
+Gramm-Leach-Bliley Act :: US law about customer data at financial companies.
+HIPAA [HIP-uh] :: US law that protects health data.
+Independent third-party audit :: A check by a company that has no interest in the result.
+Internal audit :: A check by your own staff.
+Known environment test :: The tester has all information. Also called white box.
+MITRE ATT&CK [MY-ter uh-TAK] :: A public list of what real attackers do, with numbers such as T1566.
+Partially known environment test :: The tester has some information. Also called gray box.
+Passive reconnaissance :: Learning about a target without touching it.
+Payment Card Industry Data Security Standard :: Rules for everyone who handles card data. A contract, not a law.
+Purple team :: Attackers and defenders who work together and learn.
+Red team :: People who attack with permission.
+Blue team :: The defenders.
+Regulator :: An authority that sets and checks rules.
+Reputational damage :: Loss of trust.
+Sanctions :: Penalties. Also: bans on doing business with certain people or countries.
+Sarbanes-Oxley Act [SAR-baynz OKS-lee] :: US law about honest financial reports of listed companies.
+Self-assessment :: You check yourself.
+SOC 2 report :: An auditor's report about the controls of a service company. Type II covers a period of time.
+Unknown environment test :: The tester knows almost nothing. Also called black box.
+## Security awareness
+Anomalous behavior recognition [uh-NOM-uh-lus] :: Noticing when someone acts in a risky, unexpected or unintentional way.
+Insider risk :: The chance that someone with access does harm, on purpose or not.
+Phishing campaign :: A planned series of fake messages. As a test, it shows how well training works.
+Role-based training :: Training that fits the job.
+Security culture :: What people do when nobody is looking.
+Situational awareness :: Knowing what is going on around you.
+User guidance :: Clear help for staff on how to act safely.
+## Abbreviations
+2FA :: Two-factor authentication.
+AAA :: Authentication, authorization and accounting.
+ABAC :: Attribute-based access control.
+ACL :: Access control list.
+AES :: Advanced Encryption Standard. The usual symmetric method.
+AH :: Authentication Header. The part of IPsec that proves that nothing was changed.
+AI :: Artificial intelligence.
+ALE :: Annualized loss expectancy.
+AML :: Anti-money laundering.
+AP :: Access point.
+API :: Application programming interface.
+APT :: Advanced persistent threat.
+ARO :: Annualized rate of occurrence.
+ARP :: Address Resolution Protocol. It finds the hardware address for an IP address.
+ATT&CK :: Adversarial Tactics, Techniques and Common Knowledge. The list by MITRE.
+AUP :: Acceptable use policy.
+BCP :: Business continuity plan.
+BEC :: Business email compromise.
+BIA :: Business impact analysis.
+BIMI [BIM-ee] :: Brand Indicators for Message Identification. It shows a verified logo beside an email.
+BPA :: Business partners agreement.
+BYOD :: Bring your own device.
+C2 :: Command and control.
+CA :: Certificate authority.
+CASB [KAZ-bee] :: Cloud access security broker.
+CDN :: Content delivery network. Copies of a site all over the world.
+CER :: Crossover error rate.
+CIA :: Confidentiality, integrity and availability.
+CI/CD :: Continuous integration and continuous delivery.
+CIS :: Center for Internet Security. It publishes benchmarks.
+CISA :: Cybersecurity and Infrastructure Security Agency, in the US.
+COOP :: Continuity of operations plan.
+COPE :: Corporate-owned, personally enabled.
+CRL :: Certificate revocation list.
+CSF :: Cybersecurity Framework, by NIST.
+CSPM :: Cloud security posture management.
+CSR :: Certificate signing request.
+CSRF :: Cross-site request forgery.
+CTF :: Countering the financing of terrorism. In security games: capture the flag.
+CVE :: Common Vulnerabilities and Exposures.
+CVSS :: Common Vulnerability Scoring System.
+CYOD :: Choose your own device.
+DAC :: Discretionary access control.
+DAST :: Dynamic application security testing.
+DDoS [DEE-doss] :: Distributed denial of service.
+DHCP :: Dynamic Host Configuration Protocol. It gives out IP addresses.
+DKIM :: DomainKeys Identified Mail.
+DLP :: Data loss prevention.
+DNS :: Domain Name System. It turns names into addresses.
+DoS :: Denial of service.
+DPO :: Data protection officer.
+DRP :: Disaster recovery plan.
+EAP :: Extensible Authentication Protocol. The frame for logins in 802.1X.
+ECC :: Elliptic curve cryptography.
+EDR :: Endpoint detection and response.
+EF :: Exposure factor.
+EOI :: Expression of interest.
+EOL :: End of life. The maker no longer sells or supports it.
+EPSS :: Exploit Prediction Scoring System. The chance that a flaw is attacked in the next 30 days.
+ESP :: Encapsulating Security Payload. The part of IPsec that encrypts.
+FAR :: False acceptance rate.
+FDE :: Full disk encryption.
+FIDO [FY-doh] :: Fast Identity Online. The standard behind passkeys and security keys.
+FIM :: File integrity monitoring.
+FRR :: False rejection rate.
+GDPR :: General Data Protection Regulation. The privacy law of the EU.
+GLBA :: Gramm-Leach-Bliley Act.
+GPO :: Group Policy object.
+HIDS :: Host-based intrusion detection system.
+HIPS :: Host-based intrusion prevention.
+HMAC :: Hash-based message authentication code. A hash with a shared key.
+HSM :: Hardware security module.
+IaaS :: Infrastructure as a service.
+IaC :: Infrastructure as code.
+IAM :: Identity and access management.
+ICS :: Industrial control system.
+IDS :: Intrusion detection system.
+IdP :: Identity provider.
+IKE :: Internet Key Exchange. It sets up the keys for IPsec.
+IoA :: Indicator of attack.
+IoC :: Indicator of compromise.
+IoT :: Internet of Things.
+IPAM :: IP address management.
+IPS :: Intrusion prevention system.
+IPsec :: Internet Protocol Security. Encryption for VPNs.
+IR :: Incident response.
+IRP :: Incident response plan.
+ISAC :: Information sharing and analysis center.
+ISO :: International Organization for Standardization. ISO 27001 is its security standard.
+JIT :: Just in time.
+KEK :: Key encryption key. A key that locks other keys.
+KEV :: Known exploited vulnerabilities catalog.
+KMS :: Key management system.
+KRI :: Key risk indicator.
+LDAP [EL-dap] :: Lightweight Directory Access Protocol. It asks a directory for users and groups.
+LLM :: Large language model.
+MAC :: Media access control address of a network card. Also: mandatory access control, and message authentication code.
+MDM :: Mobile device management.
+MFA :: Multifactor authentication.
+MOA :: Memorandum of agreement.
+MOU :: Memorandum of understanding.
+MSA :: Master service agreement.
+MSP :: Managed service provider.
+MTBF :: Mean time between failures.
+MTTR :: Mean time to repair.
+NAC [nak] :: Network access control.
+NAT :: Network address translation.
+NDA :: Nondisclosure agreement.
+NFC :: Near-field communication.
+NGFW :: Next-generation firewall.
+NIDS :: Network intrusion detection system.
+NIST :: National Institute of Standards and Technology.
+NTP :: Network Time Protocol.
+OCSP :: Online Certificate Status Protocol. It asks if one certificate is still valid.
+OIDC :: OpenID Connect.
+OSINT :: Open-source intelligence.
+OT :: Operational technology.
+PaaS :: Platform as a service.
+PAM :: Privileged access management.
+PBKDF2 :: Password-Based Key Derivation Function 2. A key stretching method.
+PBQ :: Performance-based question. A hands-on task in the exam.
+PCAP [PEE-cap] :: Packet capture.
+PCI DSS :: Payment Card Industry Data Security Standard.
+PDU :: Power distribution unit.
+PEAP :: Protected EAP. A login inside a TLS tunnel.
+PFS :: Perfect forward secrecy.
+PHI :: Protected health information.
+PII :: Personally identifiable information.
+PIR :: Priority intelligence requirements.
+PIV :: Personal identity verification. A US government smart card.
+PKI :: Public key infrastructure.
+PLC :: Programmable logic controller.
+PSK :: Preshared key.
+QoS :: Quality of service.
+RA :: Registration authority.
+RAT :: Remote access trojan.
+RBAC :: Role-based access control.
+RCS :: Rich Communication Services. The newer kind of text message.
+RDP :: Remote Desktop Protocol. Port 3389.
+RFI :: Request for information.
+RFID :: Radio-frequency identification. Used in badges.
+RFP :: Request for proposal.
+RFQ :: Request for quotation.
+RPO :: Recovery point objective.
+RSA :: Rivest, Shamir and Adleman. A common asymmetric method.
+RTO :: Recovery time objective.
+RTOS :: Real-time operating system.
+SaaS :: Software as a service.
+SAE :: Simultaneous Authentication of Equals. The safe handshake of WPA3.
+SAML [SAM-ul] :: Security Assertion Markup Language.
+SAN :: Subject alternative name. Also: storage area network.
+SASE [SASS-ee] :: Secure access service edge.
+SAST :: Static application security testing.
+SBOM [ESS-bom] :: Software bill of materials.
+SCADA [SKAY-duh] :: Supervisory control and data acquisition.
+SCAP [ESS-cap] :: Security Content Automation Protocol.
+SD-WAN :: Software-defined wide area network. It picks the best line between sites.
+SDLC :: Software development life cycle.
+SFTP :: SSH File Transfer Protocol. Port 22.
+SHA :: Secure Hash Algorithm.
+SLA :: Service level agreement.
+SLE :: Single loss expectancy.
+SNMP :: Simple Network Management Protocol.
+SOAR [sor] :: Security orchestration, automation and response.
+SOC [sock] :: Security operations center.
+SoC :: System on a chip.
+SOP :: Standard operating procedure.
+SOW :: Statement of work.
+SPF :: Sender Policy Framework.
+SPOF :: Single point of failure.
+SQL :: Structured Query Language. The language of databases.
+SQLi :: SQL injection.
+SSE :: Security service edge.
+SSH :: Secure Shell. An encrypted command line, port 22.
+SSO :: Single sign-on.
+SSRF :: Server-side request forgery.
+SWG :: Secure web gateway.
+TACACS+ [TAK-ax plus] :: Terminal Access Controller Access-Control System Plus. Logins for network devices.
+TLS :: Transport Layer Security.
+TOC/TOU [TOCK-too] :: Time-of-check to time-of-use.
+TOTP :: Time-based one-time password.
+TPM :: Trusted Platform Module.
+TTP :: Tactics, techniques and procedures.
+UBA :: User behavior analytics.
+UPS :: Uninterruptible power supply.
+URL :: Uniform Resource Locator. A web address.
+UTM :: Unified threat management.
+VLAN :: Virtual LAN.
+VM :: Virtual machine.
+VPN :: Virtual private network.
+WAF [waf] :: Web application firewall.
+WEP :: Wired Equivalent Privacy. Old and broken.
+WPA3 :: Wi-Fi Protected Access 3.
+XaaS :: Anything as a service.
+XDR :: Extended detection and response.
+XSS :: Cross-site scripting.
+ZTNA :: Zero trust network access.

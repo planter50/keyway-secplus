@@ -1,0 +1,408 @@
+@surface
+
+tv1 A sales team signs up for a cloud app without telling IT. What is this called?
+= Shadow IT
+- Side loading
+- Privilege creep
+- A honeypot
+: IT cannot protect what it does not know about.
+
+tv2 A server's operating system reached the end of support last year. Why is that dangerous?
+= New flaws will no longer be patched
+- The server will stop working on that day
+- The server can no longer be backed up
+- Its encryption is removed by the vendor on that day
+: Replace it, or isolate it until you can.
+
+tv2 A developer pushed a cloud key to a public repository. What comes first?
+= Make the key useless by rotating it
+- Delete the line and hope that nobody saw it
+- Rename the repository to something harmless
+- Ask the developer to take a training course
+: Robots find such keys within minutes.
+
+tv2 Code in one virtual machine reaches the host and the other machines on it. What is this?
+= VM escape
+- VM sprawl
+- Resource reuse
+- Side loading
+: The hypervisor should keep them apart.
+
+tv2 Which finding is a misconfiguration?
+= A storage bucket that everybody on the internet can read
+- A buffer overflow in a mail server that has no patch yet
+- A worm that spreads through a flaw in file sharing
+- A phishing email that a user reported in time
+: The software works. The setting is wrong.
+
+tv3 A scan finds 30 devices that are not in the inventory. What is the best next step?
+= Find out what they are, who owns them, and isolate the unknown ones
+- Add them all to the inventory as "other," and close the finding
+- Ignore them, because they have caused no trouble so far
+- Turn off the whole network until each of them has been removed
+: Unmanaged devices are a door that nobody watches.
+
+tv2 An employee installs an app on a work phone from a website and not from the official store. What is this?
+= Side loading
+- Jailbreaking
+- Tokenization
+- Geofencing
+: The store's checks are skipped.
+
+tv1 What should you do with the default password of a new camera?
+= Change it before the camera goes online
+- Keep it, so that the vendor can help you
+- Change it after the first incident
+- Write it on the camera
+: Default passwords are printed in public manuals.
+
+tv2 Which TWO make the attack surface smaller?
+= Closing ports that are not used
+= Removing old accounts
+- Adding more public services
+- Giving everybody admin rights
+- Turning off the logs
+: Fewer doors, fewer keys.
+
+@flaws
+
+tv1 Input such as `' OR 1=1--` in a login form points to which attack?
+= SQL injection
+- Cross-site scripting
+- Buffer overflow
+- Replay
+: It changes the database query, so that it is always true.
+
+tv2 What is the best defense against SQL injection?
+= Parameterized queries
+- A longer database password
+- Full disk encryption on the server
+- A second database server
+: Input is then treated as data and never as code.
+
+tv2 A comment on a blog contains a script. It runs in the browser of everyone who reads it. What is this?
+= Cross-site scripting
+- SQL injection
+- Directory traversal
+- Server-side request forgery
+: XSS attacks the other users of a site.
+
+tv2 Which line in a web log shows directory traversal?
+= `GET /download?file=../../../etc/passwd`
+- `GET /item?id=7' OR 1=1--`
+- `GET /search?q=<script>alert(1)</script>`
+- `GET /images/logo.png?v=2`
+: The `../` climbs out of the folder.
+
+tv3 Two people withdraw the last $100 from the same account in the same moment, and both get the money. Which flaw is this?
+= A race condition
+- A buffer overflow
+- A replay attack
+- An integer that is too long
+: Both checks happened before either withdrawal was booked.
+
+tv2 A service crashes when somebody enters 9,000 characters in a field for a name. What is the likely flaw?
+= Buffer overflow
+- Cross-site request forgery
+- Privilege escalation
+- Weak encryption
+: More data than fits runs into the memory beside it.
+
+tv3 A web server fetches pictures from any address that a user enters. A tester enters an internal address and sees a secret page. What is this?
+= Server-side request forgery
+- Cross-site scripting
+- DNS poisoning
+- Session hijacking
+: The server makes the request, and the server is trusted inside.
+
+tv2 A normal user finds a way to become administrator. What is this?
+= Privilege escalation
+- Privilege creep
+- Separation of duties
+- Federation
+: Vertical escalation: from low to high rights.
+
+tv2 Which TWO stop a recorded message from being used again?
+= A one-time number (nonce)
+= A timestamp that is checked
+- A longer message
+- A second copy of the message
+- A larger disk
+: The old message is then no longer valid.
+
+tv3 A program checks a file and opens it a moment later. An attacker swaps the file in between. What is this called?
+= Time-of-check to time-of-use
+- Resource reuse
+- Memory injection
+- Protocol downgrade
+: The gap between check and use is the flaw.
+
+@malware
+
+tv1 Which malware spreads over the network without any help from a user?
+= Worm
+- Virus
+- Trojan
+- Spyware
+: A virus needs someone to run it.
+
+tv2 A user installs a free PDF tool. It works, and it also opens a back door. What is it?
+= Trojan
+- Worm
+- Rootkit
+- Logic bomb
+: It looks useful.
+
+tv2 Three weeks after an administrator was fired, all databases are deleted at midnight. What was it most likely?
+= Logic bomb
+- Worm
+- Adware
+- Keylogger
+: It waited for a date or an event.
+
+tv2 The antivirus on a server finds nothing, but the firewall shows that the server sends data every five minutes to an unknown address. What do you suspect?
+= A rootkit that hides on the server
+- An antivirus that is too new
+- A normal time synchronization with another server
+- A full disk
+: Trust the outside view. A rootkit can lie to tools on the machine.
+
+tv2 What is the best way to clean a computer with a rootkit?
+= Rebuild it from a known good image
+- Run the installed antivirus twice
+- Delete the files that look strange
+- Restart it in the evening
+: You cannot trust a system that hides things.
+
+tv3 A company has good backups and restores everything after ransomware. A week later its data is on a leak site. What does this show?
+= Data was stolen before it was encrypted
+- The backups were infected
+- The restore was too slow
+- The ransom note was a joke
+: Double extortion. Backups do not bring back a secret.
+
+tv2 A server's processor has been at 100% each night for a week. No jobs are planned. What is a likely cause?
+= A cryptominer
+- A certificate that has expired
+- A honeypot
+- An air gap
+: Someone uses your power to make money.
+
+tv2 Match each malware with its mark.
+[Ransomware] Files get a new ending, and there is a note
+[Keylogger] Every key press is recorded
+[Fileless] A script runs only in memory
+[Worm] 300 computers within an hour, and no clicks
+: Ask how it spreads and what it wants.
+
+tv2 Which command on a workstation is a strong sign of ransomware?
+= `vssadmin delete shadows /all /quiet`
+- `ipconfig /all`
+- `ping 10.0.0.1`
+- `ping -n 100 fileserver.example.com`
+: It deletes the shadow copies, so that you cannot restore the files.
+
+@netatk
+
+tv1 What is the goal of a DDoS attack?
+= To make a service unavailable
+- To read encrypted messages
+- To steal a certificate
+- To copy a badge
+: It hits availability.
+
+tv2 A victim receives huge DNS answers that it never asked for. What kind of attack is this?
+= Reflected and amplified DDoS
+- DNS tunneling
+- ARP poisoning
+- Password spraying
+: Small questions with a faked sender lead to large answers for the victim.
+
+tv2 A coffee shop has two networks with the same name. Guests on one of them are asked for their email password. What is it?
+= An evil twin
+- A captive portal of the coffee shop
+- A deauthentication attack
+- A site survey
+: A copy of the real access point.
+
+tv2 Users type the right address of their bank and land on a fake page. Other users of the same DNS server have the same problem. What happened?
+= DNS poisoning
+- Typosquatting
+- Smishing
+- Credential stuffing
+: The name is right, and the answer is wrong.
+
+tv3 The ARP table of a workstation shows the same MAC address for the gateway and for another laptop. What is likely going on?
+= An on-path attack with ARP poisoning
+- A normal load balancer
+- A broken DNS server
+- A volumetric DDoS attack
+: The laptop pretends to be the gateway, and reads the traffic.
+
+tv2 Wireless clients in one hall lose their connection every few seconds. The access points are fine. Which attack is likely, and what stops it?
+= Deauthentication, stopped by protected management frames
+- Evil twin, stopped by a longer network name
+- Bluesnarfing, stopped by a stronger signal
+- DNS poisoning, stopped by a guest network
+: WPA3 requires protected management frames.
+
+tv2 An attacker makes a browser and a server use an old, weak version of TLS. What is this?
+= A downgrade attack
+- A replay attack
+- A race condition
+- A collision
+: Turn off the old versions on the server.
+
+tv2 A badge opened the server room at 2 a.m. Its owner was abroad and still had the badge. What happened?
+= The badge was cloned
+- The badge was revoked
+- The door failed open
+- The clock was one hour wrong
+: RFID badges can be copied from a short distance.
+
+tv2 Which TWO help against a large volumetric DDoS attack?
+= A scrubbing service of the provider
+= A content delivery network
+- A longer password for the firewall
+- Disk encryption on the web server
+- A new wildcard certificate
+: The traffic must be stopped before it reaches your line.
+
+@social
+
+tv1 A caller says that he is from the help desk and asks for a password. What is this?
+= Vishing
+- Smishing
+- Whaling
+- Tailgating
+: Voice plus phishing.
+
+tv2 An email to the chief financial officer mentions a real, secret merger and asks for a transfer. What fits best?
+= Whaling
+- Mass phishing
+- Typosquatting
+- Vishing
+: A top manager, with inside details.
+
+tv2 A supplier writes that its bank account has changed. The email address is right. What should accounting do?
+= Call the supplier on a number that was already on file
+- Reply to the email and ask the supplier if it is really true
+- Pay a small amount first as a test
+- Call the number in the new email
+: The mailbox may be stolen. Use another channel.
+
+tv2 "Only two places left, and your colleagues have all signed up." Which two principles are used?
+= Scarcity and consensus
+- Authority and fear
+- Familiarity and fear
+- Authority and urgency
+: Few left, and everybody does it.
+
+tv2 A man in a safety vest says that he must check the smoke detectors. He has no appointment. What is this technique?
+= Pretexting
+- Dumpster diving
+- Watering hole
+- Quishing
+: An invented story with a costume.
+
+tv3 In a video call, the "chief executive" asks for an urgent payment. Face and voice fit. What is the best control?
+= A rule that payments need a call back on a known number
+- A better camera for the staff
+- A longer video call, so that mistakes show up
+- An antivirus update on all of the laptops
+: Deepfakes look and sound right. The process has to catch them.
+
+tv2 Someone registers `examp1e.com` with the number one in place of the letter L. What is this?
+= Typosquatting
+- DNS poisoning
+- Subnetting
+- A wildcard certificate
+: It waits for typing mistakes, or for a quick look.
+
+tv2 What is the difference between misinformation and disinformation?
+= Disinformation is spread on purpose
+- Misinformation is always worse
+- Disinformation is always about politics
+- There is no difference
+: The one who spreads misinformation believes it.
+
+tv2 Match each trick with its channel.
+[Phone call] Vishing
+[Text message] Smishing
+[QR code] Quishing
+[Email to one person] Spear phishing
+: The channel is in the name.
+
+@creds
+
+tv1 One common password is tried on 500 accounts. What is this?
+= Password spraying
+- Brute force
+- Credential stuffing
+- A rainbow table
+: One try each, so no account is locked.
+
+tv2 What does this log show?
+` 02:10 user=ben password ok, push sent, denied
+` 02:11 user=ben password ok, push sent, denied
+` 02:12 user=ben password ok, push sent, denied
+` 02:13 user=ben password ok, push sent, approved
+= MFA push fatigue
+- Password spraying
+- A forgotten password
+- Impossible travel
+: The attacker has the password. Ben tapped Approve to make it stop.
+
+tv2 What does this log show?
+` 09:00:01 fail user=admin src=203.0.113.9
+` 09:00:01 fail user=admin src=203.0.113.9
+` 09:00:02 fail user=admin src=203.0.113.9
+` 09:00:02 fail user=admin src=203.0.113.9
+= Brute force on one account
+- Password spraying
+- Credential stuffing with stolen pairs
+- A session that was stolen
+: One name, many tries, one address.
+
+tv2 A user logs in from Boston at 9:00 and from Lagos at 9:30. What is this sign called?
+= Impossible travel
+- Concurrent backup
+- Out-of-cycle logging
+- Resource reuse
+: Check for a VPN first, and then act.
+
+tv2 A login page says "This user does not exist" for some names and "Wrong password" for others. What is the problem?
+= It lets attackers find out which names exist
+- It is slower than a page with one message
+- It breaks single sign-on for all of the users
+- It shows the hash of the password
+: User enumeration. Give the same answer for both.
+
+tv3 An attacker steals a password hash from the memory of one Windows computer and opens another one with it, without knowing the password. What is this?
+= Pass the hash
+- A rainbow table attack
+- Password spraying
+- A dictionary attack
+: The hash is enough. That is why admin logins on normal computers are dangerous.
+
+tv2 Which login method gives a fake website nothing that it can use?
+= A passkey
+- An SMS code
+- A code from an app
+- A security question
+: It works only with the address of the real site.
+
+tv2 Many login attempts come from many addresses. Each uses another name with one password, and 2% succeed at the first try. What is this?
+= Credential stuffing
+- Brute force
+- A replay attack
+- An offline attack
+: Real pairs from another site's leak. Unique passwords stop it.
+
+tv2 Which TWO are signs that an intruder is covering tracks?
+= A gap of two hours in the logs
+= Logs that were cleared at 3:12 a.m.
+- A new printer on the network
+- A backup that finished on time
+- A user who changed a password
+: Missing evidence is evidence.
